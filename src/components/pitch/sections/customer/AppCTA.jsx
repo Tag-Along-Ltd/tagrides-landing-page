@@ -68,7 +68,7 @@ export function AppCTA() {
             Apply as a pilot driver
             <ArrowUpRight className="size-4 transition group-hover:translate-x-0.5" />
           </a>
-          <GooglePlayBadge className="-my-2" />
+          <GooglePlayBadge />
         </motion.div>
 
         <motion.div

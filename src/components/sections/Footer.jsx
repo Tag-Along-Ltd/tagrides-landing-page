@@ -107,7 +107,7 @@ export function Footer() {
               {brand.catchphrase} Built first in {brand.location.city}, for cities where routes are
               already shared.
             </p>
-            <GooglePlayBadge className="-ml-2 mt-3" height={52} />
+            <GooglePlayBadge className="mt-4" />
 
             {/* Social icons — circular, line-icon, hover scales + flips accent */}
             <div className="mt-6 flex items-center gap-3">

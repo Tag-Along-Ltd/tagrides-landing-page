@@ -110,22 +110,22 @@ const Home1 = () => {
              * at launch. One app, role-switch after sign-in, but the
              * conversion split is supply-first / demand-later.
              */}
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 href={brand.app.signinDriver}
-                className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition hover:bg-primary-hover"
+                className="group inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition hover:bg-primary-hover"
               >
                 Apply as a pilot driver
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
               </a>
               <Link
                 href="#join"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-primary/40 bg-transparent px-6 text-sm font-semibold text-primary transition hover:bg-primary/10"
+                className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-primary/40 bg-transparent px-6 text-sm font-semibold text-primary transition hover:bg-primary/10"
               >
                 Join the rider waitlist
               </Link>
+              <GooglePlayBadge />
             </div>
-            <GooglePlayBadge className="-ml-2 mt-4" />
 
             <div className="mt-6 text-xs uppercase tracking-[0.18em] text-foreground-disabled">
               Cars · minibuses · kekes · motorcycles · any vehicle with an empty seat

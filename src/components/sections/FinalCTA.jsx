@@ -88,7 +88,7 @@ export function FinalCTA() {
               Apply as a pilot driver
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </a>
-            <GooglePlayBadge className="-my-2" />
+            <GooglePlayBadge variant="onPrimary" />
           </div>
 
           <p className="mt-12 text-sm font-semibold text-white/85">
