@@ -1,230 +1,154 @@
 'use client';
 
-import {
-  ClipboardList,
-  HandCoins,
-  Wrench,
-  Rocket,
-  Globe2,
-  Ear,
-  Compass,
-  Scale,
-} from 'lucide-react';
+import Link from 'next/link';
+import { HandCoins, MapPin, ShieldCheck, Users, Mail, MessageCircle } from 'lucide-react';
 
-import { AuroraText } from '@/components/magicui/aurora-text';
-import { EarthGlobe } from '@/components/magicui/earth-globe';
-import { Starfield } from '@/components/magicui/starfield';
 import { Header } from '@/components/sections/Header';
 import { Reveal, RevealStagger, RevealItem } from '@/components/sections/Reveal';
 import { StoryFilm } from '@/components/sections/StoryFilm';
-import { LagosResearchCarousel } from '@/components/sections/LagosResearchCarousel';
-import { BackedBy } from '@/components/sections/BackedBy';
-import { FinalCTA } from '@/components/sections/FinalCTA';
 import { Footer } from '@/components/sections/Footer';
 import survey from '@/data/lagos-rider-survey.json';
 import brand from '@/data/brand.json';
+import backedBy from '@/data/backed-by.json';
 
-const STORY_BLOCKS = [
-  {
-    eyebrow: 'Why',
-    icon: Compass,
-    title: 'Cities already share rides.',
-    body: 'From danfo to keke to kabu-kabu and the friend-of-a-friend driving past your junction, communal travel is how Lagos has always moved. Other cities have their own versions. What they lack is structure — matching, verification, fare records, and accountability. TagRides starts there.',
-  },
-  {
-    eyebrow: 'How we listened',
-    icon: Ear,
-    title: `${survey.totalResponses} riders. One brief.`,
-    body: 'Before writing a single line of product code, we surveyed Lagos riders about what they actually use, what it costs them, and what they wish was different. Price led the brief. Convenience and safety followed. Lagos gave us the first proof market.',
-  },
-  {
-    eyebrow: 'What we’re building',
-    icon: Scale,
-    title: 'Danfo-level fare logic, made into a product.',
-    body: 'Fares start around the public-transport price for that route — danfo in Lagos, the local equivalent elsewhere. A driver already heading that way has near-zero marginal cost on the empty seat. The product adds the structure around it: verified profiles, two-way ratings, fares logged before pickup, and trip visibility.',
-  },
-];
+// An About page: who we are, why we started, what we hold ourselves to, and how
+// to reach us. Deliberately no market sizing, growth charts or expansion maps;
+// those live on /pitch for investors.
 
-const MILESTONES = [
+const VALUES = [
   {
-    year: '2023',
-    icon: ClipboardList,
-    title: 'Listening',
-    body: `Surveyed ${survey.totalResponses} Lagos riders. The first brief came directly from what they said.`,
-  },
-  {
-    year: '2024',
     icon: HandCoins,
-    title: 'Funded',
-    body: 'Selected for the Tony Elumelu Foundation grant. The first cheque that took TagRides from idea to plan.',
+    title: 'Fair to drivers',
+    body: 'Drivers already make the trip. We fill the empty seats on the way, never ask for a detour, and drivers keep most of every fare.',
   },
   {
-    year: '2025',
-    icon: Wrench,
-    title: 'Built',
-    body: 'Product development inside the Google for Startups and Microsoft for Startups (Founders Hub) ecosystems.',
+    icon: Users,
+    title: 'Fair to riders',
+    body: 'You agree your fare with the driver before you move, and you only pay for the part of the road you ride.',
   },
   {
-    year: '2026',
-    icon: Rocket,
-    title: 'Launching',
-    body: `First Lagos corridor — the proof market for the model.`,
+    icon: ShieldCheck,
+    title: 'You know who you ride with',
+    body: 'Before pickup you see the driver’s name, face and plate number, and every trip is recorded. Nobody should get into a car blind.',
   },
   {
-    year: 'Next',
-    icon: Globe2,
-    title: 'Expanding',
-    body: 'Abuja next. Accra and Nairobi on the roadmap — cities where shared-route behavior already exists.',
+    icon: MapPin,
+    title: 'Built for how the city already moves',
+    body: 'Lagos has shared rides for generations: danfo, keke, the neighbour heading your way. We add structure and trust to that; we don’t replace it.',
   },
 ];
 
-const CITIES = [
-  { city: 'Lagos', sub: 'Lagos State, Nigeria', status: 'Launching first' },
-  { city: 'Abuja', sub: 'FCT, Nigeria', status: 'Next' },
-  { city: 'Accra', sub: 'Greater Accra, Ghana', status: 'On the roadmap' },
-  { city: 'Nairobi', sub: 'Nairobi County, Kenya', status: 'On the roadmap' },
+const JOURNEY = [
+  {
+    when: '2020',
+    title: 'The bus stop',
+    body: 'Our founder was robbed in a “one chance” bus in Lagos, a car where the driver and the “passengers” work together. The question that followed: why are we still getting into strangers’ cars with no way of knowing who they are?',
+  },
+  {
+    when: '2023',
+    title: 'TAG-ALONG LTD',
+    body: `We registered the company in Lagos and asked ${survey.totalResponses} commuters what getting around costs them and what they wish were different. Price came first, then convenience and safety.`,
+  },
+  {
+    when: '2024–25',
+    title: 'Building',
+    body: 'The first grant came from the Tony Elumelu Foundation. The app, the matching and the payments were built in Lagos, end to end.',
+  },
+  {
+    when: '2026',
+    title: 'On the road',
+    body: 'In October a real rider and a real driver agreed a fare and shared their first trip on TagRides, and the app arrived on Google Play.',
+  },
 ];
 
 export default function AboutUsPage() {
   return (
     <main id="main-content" className="min-h-screen bg-background text-foreground-muted">
       <Header />
-      {/* HERO — two-column: copy left, Globe right (matches home page composition).
-          Starfield video fills the entire hero, then fades into the page bg at the
-          bottom so the rest of the page stays clean. */}
+
+      {/* INTRO */}
       <section className="relative isolate overflow-hidden">
-        {/* Starfield backdrop — pure CSS/SVG, covers the entire hero,
-            fades into the page at the bottom. */}
-        <Starfield className="absolute inset-0 -z-20 size-full" />
-        <div
-          className="pointer-events-none absolute inset-0 -z-10"
-          style={{
-            backgroundImage:
-              'linear-gradient(180deg, rgba(10,10,10,0.0) 0%, rgba(10,10,10,0.35) 55%, rgba(10,10,10,1) 100%)',
-          }}
-          aria-hidden="true"
-        />
         <div className="hero-light absolute inset-0 -z-10" aria-hidden="true" />
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 pt-28 pb-20 md:grid-cols-2 md:gap-20 md:pt-36 md:pb-28">
-          <Reveal className="max-w-2xl">
-            <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-foreground-muted backdrop-blur-sm">
-              <span className="relative flex size-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary/80" />
-                <span className="relative inline-flex size-1.5 rounded-full bg-primary" />
-              </span>
-              About {brand.name}
-            </p>
-            <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-foreground md:text-6xl">
-              We built {brand.name} for cities where people{' '}
-              <AuroraText
-                speed={0.8}
-                colors={['#008080', '#5F8F8F', '#F59E0B', '#BFE5E5', '#008080']}
-              >
-                already share routes.
-              </AuroraText>
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground-muted md:text-xl">
-              {brand.name} is a route-share platform built around what {survey.totalResponses}+{' '}
-              Lagos riders told us they wanted: danfo-level fare logic, private-car comfort, and the
-              accountability layer informal sharing never had.
-            </p>
-            <p className="mt-4 font-display text-sm font-semibold tracking-tight text-accent md:text-base">
-              {brand.catchphrase}
-            </p>
-          </Reveal>
-
-          {/* Earth Globe — real continents as a hex-polygon grid, auto-rotating
-              with expansion arcs from Lagos to next-city pins. */}
-          <Reveal delay={0.15} className="relative mx-auto w-full max-w-[480px] md:ml-auto">
-            <EarthGlobe />
-            <p className="mt-4 text-center text-xs uppercase tracking-[0.18em] text-foreground-muted">
-              Lagos · Abuja · Accra · Nairobi — and the corridors between
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* FOUNDER NOTE — contrast block, single principled paragraph, signed */}
-      <section className="relative">
-        <div className="mx-auto max-w-5xl px-6 pb-20 md:pb-28">
-          <Reveal>
-            <div className="relative overflow-hidden rounded-3xl border border-primary/40 bg-primary text-white">
-              <div
-                className="absolute inset-0"
-                style={{
-                  backgroundImage:
-                    'radial-gradient(circle at 8% 0%, rgba(255,255,255,0.18) 0, transparent 45%), radial-gradient(circle at 92% 100%, rgba(245,158,11,0.22) 0, transparent 50%)',
-                }}
-                aria-hidden="true"
-              />
-              <div className="relative px-8 py-14 md:px-16 md:py-20">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-                  Founding principle
-                </p>
-                <blockquote className="mt-5 font-display text-2xl font-bold leading-snug tracking-tight md:text-4xl">
-                  &ldquo;We didn&rsquo;t invent communal travel. Lagos had been sharing rides for
-                  generations before any app existed. What we did was give that natural way of
-                  moving the structure it always lacked — matching, verification, fare records, and
-                  accountability — without taking away the part that makes it work: drivers and
-                  riders agreeing directly.&rdquo;
-                </blockquote>
-                <p className="mt-8 font-mono text-xs uppercase tracking-[0.2em] text-white/85">
-                  — {brand.company}
-                </p>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Video */}
-      <section id="founder-film" className="relative scroll-mt-24 bg-surface/40">
-        <div className="mx-auto max-w-5xl px-6 py-14 md:py-28">
+        <div className="mx-auto max-w-4xl px-6 pt-28 pb-16 md:pt-36 md:pb-24">
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-              Watch the story
+              About us
             </p>
-            <h2 className="mt-3 max-w-3xl font-display text-3xl font-bold leading-tight tracking-tight text-foreground md:text-5xl">
-              The car is going there anyway.
+            <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground md:text-6xl">
+              We help people share the trips they are already making.
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground-muted md:text-xl">
+              {brand.name} is made by {brand.company}, a small team in Lagos. Every morning, cars
+              with empty seats drive past people waiting at bus stops, going the same way. We built
+              an app that lets them find each other, agree a fair price, and ride knowing who is
+              who.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* OUR STORY */}
+      <section id="founder-film" className="relative scroll-mt-24 bg-surface/40">
+        <div className="mx-auto max-w-5xl px-6 py-14 md:py-24">
+          <Reveal className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+              Our story
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-foreground md:text-5xl">
+              It started at a bus stop.
             </h2>
           </Reveal>
-          <Reveal delay={0.1} className="mt-10">
+          <RevealStagger className="mt-12 grid gap-8 md:grid-cols-2 md:gap-x-12">
+            {JOURNEY.map((step) => (
+              <RevealItem key={step.when} className="border-l-2 border-primary/40 pl-5">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+                  {step.when}
+                </p>
+                <p className="mt-1 font-display text-lg font-semibold tracking-tight text-foreground">
+                  {step.title}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-foreground-muted md:text-base">
+                  {step.body}
+                </p>
+              </RevealItem>
+            ))}
+          </RevealStagger>
+          <Reveal delay={0.1} className="mt-14">
+            <p className="mb-4 text-sm text-foreground-muted">
+              The full story, including footage from our first live trip:
+            </p>
             <StoryFilm showSupportLink />
           </Reveal>
         </div>
       </section>
 
-      {/* THE STORY — 3 richer blocks, each with eyebrow, icon, headline, body */}
+      {/* WHAT WE HOLD OURSELVES TO */}
       <section className="relative">
-        <div className="mx-auto max-w-6xl px-6 py-14 md:py-28">
+        <div className="mx-auto max-w-6xl px-6 py-14 md:py-24">
           <Reveal className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-              The story
+              What we stand for
             </p>
             <h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-foreground md:text-5xl">
-              Built first in Lagos, for the way many cities already move.
+              The promises behind every trip.
             </h2>
           </Reveal>
-          <RevealStagger className="mt-14 grid gap-6 md:grid-cols-3">
-            {STORY_BLOCKS.map((block) => {
-              const Icon = block.icon;
+          <RevealStagger className="mt-12 grid gap-5 sm:grid-cols-2">
+            {VALUES.map((value) => {
+              const Icon = value.icon;
               return (
                 <RevealItem
-                  key={block.eyebrow}
-                  className="group relative overflow-hidden rounded-3xl border border-border bg-surface p-7 transition hover:border-primary/40 hover:bg-elevated"
+                  key={value.title}
+                  className="rounded-3xl border border-border bg-surface p-7"
                 >
-                  <div className="absolute -right-8 -top-8 size-24 rounded-full bg-primary/10 blur-2xl opacity-0 transition-opacity group-hover:opacity-100" />
-                  <div className="relative flex size-10 items-center justify-center rounded-lg bg-primary/15 text-primary ring-1 ring-primary/30">
+                  <div className="flex size-10 items-center justify-center rounded-lg bg-primary/15 text-primary ring-1 ring-primary/30">
                     <Icon className="size-4" />
                   </div>
-                  <p className="relative mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-                    {block.eyebrow}
-                  </p>
-                  <h3 className="relative mt-2 font-display text-xl font-semibold leading-snug tracking-tight text-foreground">
-                    {block.title}
+                  <h3 className="mt-5 font-display text-xl font-semibold tracking-tight text-foreground">
+                    {value.title}
                   </h3>
-                  <p className="relative mt-3 text-sm leading-relaxed text-foreground-muted">
-                    {block.body}
+                  <p className="mt-2 text-sm leading-relaxed text-foreground-muted md:text-base">
+                    {value.body}
                   </p>
                 </RevealItem>
               );
@@ -233,145 +157,82 @@ export default function AboutUsPage() {
         </div>
       </section>
 
-      {/* MILESTONES — horizontal-feeling timeline (vertical stack on mobile) */}
+      {/* WHO WE ARE */}
       <section className="relative bg-surface/40">
-        <div className="mx-auto max-w-6xl px-6 py-14 md:py-28">
+        <div className="mx-auto max-w-5xl px-6 py-14 md:py-24">
           <Reveal className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-              Milestones
+              Who we are
             </p>
             <h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-foreground md:text-5xl">
-              The path from a survey to a launch.
+              A Lagos company, building for Lagos first.
             </h2>
+            <p className="mt-5 text-base leading-relaxed text-foreground-muted md:text-lg">
+              {brand.name} was founded by Oniya Olaiya, an electrical and electronics engineer who
+              builds the product end to end, from the app on your phone to the systems behind it.
+              We test on Lagos roads, and what riders and drivers tell us shapes what we build next.
+            </p>
           </Reveal>
-
-          <div className="relative mt-14">
-            {/* Connecting spine — horizontal on desktop, vertical on mobile */}
-            <div
-              className="pointer-events-none absolute left-4 top-0 hidden h-full w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-border to-transparent md:hidden"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute left-0 right-0 top-[28px] hidden h-px bg-gradient-to-r from-transparent via-border to-transparent md:block"
-              aria-hidden="true"
-            />
-
-            <RevealStagger className="grid gap-6 md:grid-cols-5 md:gap-4">
-              {MILESTONES.map((m, i) => {
-                const Icon = m.icon;
-                const isPrimary = i === 1 || i === 3; // accent the grant + the launch
-                return (
-                  <RevealItem key={m.year} className="relative">
-                    <div className="flex items-start gap-4 md:flex-col md:items-center md:text-center">
-                      <div
-                        className={`relative z-10 flex size-14 shrink-0 items-center justify-center rounded-full border bg-background font-mono text-xs font-semibold tracking-[0.1em] ${
-                          isPrimary
-                            ? 'border-primary/60 text-primary shadow-[0_0_0_6px_rgba(10,10,10,1)]'
-                            : 'border-border text-foreground-muted shadow-[0_0_0_6px_rgba(10,10,10,1)]'
-                        }`}
-                      >
-                        <Icon className="size-5" />
-                      </div>
-                      <div className="md:mt-5">
-                        <p
-                          className={`font-mono text-xs font-semibold uppercase tracking-[0.18em] ${
-                            isPrimary ? 'text-primary' : 'text-foreground-muted'
-                          }`}
-                        >
-                          {m.year}
-                        </p>
-                        <p className="mt-1 font-display text-base font-semibold tracking-tight text-foreground">
-                          {m.title}
-                        </p>
-                        <p className="mt-2 text-xs leading-relaxed text-foreground-muted">
-                          {m.body}
-                        </p>
-                      </div>
-                    </div>
-                  </RevealItem>
-                );
-              })}
-            </RevealStagger>
-          </div>
+          <Reveal delay={0.1} className="mt-10 grid gap-6 md:grid-cols-2">
+            <div className="rounded-3xl border border-border bg-background/40 p-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-foreground-muted">
+                Company
+              </p>
+              <p className="mt-3 font-display text-lg font-semibold text-foreground">
+                {brand.company}
+              </p>
+              <p className="mt-1 text-sm text-foreground-muted">
+                Registered in Nigeria · RC 7125444
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-foreground-muted">
+                {brand.location.fullAddress}
+              </p>
+            </div>
+            <div className="rounded-3xl border border-border bg-background/40 p-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-foreground-muted">
+                Supported by
+              </p>
+              <ul className="mt-3 space-y-2 text-sm text-foreground">
+                {backedBy.programs.map((program) => (
+                  <li key={program.name}>{program.name}</li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Three priorities — the survey */}
+      {/* GET IN TOUCH */}
       <section className="relative">
-        <div className="mx-auto max-w-6xl px-6 py-14 md:py-28">
+        <div className="mx-auto max-w-4xl px-6 py-14 text-center md:py-24">
           <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-              What riders told us
-            </p>
-            <h2 className="mt-3 max-w-3xl font-display text-3xl font-bold leading-tight tracking-tight text-foreground md:text-5xl">
-              Three priorities, ranked by 210 riders.
+            <h2 className="font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+              Talk to us
             </h2>
-          </Reveal>
-          <RevealStagger className="mt-12 grid gap-5 md:grid-cols-3">
-            {survey.demandFactors.slice(0, 3).map((factor, i) => (
-              <RevealItem
-                key={factor.label}
-                className="relative overflow-hidden rounded-3xl border border-border bg-elevated p-7"
+            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-foreground-muted md:text-lg">
+              Questions, ideas, a problem on a trip, or you would like to drive with us: we read
+              every message.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/contact-us"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition hover:bg-primary/90"
               >
-                <div className="absolute -right-6 -top-6 size-28 rounded-full bg-primary/12 blur-2xl" />
-                <p className="relative font-mono text-xs text-foreground-muted">#{i + 1}</p>
-                <p className="relative mt-2 font-mono text-5xl font-semibold tracking-tighter text-primary md:text-6xl">
-                  {factor.percent}%
-                </p>
-                <p className="relative mt-3 text-sm font-medium text-foreground">
-                  named {factor.label.toLowerCase()} as a top priority
-                </p>
-                <p className="relative mt-1 text-xs text-foreground-muted">
-                  {factor.count} of {survey.totalResponses} riders
-                </p>
-              </RevealItem>
-            ))}
-          </RevealStagger>
+                <Mail className="size-4" />
+                Contact us
+              </Link>
+              <Link
+                href="/support"
+                className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition hover:border-primary/50"
+              >
+                <MessageCircle className="size-4" />
+                Help and support
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Research carousel — proof-market charts */}
-      <LagosResearchCarousel />
-
-      {/* City roadmap */}
-      <section className="relative bg-surface/40">
-        <div className="mx-auto max-w-5xl px-6 py-14 md:py-28">
-          <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-              Where we&rsquo;re headed
-            </p>
-            <h2 className="mt-3 max-w-3xl font-display text-3xl font-bold leading-tight tracking-tight text-foreground md:text-5xl">
-              Lagos first. Then the cities that move the same way.
-            </h2>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-foreground-muted md:text-lg">
-              Lagos came first because Lagos taught us how. We expand into cities where daily
-              private ride-hail prices out the working class and shared-route behavior already
-              exists — from Accra to Nairobi, then beyond Africa.
-            </p>
-          </Reveal>
-          <RevealStagger className="mt-12 divide-y divide-border overflow-hidden rounded-3xl border border-border bg-background/40">
-            {CITIES.map((city) => (
-              <RevealItem
-                key={city.city}
-                className="flex items-center justify-between px-6 py-5 transition hover:bg-elevated"
-              >
-                <div>
-                  <p className="font-display text-lg font-semibold tracking-tight text-foreground">
-                    {city.city}
-                  </p>
-                  <p className="text-xs text-foreground-muted">{city.sub}</p>
-                </div>
-                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-                  {city.status}
-                </span>
-              </RevealItem>
-            ))}
-          </RevealStagger>
-        </div>
-      </section>
-
-      <BackedBy />
-      <FinalCTA />
       <Footer />
     </main>
   );
