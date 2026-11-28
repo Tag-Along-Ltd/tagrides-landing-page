@@ -30,12 +30,13 @@ export function Milestones() {
 
 function MilestoneRow({ item, index }) {
   const isLeft = index % 2 === 0;
-  const statusStyles = {
-    done:   'bg-primary border-primary',
-    now:    'bg-accent border-accent shadow-[0_0_0_6px_rgba(245,158,11,0.18)]',
-    next:   'bg-background border-primary/60',
-    future: 'bg-background border-border/40',
-  }[item.status] ?? 'bg-background border-border/40';
+  const statusStyles =
+    {
+      done: 'bg-primary border-primary',
+      now: 'bg-accent border-accent shadow-[0_0_0_6px_rgba(245,158,11,0.18)]',
+      next: 'bg-background border-primary/60',
+      future: 'bg-background border-border/40',
+    }[item.status] ?? 'bg-background border-border/40';
 
   return (
     <motion.li
@@ -52,9 +53,11 @@ function MilestoneRow({ item, index }) {
 
       {/* Card */}
       <div
-        className={isLeft
-          ? 'ml-10 md:col-start-1 md:mr-8 md:ml-0 md:text-right'
-          : 'ml-10 md:col-start-2 md:ml-8'}
+        className={
+          isLeft
+            ? 'ml-10 md:col-start-1 md:mr-8 md:ml-0 md:text-right'
+            : 'ml-10 md:col-start-2 md:ml-8'
+        }
       >
         <div className="font-mono text-xs tracking-wider text-foreground-muted md:text-sm">
           {item.when}

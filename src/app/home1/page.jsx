@@ -71,7 +71,7 @@ const Home1 = () => {
           aria-hidden="true"
         />
 
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 pt-24 pb-20 md:grid-cols-2 md:gap-20 md:pt-32 md:pb-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:gap-16 md:py-28">
           {/* Left: copy */}
           <div className="min-w-0 max-w-2xl">
             <p className="inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-surface/70 py-1.5 pr-4 pl-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-foreground-muted backdrop-blur-sm sm:text-xs sm:tracking-[0.16em] md:whitespace-nowrap md:tracking-[0.12em]">
@@ -94,8 +94,8 @@ const Home1 = () => {
             </h1>
 
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground-muted md:text-xl">
-              Car, bus, keke or okada: pick up riders already heading your way. Agree the fare
-              before pickup, keep your route, and let your empty seats pay their part.
+              Car, shared minibus, tricycle or motorcycle: pick up riders heading your way. Agree
+              the fare before pickup and earn from spare seats on journeys you already make.
             </p>
 
             <p className="mt-5 font-display text-sm font-semibold tracking-tight text-accent md:text-base">
@@ -128,7 +128,7 @@ const Home1 = () => {
             </div>
 
             <div className="mt-6 text-xs uppercase tracking-[0.18em] text-foreground-disabled">
-              Cars · minibuses · kekes · motorcycles · any vehicle with an empty seat
+              Cars · shared minibuses · tricycles · motorcycles · where permitted and enabled
             </div>
           </div>
 

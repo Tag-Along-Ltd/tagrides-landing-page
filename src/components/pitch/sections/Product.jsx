@@ -5,6 +5,7 @@ import { motion } from 'motion/react';
 import { PitchSection, SectionHeading } from '../motion/Section';
 import pitch from '@/data/pitch.json';
 import { resolvePitchProductScreen } from '@/data/pitchProductScreens';
+import { EvidenceLink } from '../EvidenceLink';
 
 // Product — four core flows shown as device-framed mockups. Each tile
 // has a diamond-clipped photo that lifts on hover; sequence fades in
@@ -32,7 +33,9 @@ export function Product() {
                 src={resolvePitchProductScreen(flow)}
                 alt={flow.title}
                 className="size-full rounded-[1.35rem] object-cover"
-                onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                }}
               />
             </PhoneFrame>
             <figcaption className="mt-4 text-center font-mono text-xs tracking-wide text-foreground-muted md:text-sm">
@@ -40,6 +43,10 @@ export function Product() {
             </figcaption>
           </motion.figure>
         ))}
+      </div>
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-3 text-xs text-foreground-muted">
+        <p>Real product screens from the MVP; sample data is used for presentation.</p>
+        <EvidenceLink href={data.sourceHref}>{data.sourceLabel}</EvidenceLink>
       </div>
     </PitchSection>
   );
@@ -60,7 +67,9 @@ function PhoneFrame({ index, children }) {
     <div className="relative mx-auto aspect-[9/19] w-full max-w-[200px] rounded-[2.35rem] bg-black p-2.5 shadow-[0_26px_80px_-46px_rgba(0,128,128,0.8)] ring-1 ring-white/10 transition group-hover:-translate-y-1 group-hover:ring-primary/40">
       {/* Content / fallback gradient lives inside the glass, not under the bezel. */}
       <div className="relative size-full overflow-hidden rounded-[1.55rem] bg-background ring-1 ring-white/10">
-        <div className={`absolute inset-0 bg-gradient-to-br ${gradients[index % gradients.length]}`} />
+        <div
+          className={`absolute inset-0 bg-gradient-to-br ${gradients[index % gradients.length]}`}
+        />
         <div className="relative z-0 size-full p-1">{children}</div>
       </div>
       {/* Device highlight + speaker notch sit on the shell, not on the screenshot. */}

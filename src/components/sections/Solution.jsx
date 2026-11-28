@@ -27,9 +27,8 @@ export function Solution() {
           </h2>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-foreground-muted md:text-lg">
             Tag-Along is the route-share mode in TagRides. You tell the app where you are already
-            going. Riders heading the same way request seats, agree fares with you before pickup,
-            and hop off along your route. Same road you were taking anyway. More paid seats. No
-            blind detours.
+            going. Riders heading the same way request seats and agree fares with you before pickup.
+            Your journey stays route-led while compatible riders use spare seats.
           </p>
         </Reveal>
 

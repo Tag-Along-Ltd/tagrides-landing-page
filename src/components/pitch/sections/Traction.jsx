@@ -3,6 +3,8 @@
 import { motion } from 'motion/react';
 
 import { PitchSection, SectionHeading } from '../motion/Section';
+import { EvidenceLink } from '../EvidenceLink';
+import { EvidencePreview } from '../EvidencePreview';
 import pitch from '@/data/pitch.json';
 
 // Traction — four hard proof points (n=210 surveyed, 90 waitlisted,
@@ -33,7 +35,23 @@ export function Traction() {
             <div className="mt-3 font-display text-sm font-bold text-foreground md:text-base">
               {p.label}
             </div>
-            <div className="mt-1 text-xs text-foreground-muted md:text-sm">{p.context}</div>
+            <div className="mt-1 text-xs leading-relaxed text-foreground-muted md:text-sm">
+              {p.context}
+            </div>
+            {p.href && (
+              <EvidenceLink href={p.href} className="mt-4 text-xs">
+                {p.label === 'Lagos riders surveyed' ? 'Research context' : 'View app listing'}
+              </EvidenceLink>
+            )}
+            {p.label === 'Lagos riders surveyed' && (
+              <EvidencePreview
+                src="/assets/pitch/research/rider-priorities.png"
+                alt="Survey of 210 Lagos riders showing 91.4% naming pricing, 72.9% convenience and 70% safety as priorities"
+                title="Rider priorities · July–August 2023"
+                caption="Company research sample. Respondents could select multiple priorities; not a statistically representative city estimate."
+                href={p.href}
+              />
+            )}
           </motion.div>
         ))}
       </div>

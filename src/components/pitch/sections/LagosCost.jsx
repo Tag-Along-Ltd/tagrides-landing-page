@@ -4,6 +4,8 @@ import { motion } from 'motion/react';
 
 import { PitchSection, SectionHeading } from '../motion/Section';
 import { Counter } from '../motion/Counter';
+import { EvidenceLink } from '../EvidenceLink';
+import { EvidencePreview } from '../EvidencePreview';
 import pitch from '@/data/pitch.json';
 
 // LagosCost — the killer data slide. Four headline counters, then a
@@ -63,8 +65,21 @@ export function LagosCost() {
           ))}
         </div>
 
-        <div className="mt-10 font-mono text-xs text-foreground-muted/60 md:text-sm">
-          {data.source}
+        <div className="mt-10 space-y-3">
+          <p className="max-w-4xl text-xs leading-relaxed text-foreground-muted md:text-sm">
+            {data.source}
+          </p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+            <EvidenceLink href={data.sourceHref}>{data.sourceLabel}</EvidenceLink>
+            <EvidenceLink href={data.analysisHref}>{data.analysisLabel}</EvidenceLink>
+            <EvidencePreview
+              src="/assets/pitch/research/route-comparison.png"
+              alt="Five historical route comparisons showing shared transport fare ranges alongside dedicated Bolt economy fares"
+              title="Historical Lagos route-cost research"
+              caption="Company observations from November 2024. Different transport products, not current quotes or measured TagRides savings."
+              href={data.analysisHref}
+            />
+          </div>
         </div>
       </div>
     </PitchSection>

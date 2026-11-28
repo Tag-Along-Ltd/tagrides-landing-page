@@ -3,6 +3,7 @@
 import { motion } from 'motion/react';
 
 import { PitchSection, SectionHeading } from '../motion/Section';
+import { EvidenceLink } from '../EvidenceLink';
 import pitch from '@/data/pitch.json';
 
 // BusinessModel — two-revenue-line story with a pricing-philosophy
@@ -28,9 +29,7 @@ export function BusinessModel() {
             className="rounded-2xl bg-elevated/70 p-8 ring-1 ring-border/40 md:p-10"
           >
             <div className="flex items-center justify-between">
-              <div className="font-mono text-xs tracking-[0.2em] text-primary">
-                STREAM 0{i + 1}
-              </div>
+              <div className="font-mono text-xs tracking-[0.2em] text-primary">STREAM 0{i + 1}</div>
               <div className="rounded-full bg-primary/10 px-3 py-1 font-mono text-xs font-semibold text-primary">
                 {s.share}
               </div>
@@ -70,6 +69,9 @@ export function BusinessModel() {
           ))}
         </div>
       </div>
+      <EvidenceLink href={data.sourceHref} className="mt-6 text-xs">
+        {data.sourceLabel}
+      </EvidenceLink>
     </PitchSection>
   );
 }

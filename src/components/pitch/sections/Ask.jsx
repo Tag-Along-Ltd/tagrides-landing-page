@@ -150,7 +150,11 @@ export function Ask({ audience = 'investor' }) {
                       initial={{ width: 0 }}
                       whileInView={{ width: `${u.pct}%` }}
                       viewport={{ once: true, margin: '-60px' }}
-                      transition={{ duration: 0.9, delay: 0.7 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{
+                        duration: 0.9,
+                        delay: 0.7 + i * 0.08,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
                       className="h-full bg-accent"
                     />
                   </div>
@@ -211,7 +215,9 @@ export function Ask({ audience = 'investor' }) {
           <div className="font-mono text-xs tracking-[0.24em] text-primary-foreground/80 md:text-sm">
             TALK TO US
           </div>
-          <div className="mt-4 font-display text-2xl font-bold md:text-3xl">{data.contact.name}</div>
+          <div className="mt-4 font-display text-2xl font-bold md:text-3xl">
+            {data.contact.name}
+          </div>
           <div className="mt-1 text-sm text-primary-foreground/80 md:text-base">
             {data.contact.role}
           </div>
@@ -269,7 +275,9 @@ function ContactRow({ icon: Icon, label, value, href, external = false }) {
         </div>
         <div className="truncate font-sans text-sm font-semibold md:text-base">{value}</div>
       </div>
-      {external && <ArrowUpRight className="size-4 text-primary-foreground/60 group-hover:text-primary-foreground" />}
+      {external && (
+        <ArrowUpRight className="size-4 text-primary-foreground/60 group-hover:text-primary-foreground" />
+      )}
     </a>
   );
 }

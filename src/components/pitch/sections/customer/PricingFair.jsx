@@ -3,6 +3,7 @@
 import { motion } from 'motion/react';
 
 import { PitchSection, SectionHeading } from '../../motion/Section';
+import { EvidenceLink } from '../../EvidenceLink';
 import pitch from '@/data/pitch.json';
 
 // PricingFair — customer-facing version of the cost-comparison slide.
@@ -65,6 +66,9 @@ export function PricingFair() {
           );
         })}
       </div>
+      <EvidenceLink href={data.sourceHref} className="mt-6 text-xs">
+        {data.sourceLabel}
+      </EvidenceLink>
     </PitchSection>
   );
 }

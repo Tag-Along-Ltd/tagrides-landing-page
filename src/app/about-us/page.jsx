@@ -47,7 +47,7 @@ const JOURNEY = [
   {
     when: '2023',
     title: 'TAG-ALONG LTD',
-    body: `We registered the company in Lagos and asked ${survey.totalResponses} commuters what getting around costs them and what they wish were different. Price came first, then convenience and safety.`,
+    body: `We registered the company in Lagos. Between July and August, we asked ${survey.totalResponses} commuters what getting around costs them and what they wish were different. Price came first, then convenience and safety.`,
   },
   {
     when: '2024–25',
@@ -158,7 +158,7 @@ export default function AboutUsPage() {
       </section>
 
       {/* WHO WE ARE */}
-      <section className="relative bg-surface/40">
+      <section id="research" className="relative scroll-mt-24 bg-surface/40">
         <div className="mx-auto max-w-5xl px-6 py-14 md:py-24">
           <Reveal className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
@@ -169,10 +169,28 @@ export default function AboutUsPage() {
             </h2>
             <p className="mt-5 text-base leading-relaxed text-foreground-muted md:text-lg">
               {brand.name} was founded by Oniya Olaiya, an electrical and electronics engineer who
-              builds the product end to end, from the app on your phone to the systems behind it.
-              We test on Lagos roads, and what riders and drivers tell us shapes what we build next.
+              builds the product end to end, from the app on your phone to the systems behind it. We
+              test on Lagos roads, and what riders and drivers tell us shapes what we build next.
             </p>
           </Reveal>
+          <div className="mt-8 rounded-2xl border border-border bg-background/40 p-6 md:p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+              Our rider research · July–August 2023
+            </p>
+            <p className="mt-3 text-base leading-relaxed text-foreground-muted md:text-lg">
+              We surveyed {survey.totalResponses} Lagos riders. {survey.demandFactors[0].count}{' '}
+              named pricing as a priority, {survey.demandFactors[1].count} named convenience, and{' '}
+              {survey.demandFactors[2].count} named safety. This was a company research sample, not
+              a statistically representative estimate for every Lagos resident.
+            </p>
+            <Link
+              href="/blog/everyday-mobility-rider-budget-and-choice"
+              className="mt-5 inline-flex text-sm font-semibold text-primary-soft underline decoration-primary/50 underline-offset-4"
+            >
+              Read the rider-affordability analysis and sources
+            </Link>
+          </div>
+
           <Reveal delay={0.1} className="mt-10 grid gap-6 md:grid-cols-2">
             <div className="rounded-3xl border border-border bg-background/40 p-7">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-foreground-muted">

@@ -3,6 +3,7 @@
 import { motion } from 'motion/react';
 
 import { PitchSection, SectionHeading } from '../motion/Section';
+import { EvidenceLink } from '../EvidenceLink';
 import pitch from '@/data/pitch.json';
 
 // Impact — economic + SDG alignment, especially valuable for judges
@@ -39,13 +40,16 @@ export function Impact() {
         </div>
         <div className="flex flex-wrap gap-3 md:gap-4">
           {data.sdgs.map((s, i) => (
-            <motion.div
+            <motion.a
               key={s.code}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
               initial={{ opacity: 0, scale: 0.92 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.4, delay: i * 0.08 }}
-              className="flex items-center gap-3 rounded-full bg-background/70 px-4 py-2.5 ring-1 ring-border/40 md:px-5 md:py-3"
+              className="flex items-center gap-3 rounded-full bg-background/70 px-4 py-2.5 ring-1 ring-border/40 transition hover:ring-primary/50 md:px-5 md:py-3"
             >
               <span className="rounded-full bg-primary/15 px-2 py-0.5 font-mono text-xs font-bold text-primary">
                 {s.code}
@@ -53,9 +57,16 @@ export function Impact() {
               <span className="font-display text-sm font-semibold text-foreground md:text-base">
                 {s.title}
               </span>
-            </motion.div>
+            </motion.a>
           ))}
         </div>
+        <p className="mt-5 text-xs leading-relaxed text-foreground-muted">
+          Intended contribution, not certified impact. Public-pilot outcomes still need to be
+          measured.{' '}
+          <EvidenceLink href="/blog/shared-journeys-cities-climate-and-investment">
+            Read our impact reasoning and sources
+          </EvidenceLink>
+        </p>
       </div>
     </PitchSection>
   );

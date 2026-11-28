@@ -3,6 +3,7 @@
 import { motion } from 'motion/react';
 
 import { PitchSection, SectionHeading } from '../motion/Section';
+import { EvidenceLink } from '../EvidenceLink';
 import pitch from '@/data/pitch.json';
 
 // Team — founders + advisers. Diamond-cropped avatars to echo the
@@ -24,9 +25,11 @@ export function Team() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 0.6, delay: i * 0.1 }}
-              className={isAdviser
-                ? 'rounded-2xl bg-background/40 p-6 ring-1 ring-border/20 md:p-8'
-                : 'rounded-2xl bg-elevated/70 p-6 ring-1 ring-border/40 md:p-8'}
+              className={
+                isAdviser
+                  ? 'rounded-2xl bg-background/40 p-6 ring-1 ring-border/20 md:p-8'
+                  : 'rounded-2xl bg-elevated/70 p-6 ring-1 ring-border/40 md:p-8'
+              }
             >
               <div className="mx-auto size-28 md:size-32">
                 <div className="relative size-full rotate-45 overflow-hidden rounded-2xl ring-2 ring-border/60">
@@ -35,11 +38,16 @@ export function Team() {
                     src={m.image}
                     alt={m.name}
                     className="size-full -rotate-45 scale-150 object-cover"
-                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                    }}
                   />
-                  <div className={isAdviser
-                    ? 'absolute inset-0 -z-10 -rotate-45 scale-150 bg-gradient-to-br from-accent/30 to-accent/10'
-                    : 'absolute inset-0 -z-10 -rotate-45 scale-150 bg-gradient-to-br from-primary/40 to-primary/10'}
+                  <div
+                    className={
+                      isAdviser
+                        ? 'absolute inset-0 -z-10 -rotate-45 scale-150 bg-gradient-to-br from-accent/30 to-accent/10'
+                        : 'absolute inset-0 -z-10 -rotate-45 scale-150 bg-gradient-to-br from-primary/40 to-primary/10'
+                    }
                   />
                 </div>
               </div>
@@ -47,9 +55,12 @@ export function Team() {
                 <div className="font-display text-base font-bold text-foreground md:text-lg">
                   {m.name}
                 </div>
-                <div className={isAdviser
-                  ? 'mt-1 font-mono text-xs tracking-wide text-accent md:text-sm'
-                  : 'mt-1 font-mono text-xs tracking-wide text-primary md:text-sm'}
+                <div
+                  className={
+                    isAdviser
+                      ? 'mt-1 font-mono text-xs tracking-wide text-accent md:text-sm'
+                      : 'mt-1 font-mono text-xs tracking-wide text-primary md:text-sm'
+                  }
                 >
                   {m.role}
                 </div>
@@ -61,6 +72,9 @@ export function Team() {
           );
         })}
       </div>
+      <EvidenceLink href="/about-us" className="mt-8 text-xs">
+        Founder story, engineering background and first-trip account
+      </EvidenceLink>
     </PitchSection>
   );
 }

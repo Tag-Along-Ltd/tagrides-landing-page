@@ -18,7 +18,7 @@ export function Cover() {
   return (
     <section
       id="cover"
-      className="relative isolate flex min-h-[100svh] snap-start items-center overflow-hidden bg-background px-6 py-24 md:px-12 md:py-32 lg:px-20"
+      className="pitch-section relative isolate flex items-center overflow-hidden bg-background px-6 py-16 md:min-h-[100svh] md:px-12 md:py-32 lg:px-20"
     >
       {/* Local video backdrop — same compressed asset family as the homepage. */}
       <video
@@ -137,10 +137,18 @@ export function Cover() {
 // stacking animation work on top of the scroll-snap deck.
 function RouteDots() {
   const dots = [
-    { x: 8,  y: 18, d: 1.4 }, { x: 24, y: 32, d: 0.9 }, { x: 38, y: 12, d: 1.1 },
-    { x: 52, y: 28, d: 1.6 }, { x: 68, y: 18, d: 1.0 }, { x: 82, y: 36, d: 1.3 },
-    { x: 92, y: 60, d: 1.2 }, { x: 76, y: 72, d: 0.8 }, { x: 56, y: 80, d: 1.5 },
-    { x: 36, y: 68, d: 1.1 }, { x: 14, y: 78, d: 1.4 }, { x: 4,  y: 52, d: 0.9 },
+    { x: 8, y: 18, d: 1.4 },
+    { x: 24, y: 32, d: 0.9 },
+    { x: 38, y: 12, d: 1.1 },
+    { x: 52, y: 28, d: 1.6 },
+    { x: 68, y: 18, d: 1.0 },
+    { x: 82, y: 36, d: 1.3 },
+    { x: 92, y: 60, d: 1.2 },
+    { x: 76, y: 72, d: 0.8 },
+    { x: 56, y: 80, d: 1.5 },
+    { x: 36, y: 68, d: 1.1 },
+    { x: 14, y: 78, d: 1.4 },
+    { x: 4, y: 52, d: 0.9 },
   ];
   return (
     <svg className="size-full" viewBox="0 0 100 100" preserveAspectRatio="none">

@@ -4,7 +4,10 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 
 import { PitchSection, SectionHeading } from '../motion/Section';
+import Image from 'next/image';
+
 import { PersonaIllustration } from '../PersonaIllustration';
+import { EvidenceLink, EvidenceNote } from '../EvidenceLink';
 import pitch from '@/data/pitch.json';
 
 // Problem — Fatima (rider) + Emeka (driver). Two-sided pain, presented
@@ -15,11 +18,48 @@ export function Problem() {
     <PitchSection id="problem" tone="surface" watermark="mark-br">
       <SectionHeading eyebrow={data.eyebrow} title={data.title} subtitle={data.subtitle} />
 
-      <div className="mt-16 grid gap-8 md:mt-24 md:grid-cols-2 md:gap-10">
+      <div className="mt-12 grid gap-8 md:grid-cols-2 md:gap-6">
         {data.personas.map((p, i) => (
           <PersonaCard key={p.name} persona={p} index={i} />
         ))}
       </div>
+
+      <motion.figure
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-80px' }}
+        transition={{ duration: 0.6 }}
+        className="mt-6 grid overflow-hidden rounded-2xl bg-background/55 ring-1 ring-border/30 md:grid-cols-[240px_1fr]"
+      >
+        <div className="relative aspect-[16/7] md:aspect-auto md:min-h-40">
+          <Image
+            src={data.image.src}
+            alt={data.image.alt}
+            fill
+            unoptimized
+            sizes="(max-width: 768px) 100vw, 240px"
+            className="object-cover object-[50%_40%]"
+          />
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent"
+          />
+        </div>
+        <figcaption className="flex flex-col justify-center gap-3 p-6">
+          <p className="max-w-2xl text-sm leading-relaxed text-foreground md:text-base">
+            {data.image.caption}
+          </p>
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-foreground-muted">
+            <EvidenceLink href={data.sourceHref}>{data.sourceLabel}</EvidenceLink>
+            <EvidenceLink href={data.image.creditHref}>{data.image.creditLabel}</EvidenceLink>
+          </div>
+        </figcaption>
+      </motion.figure>
+
+      <EvidenceNote className="mt-5">
+        Personas are composites, not testimonials. Historical route prices are company observations;
+        they illustrate a trade-off, not a market-wide average or promised saving.
+      </EvidenceNote>
     </PitchSection>
   );
 }
@@ -48,7 +88,11 @@ function PersonaCard({ persona, index }) {
       {/* Accent stripe down the left edge */}
       <div
         aria-hidden
-        className={accent === 'primary' ? 'absolute top-0 bottom-0 left-0 w-1 bg-primary' : 'absolute top-0 bottom-0 left-0 w-1 bg-accent'}
+        className={
+          accent === 'primary'
+            ? 'absolute top-0 bottom-0 left-0 w-1 bg-primary'
+            : 'absolute top-0 bottom-0 left-0 w-1 bg-accent'
+        }
       />
 
       <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
@@ -75,7 +119,13 @@ function PersonaCard({ persona, index }) {
         </div>
 
         <div>
-          <div className={accent === 'primary' ? 'font-mono text-xs tracking-[0.2em] text-primary' : 'font-mono text-xs tracking-[0.2em] text-accent'}>
+          <div
+            className={
+              accent === 'primary'
+                ? 'font-mono text-xs tracking-[0.2em] text-primary'
+                : 'font-mono text-xs tracking-[0.2em] text-accent'
+            }
+          >
             {index === 0 ? 'RIDER' : 'DRIVER'}
           </div>
           <h3 className="mt-1 font-display text-2xl font-bold text-foreground md:text-3xl">
@@ -103,9 +153,11 @@ function PersonaCard({ persona, index }) {
           >
             <span
               aria-hidden
-              className={accent === 'primary'
-                ? 'mt-2 size-1.5 shrink-0 rotate-45 bg-primary'
-                : 'mt-2 size-1.5 shrink-0 rotate-45 bg-accent'}
+              className={
+                accent === 'primary'
+                  ? 'mt-2 size-1.5 shrink-0 rotate-45 bg-primary'
+                  : 'mt-2 size-1.5 shrink-0 rotate-45 bg-accent'
+              }
             />
             <span>{point}</span>
           </motion.li>

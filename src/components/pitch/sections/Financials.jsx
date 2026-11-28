@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import { motion } from 'motion/react';
 
 import { PitchSection, SectionHeading } from '../motion/Section';
+import { EvidenceLink } from '../EvidenceLink';
 import pitch from '@/data/pitch.json';
 
 const ReactECharts = dynamic(() => import('echarts-for-react'), { ssr: false });
@@ -131,6 +132,9 @@ export function Financials() {
           ))}
         </div>
       </div>
+      <EvidenceLink href={data.sourceHref} className="mt-6 text-xs">
+        {data.sourceLabel}
+      </EvidenceLink>
     </PitchSection>
   );
 }

@@ -60,7 +60,7 @@
         ],
         "milestones": [
           "Month 3 after funding: Yaba ↔ Lagos Island corridor live to the public",
-          "Month 6: 300 verified drivers across cars, buses and kekes on the corridor",
+          "Month 6: 300 verified drivers across cars, shared minibuses and tricycles on the corridor",
           "Month 12: 20,000 monthly riders, about $18K monthly revenue",
           "Month 18: unit economics proven on one corridor, seed-ready with the next corridor scoped"
         ]
@@ -149,39 +149,48 @@
   "cover": {
     "eyebrow": "TAG-ALONG LTD · LAGOS FIRST",
     "title": "Their route. Your ride.",
-    "subtitle": "Built first in Lagos for everyone daily ride-hail leaves behind. Cars, buses, kekes and okadas already heading your way pick you up, you agree the fare directly, and you pay only for your leg of the trip.",
+    "subtitle": "TagRides turns journeys drivers already make into accountable shared transport. Riders agree a fare for a seat on a compatible route, keep backup options until boarding, and travel with verified drivers, live trip tracking and a digital record.",
     "presenter": "Oniya Olaiya, Founder & CEO",
     "version": "v1.0 · 2026"
   },
 
   "problem": {
-    "eyebrow": "THE PROBLEM",
-    "title": "Lagos commutes punish everyone — and reward no one.",
-    "subtitle": "Riders overpay or suffer. Drivers waste empty seats. The same math punishes every emerging-market megacity. We're starting in Lagos because we know its streets.",
+    "eyebrow": "THE DAILY TRADE-OFF",
+    "title": "The city already shares. The system does not help it coordinate.",
+    "subtitle": "Shared transport gives Lagos reach and affordability. Private ride-hailing adds convenience and digital records. Too many riders still have to choose between those benefits—and too many drivers cannot monetise the empty seats beside them.",
     "personas": [
       {
-        "name": "Fatima",
-        "role": "Banker, 32",
-        "location": "Lagos Island → VI",
+        "name": "A rider's morning",
+        "role": "Composite, based on our rider research",
+        "location": "Mainland → Lagos Island",
         "image": "/assets/pitch/persona-fatima.jpg",
         "pain": [
-          "Pays ₦4,500–₦7,400 daily for Bolt to feel safe — 6–10× what a danfo costs.",
-          "Loses 30+ hours a month to traffic and stop-and-go pickups.",
-          "Doesn't trust danfos: no records, no accountability, no comfort."
+          "A dedicated car can make the daily commute feel structured, but its whole-vehicle price is hard to repeat.",
+          "An informal shared seat fits the budget, but the roadside decision may offer little identity or fare history.",
+          "The real need is not simply 'cheaper'. It is an affordable journey you can understand and account for."
         ]
       },
       {
-        "name": "Emeka",
-        "role": "Lecturer & freelance driver, 38",
-        "location": "Mainland → Lagos Island",
+        "name": "A driver's ordinary journey",
+        "role": "Composite, based on route research",
+        "location": "Same road. Same fuel. Empty seats.",
         "image": "/assets/pitch/persona-emeka.jpg",
         "pain": [
-          "Drives Lagos roads daily — 3 empty seats every trip.",
-          "Bolt detours kill his schedule and his fuel margin.",
-          "No way to earn from the route he's already taking."
+          "The driver is already paying for the vehicle, fuel and time in traffic.",
+          "Compatible riders may be waiting along the route, but there is no efficient way to discover them.",
+          "Spare capacity has value only if matching preserves the driver's journey and makes the agreement clear."
         ]
       }
-    ]
+    ],
+    "image": {
+      "src": "/assets/pitch/context/lagos-local-bus.jpg",
+      "alt": "A shared passenger minibus on a Lagos street",
+      "caption": "Shared transport is already part of Lagos. We are adding coordination and accountability—not dismissing the people or model that make it work.",
+      "creditLabel": "Local Bus for transport in Lagos · Jonywikis / Wikimedia Commons · CC0",
+      "creditHref": "https://commons.wikimedia.org/wiki/File:Local_Bus_for_transport_in_Lagos.jpg"
+    },
+    "sourceLabel": "Read the founder’s account and our rider research",
+    "sourceHref": "/about-us"
   },
 
   "lagosCost": {
@@ -236,28 +245,32 @@
       },
       { "from": "Ajah", "to": "Lekki", "minNaira": 1000, "maxNaira": 1500, "boltNaira": 5700 }
     ],
-    "source": "TagRides company research: early survey of 210 Lagos riders; separate November 2024 fare research described as 30 routes / 30 respondents, with 10 published examples shown here."
+    "source": "TagRides company research: early survey of 210 Lagos riders; separate November 2024 fare research described as 30 routes / 30 respondents, with 10 published examples shown here.",
+    "sourceLabel": "Our survey sample and rider-priority findings",
+    "sourceHref": "/about-us#research",
+    "analysisLabel": "Read the whole-journey affordability analysis",
+    "analysisHref": "/blog/everyday-mobility-rider-budget-and-choice"
   },
 
   "solution": {
     "eyebrow": "THE SOLUTION",
     "title": "Tag along the routes drivers already drive.",
-    "subtitle": "Any vehicle with an empty seat can join: car, minibus, keke or motorcycle where lawful. Drivers stay on their route. Riders walk to a parked driver or to a pickup point on a moving driver's route.",
+    "subtitle": "Built for route-shared transport across cars, shared minibuses, tricycles and motorcycles where locally permitted and enabled. Drivers publish their journeys; riders buy a seat for a compatible segment, with identity, live tracking and trip records around the exchange.",
     "mechanics": [
       {
         "step": "1",
         "title": "Drivers share their trip",
-        "detail": "A driver in any vehicle enters where they are going and how many seats are free. Parked at a loading point or already moving, they stay on their own route."
+        "detail": "A driver enters where they are going and how many seats are free. TagRides matches riders whose journeys fit that route and its remaining capacity."
       },
       {
         "step": "2",
-        "title": "Riders send offers",
-        "detail": "TagRides suggests a fair price for the part of the route the rider shares. Riders can offer to several drivers; each accepts or counters once."
+        "title": "Riders compare and offer",
+        "detail": "TagRides suggests a draft fare for the shared segment. A rider can offer to several drivers; each driver accepts, declines or counters once."
       },
       {
         "step": "3",
-        "title": "First agreed driver picks up",
-        "detail": "The first driver who agrees becomes the pickup, and the others stay as backups. The seat is only confirmed when the rider boards."
+        "title": "Options stay open until boarding",
+        "detail": "The first agreement becomes the selected pickup and later agreements remain backups. The rider can switch before the boarding handshake commits the seat."
       }
     ]
   },
@@ -265,7 +278,9 @@
   "product": {
     "eyebrow": "THE PRODUCT",
     "title": "Built in Flutter and Go. Android app in Google Play testing.",
-    "subtitle": "The full rider and driver flow runs on our own AWS backend. The Android app is in Google Play internal testing; the first public corridor launches after the round.",
+    "subtitle": "The full rider and driver flow runs on our own AWS backend. The Android app is in Google Play testing; the first public corridor launches after the round.",
+    "sourceLabel": "Open the current TagRides listing on Google Play",
+    "sourceHref": "https://play.google.com/store/apps/details?id=com.tagrides.app",
     "flows": [
       {
         "screen": "searchDestination",
@@ -291,9 +306,42 @@
   },
 
   "market": {
-    "eyebrow": "THE MARKET",
-    "title": "Start with one corridor. Every dense city has more.",
-    "subtitle": "TagRides fills empty seats in cars, buses, kekes and motorcycles where lawful, without creating a new driver trip. Sized bottom-up from our own pricing: ₦1,200 average shared fare, 15% take rate.",
+    "eyebrow": "THE MARKET, FROM THE STREET UP",
+    "title": "A corridor business first. A repeatable transport layer after that.",
+    "subtitle": "We are not claiming an invented global market size. Start with repeated rider–driver overlap on one Lagos corridor, prove completed paid journeys, then apply the same route economics to other dense corridors.",
+    "evidence": [
+      {
+        "label": "INDEPENDENT CONTEXT",
+        "value": "6 in 10",
+        "title": "urban residents have convenient access to public transport",
+        "detail": "The UN’s 2024 SDG report used 2023 observations from 2,039 cities in 188 countries. This measures access, not the number of people priced out of ride-hailing.",
+        "sourceLabel": "UN SDG Goal 11 · transport access",
+        "href": "https://unstats.un.org/sdgs/report/2024/Goal-11/"
+      },
+      {
+        "label": "LAGOS CONTEXT",
+        "value": "9M+",
+        "title": "passenger journeys on the Blue Line’s first three years",
+        "detail": "LAMATA reports more than 70,000 trips and about 94 daily services by September 2026. Evidence of demand for predictable shared transport—not evidence of TagRides demand.",
+        "sourceLabel": "LAMATA · Blue Line three-year report",
+        "href": "https://www.lamata-ng.com/2026/09/05/three-years-on-blue-line-moves-9m-passengers-in-70000-trips/"
+      },
+      {
+        "label": "MARKET DIRECTION",
+        "value": "8",
+        "title": "Quality Bus Corridors in Lagos’s bus-industry transition",
+        "detail": "LAMATA and the transport unions describe a shift toward structured operators, digital fare collection and regulated routes. This is context for collaboration and formalisation, not a TagRides partnership.",
+        "sourceLabel": "LAMATA · Bus Industry Transition Programme",
+        "href": "https://www.lamata-ng.com/2026/08/19/nurtw-rtean-sign-historic-agreement-to-drive-lagos-bus-industry-transition-programme-2/"
+      }
+    ],
+    "entry": {
+      "title": "The wedge is overlap, not population.",
+      "detail": "A useful corridor has repeated journeys in the same direction, at compatible times, with reachable pickups and drivers who already intend to travel. We validate those conditions before spending to acquire a city.",
+      "metric": "Repeated journeys × compatible supply × reachable pickups",
+      "sourceLabel": "Read our corridor-validation method",
+      "href": "/research/corridor-method"
+    },
     "scale": [
       {
         "label": "1 corridor",
@@ -328,23 +376,27 @@
         "label": "Assumed naira per US dollar"
       }
     ],
-    "source": "TagRides scenario model, not a third-party forecast. Fare value = rides × ₦1,200 × 365 ÷ ₦1,550/$; revenue = 15% of fare value."
+    "source": "TagRides scenario model, not a third-party forecast. Fare value = rides × ₦1,200 × 365 ÷ ₦1,550/$; revenue = 15% of fare value.",
+    "sourceLabel": "How we think about marginal route economics",
+    "sourceHref": "/blog/marginal-zero-economics"
   },
 
   "model": {
     "eyebrow": "BUSINESS MODEL",
     "title": "Earn when a rider fills an empty seat.",
-    "subtitle": "Along does not pay drivers to approach. If a pickup fails, the driver stays on the original route. TagRides earns only when the rider boards.",
+    "subtitle": "Along matches riders to a driver's existing route instead of paying for a dedicated pickup journey. The platform earns a commission from completed, settled rides.",
+    "sourceLabel": "Why an existing journey changes the economics",
+    "sourceHref": "/blog/marginal-zero-economics",
     "streams": [
       {
         "label": "Commission on rider fares",
         "share": "15%",
-        "detail": "Taken only when the rider boards. Driver and rider see the fee up front."
+        "detail": "The fare is agreed before pickup and settled at drop-off. Drivers see the platform fee and their net earnings; riders see their own gross fare."
       },
       {
         "label": "Platform services",
         "share": "B2B",
-        "detail": "Route intelligence, driver verification, and fare-estimate tools for logistics, fintech, and mobility partners under TAG-ALONG LTD."
+        "detail": "Planned later: route intelligence, driver verification and fare-estimate tools for logistics, fintech and mobility partners. No current B2B revenue is assumed in this stream."
       }
     ],
     "pricing": [
@@ -386,7 +438,7 @@
         "detail": "Target: onboard 300 verified drivers and route operators who already travel daily Yaba ↔ Island routes.",
         "tactics": [
           "Onboarding incentive: ₦15K signup + first-50-rides bonus",
-          "Recruit car owners, bus and keke operators who already run Mainland-Island routes",
+          "Recruit car owners and shared-minibus or tricycle operators who already run Mainland-Island routes",
           "Driver community ops (WhatsApp groups, weekly meetups)",
           "Partner with vehicle inspection + insurance providers"
         ]
@@ -397,7 +449,7 @@
         "icon": "demand",
         "detail": "20,000 monthly active riders along the Yaba commute belt.",
         "tactics": [
-          "Scheduled morning and evening departures: riders book a held seat ahead, walk-ups fill the rest",
+          "Planned scheduled morning and evening departures: test held seats alongside live Along requests",
           "Referral economy (₦500 credit per converted invite)",
           "UNILAG + YabaTech campus brand ambassadors",
           "Content SEO targeting Lagos commute queries (Yaba → CMS, Sabo → Marina etc)"
@@ -432,11 +484,11 @@
     "subtitle": "Illustrative composite voices based on rider research, not attributed testimonials. TagRides starts in Lagos because Lagos makes the problem impossible to ignore.",
     "complaints": [
       {
-        "quote": "I'm paying ₦5,000 to Bolt every morning so I don't have to sit in a danfo. That's ₦100,000 a month I don't have to lose.",
+        "quote": "I'm paying ₦5,000 to Bolt every morning so I don't have to use informal shared transport. That's ₦100,000 a month I don't have to lose.",
         "persona": "Banker, 27, VI"
       },
       {
-        "quote": "I wait 20 minutes for a danfo to fill, then 90 minutes in traffic. By the time I get to work I'm already tired.",
+        "quote": "I wait 20 minutes for a shared minibus to fill, then 90 minutes in traffic. By the time I get to work I'm already tired.",
         "persona": "NYSC corper, 23, Ikeja"
       },
       {
@@ -452,23 +504,23 @@
 
   "howItWorks": {
     "eyebrow": "HOW IT WORKS",
-    "title": "Three taps. One ride. Real savings.",
-    "subtitle": "We took everything you already do — find a driver going your way, agree a fair price, hop in — and added the records, ratings, and trip visibility around it.",
+    "title": "Find a route. Agree a seat price. Ride with a record.",
+    "subtitle": "We took the familiar shared-transport exchange — find a driver going your way, agree a price, hop in — and added verified identities, live trip tracking and trip records.",
     "steps": [
       {
         "title": "Tell us where you're going",
-        "detail": "Type your destination. TagRides finds drivers already heading that way.",
+        "detail": "Enter your destination. TagRides finds drivers whose routes can cover your journey.",
         "hint": "Pilot target: surface route matches in under 90 seconds."
       },
       {
-        "title": "Send the fare offer",
-        "detail": "Start with the system's draft. The driver accepts or counters once; you accept, decline, or leave the response open.",
-        "hint": "Danfo-level fare logic, with a trip record."
+        "title": "Compare drivers and agree the fare",
+        "detail": "Start with the draft fare or make an offer. Each driver can accept, decline or counter once; accepted alternatives can remain as backups until boarding.",
+        "hint": "You pay the agreed fare for your own journey, not a promise of the cheapest ride."
       },
       {
-        "title": "Get in. Get there. Get on with it.",
-        "detail": "Verified driver. Trip tracked. Rate them when you arrive. Move on with your day.",
-        "hint": "Both sides rate each other; bad actors leave the network."
+        "title": "Board, follow the trip and rate",
+        "detail": "Meet the verified driver, follow your journey in the app and rate each other after completion.",
+        "hint": "Your route, fare and trip participants form a digital record."
       }
     ]
   },
@@ -476,16 +528,16 @@
   "modes": {
     "eyebrow": "TWO MODES, ONE APP",
     "title": "Tag-Along first. Direct comes later.",
-    "subtitle": "The private MVP focuses on Tag-Along — share the route, share the fare. A dedicated whole-car Direct option is planned for a later release.",
+    "subtitle": "The private MVP focuses on Tag-Along: buy a seat on a compatible driver journey, with verified identities and a digital trip record. A dedicated whole-car Direct option is planned for a later release.",
     "modes": [
       {
         "name": "Tag-Along",
-        "tagline": "Share a ride with up to 3 others going your way. Pay only for your leg.",
+        "tagline": "Join a driver going your way. Agree and pay the fare for your own journey.",
         "features": [
-          "Danfo-level fare logic — drivers already going that direction",
-          "Driver picks the route, riders board along it",
-          "Driver accepts or counters once; rider chooses what stays open",
-          "No detours — you go a known path"
+          "Pay for a seat, not a whole dedicated car",
+          "Your journey follows a compatible driver route",
+          "One offer per driver, with at most one counter",
+          "Keep accepted backups until the boarding handshake"
         ]
       },
       {
@@ -503,46 +555,46 @@
 
   "safety": {
     "eyebrow": "SAFETY",
-    "title": "Six things that have to be true before you tap Request.",
-    "subtitle": "Shared rides become safer when the system is accountable. Every layer below has to hold for the next one to matter.",
+    "title": "Shared transport with accountability built in.",
+    "subtitle": "Current app capabilities and pilot requirements are labelled separately. These measures add accountability; they do not guarantee personal safety or replace emergency responders.",
     "signals": [
       {
         "icon": "badge",
-        "title": "Verified drivers",
-        "detail": "The pilot plan requires government ID, vehicle details, and launch-market checks before activation."
+        "title": "Verified drivers · pilot requirement",
+        "detail": "Driving-critical identity, licence and vehicle documents must be verified before a driver can go online or confirm a pickup."
       },
       {
         "icon": "shield",
-        "title": "Two-sided ratings",
-        "detail": "The pilot is designed for riders and drivers to rate each trip, with repeated poor conduct reviewed for access decisions."
+        "title": "Two-sided ratings · in the app",
+        "detail": "The rider and driver can rate each other after a completed ride. Ratings inform conduct review; they do not select your driver."
       },
       {
         "icon": "pin",
-        "title": "Live trip tracking",
-        "detail": "Live-location sharing with trusted contacts is being tested for the pilot."
+        "title": "Live trip tracking · in the app",
+        "detail": "Follow the driver and your journey in the app. Sharing that live trip with trusted contacts is not claimed as a current feature."
       },
       {
         "icon": "sos",
-        "title": "In-app emergency",
-        "detail": "Emergency sharing and market-specific escalation contacts are planned for pilot readiness."
+        "title": "Emergency assistance · pilot requirement",
+        "detail": "The app can send an incident request to the TagRides safety workflow. It does not contact emergency services; call local responders directly when needed."
       },
       {
         "icon": "star",
-        "title": "Match by track record",
-        "detail": "The pilot design shows driver rating, completed trips, and verification date before an offer is accepted."
+        "title": "Driver identity and rating · in the app",
+        "detail": "Review the driver's identity, vehicle and rating before deciding whether to send an offer. Route and seat compatibility determine matching."
       },
       {
         "icon": "log",
-        "title": "Trip log",
-        "detail": "The pilot design records route, fare, participants, and time to support dispute review."
+        "title": "Trip log · in the app",
+        "detail": "The system records the agreed fare, route, participants and journey events to support trip review and dispute handling."
       }
     ]
   },
 
   "pricingFair": {
     "eyebrow": "WHAT YOU'LL ACTUALLY PAY",
-    "title": "Modeled toward shared-fare prices, with digital trip records.",
-    "subtitle": "Illustrative comparison based on internal research across 30 Lagos routes. TagRides amounts are pilot targets, not live quotes or guaranteed fares.",
+    "title": "A shared-seat fare, with a digital trip record.",
+    "subtitle": "The amounts below are illustrative pilot targets compared with historical dedicated ride-hail observations, not current quotes or promised savings. Your actual TagRides fare is the amount you and the driver agree.",
     "examples": [
       { "from": "Mushin", "to": "Iju Road", "boltNaira": 5000, "tagAlongNaira": 800 },
       {
@@ -553,7 +605,9 @@
       },
       { "from": "Iyanaworo", "to": "Victoria Island", "boltNaira": 4200, "tagAlongNaira": 700 },
       { "from": "Sangotedo", "to": "Lekki", "boltNaira": 6400, "tagAlongNaira": 1500 }
-    ]
+    ],
+    "sourceLabel": "How we compare whole-journey costs, not just the seat price",
+    "sourceHref": "/blog/everyday-mobility-rider-budget-and-choice"
   },
 
   "appCTA": {
@@ -563,130 +617,57 @@
   },
 
   "competitive": {
-    "eyebrow": "COMPETITION",
-    "title": "Why TagRides works differently.",
-    "subtitle": "Other services assign one car or sell one seat. Along lets riders send offers to several route-matched drivers, keep backups open, and confirm a seat only when they board.",
-    "_note": "This compares how each service handles a ride, not its overall quality. 'Partial' means the behavior is possible but not guaranteed.",
-    "matrix": {
-      "rows": [
-        "Supply journey exists without rider",
-        "No driver detour for Along pickup",
-        "Offers sent to several matched drivers",
-        "Multiple accepted options",
-        "Backups survive primary selection",
-        "Seat is confirmed when the rider boards",
-        "Any vehicle type: car, bus, keke, motorcycle"
-      ],
-      "cols": [
-        {
-          "name": "TagRides",
-          "us": true,
-          "values": [
-            "yes",
-            "yes",
-            "yes",
-            "yes",
-            "yes",
-            "yes",
-            "yes"
-          ]
-        },
-        {
-          "name": "Uber / Bolt",
-          "us": false,
-          "values": [
-            "no",
-            "no",
-            "no",
-            "no",
-            "no",
-            "no",
-            "partial"
-          ]
-        },
-        {
-          "name": "InDrive",
-          "us": false,
-          "values": [
-            "no",
-            "no",
-            "yes",
-            "no",
-            "no",
-            "no",
-            "partial"
-          ]
-        },
-        {
-          "name": "BlaBlaCar",
-          "us": false,
-          "values": [
-            "yes",
-            "partial",
-            "no",
-            "no",
-            "no",
-            "no",
-            "no"
-          ]
-        },
-        {
-          "name": "Shuttlers",
-          "us": false,
-          "values": [
-            "yes",
-            "yes",
-            "no",
-            "no",
-            "no",
-            "no",
-            "no"
-          ]
-        },
-        {
-          "name": "Danfo",
-          "us": false,
-          "values": [
-            "yes",
-            "yes",
-            "partial",
-            "no",
-            "no",
-            "yes",
-            "no"
-          ]
-        }
-      ]
-    },
-    "differentiation": [
+    "eyebrow": "THE ALTERNATIVES, RESPECTFULLY EXAMINED",
+    "title": "Each model solves a different part of the journey.",
+    "subtitle": "We are not claiming to out-feature every transport service. The opportunity is the combination they do not usually offer together: live local route matching, seat-level price discovery, parallel accepted options and a digital record around boarding.",
+    "alternatives": [
       {
-        "vs": "Uber / Bolt",
-        "line": "Strong dispatch, but the driver makes a new pickup trip and the rider is tied to one driver before pickup."
+        "name": "Dedicated ride-hailing",
+        "example": "Uber / Bolt",
+        "strength": "Convenient on-demand dispatch, driver identity and digital trip workflows.",
+        "boundary": "The rider requests a vehicle for a specific trip. The default transaction is not a seat on a journey the driver had already planned.",
+        "sourceLabel": "How Uber matching and trip requests work",
+        "href": "https://www.uber.com/us/en/ride/how-it-works/"
       },
       {
-        "vs": "InDrive",
-        "line": "Several driver prices help riders compare options, but choosing one closes every other option and sends a whole car to the pickup."
+        "name": "Carpool marketplaces",
+        "example": "BlaBlaCar",
+        "strength": "Proves that drivers can share costs with passengers travelling the same way.",
+        "boundary": "Our wedge is different: short, live urban segments, parallel driver offers and accepted alternatives that stay open until physical boarding.",
+        "sourceLabel": "BlaBlaCar’s own marketplace description",
+        "href": "https://newsroom.blablacar.com/about-us"
       },
       {
-        "vs": "BlaBlaCar",
-        "line": "Monetises route-aligned seats, but booking removes inventory before physical pickup and alternatives do not remain live."
+        "name": "Scheduled shared transport",
+        "example": "Shuttlers",
+        "strength": "Planned routes, commuter reliability and shared-capacity operations.",
+        "boundary": "TagRides starts from live driver intent rather than only a timetable, and adds rider–driver fare offers plus pre-boarding alternatives.",
+        "sourceLabel": "Shuttlers’ daily scheduled-transit offer",
+        "href": "https://www.shuttlers.co/"
       },
       {
-        "vs": "Danfo",
-        "line": "The closest offline comparison: fixed routes, shared seats, and payment on boarding. TagRides adds digital offers, backup options, identity, and trip records."
+        "name": "Informal shared transport",
+        "example": "Shared minibuses and local lifts",
+        "strength": "Route familiarity, affordability and payment around physical boarding.",
+        "boundary": "The closest behavioural comparison. TagRides keeps that useful shared-seat model while adding verifiable identity, fare options, live tracking and a trip record.",
+        "sourceLabel": "Lagos’s programme for structured shared transport",
+        "href": "https://www.lamata-ng.com/2026/08/19/nurtw-rtean-sign-historic-agreement-to-drive-lagos-bus-industry-transition-programme-2/"
       }
-    ]
+    ],
+    "thesis": "The defensible product is not a feature checklist. It is the coordinated state of a live local seat: route compatibility → one offer and at most one counter → several accepted options → one selected pickup → boarding-time commitment → settlement and a trip record.",
+    "note": "Comparisons describe the standard models linked here, not every feature, market or future release. Our differences are product choices, not claims that alternatives lack safety, reliability or value."
   },
 
   "traction": {
     "eyebrow": "WHERE WE ARE",
     "title": "Backed, built, and preparing for the first corridor.",
-    "subtitle": "Private MVP. Rider research. Waitlist interest. Non-dilutive support.",
+    "subtitle": "Private MVP. Rider research. Waitlist interest. Non-dilutive support. Each item below links to its product, research or institutional context.",
     "proof": [
       {
         "value": "210",
         "label": "Lagos riders surveyed",
-        "context": "92% in the 18–34 working-age core"
+        "context": "July–August 2023 · company sample, not a representative city estimate",
+        "href": "/about-us#research"
       },
       {
         "value": "90",
@@ -701,17 +682,20 @@
       {
         "value": "Android",
         "label": "App in Google Play testing",
-        "context": "Flutter app, Go services, real-time matching on AWS"
+        "context": "Flutter app, Go services, real-time matching on AWS",
+        "href": "https://play.google.com/store/apps/details?id=com.tagrides.app"
       }
     ],
     "backers": [
       {
         "name": "Tony Elumelu Foundation",
-        "note": "Seed grant recipient, 2024"
+        "note": "Seed grant recipient, 2024",
+        "href": "https://www.tonyelumelufoundation.org/tef-entrepreneurship-programme"
       },
       {
         "name": "ALX Ventures",
-        "note": "Programme alumni"
+        "note": "Programme alumni",
+        "href": "https://www.alxventures.com/"
       },
       {
         "name": "Ugwumba Enterprise Challenge",
@@ -719,15 +703,16 @@
       },
       {
         "name": "AWS Activate",
-        "note": "$25,000 in credits"
+        "note": "$25,000 in credits",
+        "href": "https://aws.amazon.com/activate/"
       }
     ]
   },
 
   "team": {
     "eyebrow": "THE TEAM",
-    "title": "A solo operator who ships, backed by Lagos veterans.",
-    "subtitle": "Full-stack execution from one founder. Advisory weight from people who actually move things in Lagos.",
+    "title": "A founder who can explain the system because he built it.",
+    "subtitle": "Product, engineering and operating discipline sit with the founder. Advisers add context and introductions; they are not presented as the delivery team.",
     "members": [
       {
         "name": "Oniya Olaiya",
@@ -753,7 +738,9 @@
   "financials": {
     "eyebrow": "FINANCIALS",
     "title": "A five-year management projection.",
-    "subtitle": "Management projection, not historical performance. Year 1 assumes an average of about 2,400 rides a day while the first corridor ramps; driver supply and 35% month-three retention are validated in the public pilot.",
+    "subtitle": "Management projection, not historical performance. Year 1 assumes an average of about 2,400 rides a day while the first corridor ramps; driver supply and 35% month-three retention are pilot validation targets, not observed results.",
+    "sourceLabel": "The route-economics logic behind the model",
+    "sourceHref": "/blog/marginal-zero-economics",
     "projection": [
       {
         "year": 1,
@@ -865,12 +852,27 @@
     "outcomes": [
       { "value": "5-city", "label": "Replicable corridor playbook after Lagos proof" },
       { "value": "Digital", "label": "Trip and fare records for an informal transport category" },
-      { "value": "More", "label": "Empty seats earning without extra pickup detours" }
+      {
+        "value": "Spare",
+        "label": "Seat capacity that can earn on journeys drivers already intend to make"
+      }
     ],
     "sdgs": [
-      { "code": "SDG 8", "title": "Decent Work & Economic Growth" },
-      { "code": "SDG 9", "title": "Industry, Innovation & Infrastructure" },
-      { "code": "SDG 11", "title": "Sustainable Cities & Communities" }
+      {
+        "code": "SDG 8",
+        "title": "Decent Work & Economic Growth",
+        "href": "https://sdgs.un.org/goals/goal8"
+      },
+      {
+        "code": "SDG 9",
+        "title": "Industry, Innovation & Infrastructure",
+        "href": "https://sdgs.un.org/goals/goal9"
+      },
+      {
+        "code": "SDG 11",
+        "title": "Sustainable Cities & Communities",
+        "href": "https://sdgs.un.org/goals/goal11"
+      }
     ]
   },
 
