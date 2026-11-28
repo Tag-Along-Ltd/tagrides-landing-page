@@ -16,7 +16,8 @@ The default address is `http://localhost:3000`. On the shared EC2 workspace, the
 - `/blog`: one collection containing the founder story, economics note and three Shared Value articles. `/article` points to the same collection.
 - `/help`: 31 source-reviewed app walkthroughs in six categories, illustrated with 36 real-UI sample-data images.
 - `/support`: founder video, pilot context and partnership/support options.
-- `/pitch`: audience-specific company presentation.
+- `/pitch`: audience-specific company presentation with inline evidence links and accessible research previews. After preparation, its scoped service worker caches all three audiences, print views, research pages and same-origin presentation assets for offline use. External citations still require internet. Bump the `pitch-sw.js` cache version when changing its pre-cache list.
+- `/research/corridor-method`: public corridor-validation and product-mechanics notes used by the pitch.
 - `/brand-kit` and `/pitch/ai-poc`: private presentation tools, gated by `ENABLE_PRIVATE_PRESENTATIONS`; production hosting rules keep them unavailable by default.
 
 Published articles and assets live **inside this repository**. See [docs/ARTICLES.md](docs/ARTICLES.md). Earlier operator packages are editorial archives, not build dependencies. App screenshots and guides identify their sample-data/pre-launch status; see [docs/help/DELIVERY_REVIEW.md](docs/help/DELIVERY_REVIEW.md).
@@ -28,6 +29,7 @@ The homepage retains its dark brand treatment. Articles use the light reading th
 ```bash
 npm run lint
 npm run test:articles
+npm run test:pitch
 npm run test:help
 npm audit
 NEXT_PUBLIC_SITE_URL=https://tagrider.com TAGRIDES_BUILD_DIR=.next/release-check npm run build
@@ -46,6 +48,6 @@ Install the Playwright Chromium browser with `npx playwright install chromium`, 
 
 ## Deploy once per reviewed batch
 
-Netlify's configured build command is `npm run build:netlify`, publishing `.next`. Review and test the complete batch locally before pushing `main`; do not trigger extra manual deployments while the Git-triggered deployment is running. Cloudflare static-export commands remain available for the alternate hosting target.
+Before every push, record the last known-good source and deployment checkpoints using [the release checkpoint procedure](docs/RELEASE_CHECKPOINTS.md). Netlify's configured build command is `npm run build:netlify`, publishing `.next`. Review and test the complete batch locally before pushing `main`; do not trigger extra manual deployments while the Git-triggered deployment is running. Cloudflare static-export commands remain available for the alternate hosting target.
 
-Raw media projects, generated review screenshots, local caches and unrelated client captures are excluded from Git. Production images belong under `public/assets/` with source notes where applicable. No credentials belong in source control.
+Raw media projects, generated review screenshots, local caches and unrelated client captures are excluded from Git. Production images belong under `public/assets/` with source notes where applicable. The Lagos bus image is CC0 from Wikimedia Commons; see `docs/PITCH_MEDIA.md`. No credentials belong in source control.

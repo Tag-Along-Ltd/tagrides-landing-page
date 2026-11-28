@@ -29,6 +29,10 @@ const routes = [
   '/pitch/print?audience=investor',
   '/pitch/print?audience=judge',
   '/pitch/print?audience=customer',
+  '/research/corridor-method',
+  '/pitch-sw.js',
+  '/assets/pitch/research/rider-priorities.png',
+  '/assets/pitch/research/route-comparison.png',
   '/assets/blog/shared-journey.svg',
   '/assets/video/founder-pitch-poster.jpg',
   ...Array.from({ length: 5 }, (_, index) => `/assets/commuters/commuter-0${index + 1}.webp`),
@@ -84,12 +88,16 @@ assert.ok(
 assert.ok(html.get('/').includes('href="/support"'), 'Homepage support link missing');
 for (const route of ['/about-us', '/support']) {
   assert.ok(
-    html.get(route).includes('https://youtu.be/EvR_qmWTxQg'),
-    `Founder video link missing: ${route}`,
+    html.get(route).includes('/assets/video/tagrides-story-poster.jpg'),
+    `Story-film poster missing: ${route}`,
   );
   assert.ok(
-    html.get(route).includes('/assets/video/founder-pitch-poster.jpg'),
-    `Founder poster missing: ${route}`,
+    html.get(route).includes('aria-label="Watch TagRides: Going There Anyway"'),
+    `Story-film play control missing: ${route}`,
+  );
+  assert.ok(
+    !html.get(route).includes('<video'),
+    `Story film must not preload before the visitor presses Play: ${route}`,
   );
   assert.ok(
     !html.get(route).includes('qh3NGpYRG3I'),
@@ -110,6 +118,7 @@ const xml = await xmlResponse.text();
 assert.ok(!xml.includes('localhost'), 'Sitemap contains a local development URL');
 for (const route of [
   '/support',
+  '/research/corridor-method',
   ...newArticleRoutes,
   ...helpRoutes,
   '/blog/the-car-is-going-there-anyway',

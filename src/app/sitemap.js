@@ -15,6 +15,12 @@ export default async function sitemap() {
     { url: `${BASE}/contribute`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE}/support`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+    {
+      url: `${BASE}/research/corridor-method`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
     ...[
       '',
       ...helpCategories.map(({ id }) => `/${id}`),

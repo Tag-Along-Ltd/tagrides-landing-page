@@ -13,6 +13,7 @@
     "media:azure": "node scripts/media/azure-openai.mjs",
     "test:help": "node scripts/validate-help.mjs",
     "test:articles": "node scripts/validate-articles.mjs && node --test scripts/test-blog-catalog.mjs",
+    "test:pitch": "node scripts/validate-pitch.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
