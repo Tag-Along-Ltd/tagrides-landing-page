@@ -65,4 +65,24 @@ for (const [section, field] of [
   assert.ok(section[field]?.match(/^(\/|https:\/\/)/), `Missing inline evidence link: ${field}`);
 }
 
+const script = await readFile('docs/PITCH_SCRIPT.md', 'utf8');
+const spoken = script
+  .split('## Spoken script')[1]
+  .split('---')[0]
+  .replaceAll(/\*\*\[[^\]]+\]\*\*/g, '');
+const spokenWords = spoken.match(/\b[\w’'-]+\b/g) ?? [];
+assert.ok(
+  spokenWords.length <= 360,
+  `Pitch script exceeds the comfortable three-minute budget: ${spokenWords.length} words`,
+);
+for (const idea of [
+  'one Lagos corridor',
+  'TagRides takes 15% when a paid journey settles',
+  'The driver’s trip already exists',
+  'completed paid journeys',
+  '$750,000 pre-seed',
+]) {
+  assert.ok(spoken.includes(idea), `Pitch script is missing its investment logic: ${idea}`);
+}
+
 console.log('PASS pitch positioning, Along/Direct separation, settlement and capability claims');

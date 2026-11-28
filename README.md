@@ -16,7 +16,7 @@ The default address is `http://localhost:3000`. On the shared EC2 workspace, the
 - `/blog`: one collection containing the founder story, economics note and three Shared Value articles. `/article` points to the same collection.
 - `/help`: 31 source-reviewed app walkthroughs in six categories, illustrated with 36 real-UI sample-data images.
 - `/support`: founder video, pilot context and partnership/support options.
-- `/pitch`: audience-specific company presentation with inline evidence links and accessible research previews. After preparation, its scoped service worker caches all three audiences, print views, research pages and same-origin presentation assets for offline use. External citations still require internet. Bump the `pitch-sw.js` cache version when changing its pre-cache list.
+- `/pitch`: audience-specific company presentation with inline evidence links and accessible research previews. After preparation, its scoped service worker caches all three audiences, print views, research pages and same-origin presentation assets for offline use. External citations still require internet. Bump the `pitch-sw.js` cache version when changing its pre-cache list. The spoken, under-three-minute investor narrative is in `docs/PITCH_SCRIPT.md`.
 - `/research/corridor-method`: public corridor-validation and product-mechanics notes used by the pitch.
 - `/brand-kit` and `/pitch/ai-poc`: private presentation tools, gated by `ENABLE_PRIVATE_PRESENTATIONS`; production hosting rules keep them unavailable by default.
 
