@@ -5,6 +5,7 @@ import { Sparkles } from 'lucide-react';
 import { Reveal, RevealStagger, RevealItem } from './Reveal';
 import { cn } from '@/lib/utils';
 import data from '@/data/backed-by.json';
+import { HomeHeading, HomeSection } from './Layout';
 
 // Programs render as text wordmarks for now — when you drop actual SVG logos
 // into /public/assets/logos/{tef,gfs,mfs,alx}.svg, just set `logoSrc` to that
@@ -68,25 +69,26 @@ function ProgramCard({ program }) {
 
 export function BackedBy({ id = 'backed-by', className }) {
   return (
-    <section id={id} className={cn('relative', className)}>
-      <div className="mx-auto max-w-6xl px-6 py-14 md:py-28">
-        <Reveal className="flex flex-col gap-4 md:max-w-3xl">
-          <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-            <Sparkles className="size-3" />
-            {data.eyebrow}
-          </p>
-          <h2 className="font-display text-3xl font-bold leading-tight tracking-tight text-foreground md:text-5xl">
-            {data.headline}
-          </h2>
-          <p className="text-base leading-relaxed text-foreground-muted md:text-lg">{data.lead}</p>
-        </Reveal>
+    <HomeSection id={id} className={className}>
+      <Reveal>
+        <HomeHeading
+          eyebrow={
+            <span className="inline-flex items-center gap-2">
+              <Sparkles aria-hidden="true" className="size-3.5" />
+              {data.eyebrow}
+            </span>
+          }
+          title={data.headline}
+          description={data.lead}
+          accent="accent"
+        />
+      </Reveal>
 
-        <RevealStagger className="mt-14 grid gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-3">
-          {data.programs.map((program) => (
-            <ProgramCard key={program.name} program={program} />
-          ))}
-        </RevealStagger>
-      </div>
-    </section>
+      <RevealStagger className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {data.programs.map((program) => (
+          <ProgramCard key={program.name} program={program} />
+        ))}
+      </RevealStagger>
+    </HomeSection>
   );
 }

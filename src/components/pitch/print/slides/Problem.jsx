@@ -15,7 +15,8 @@ export function PrintProblem({ page, total, audience, watermark }) {
       <SlideHeading eyebrow={d.eyebrow} title={d.title} subtitle={d.subtitle} />
 
       <p style={{ margin: '-3mm 0 5mm', fontSize: '8pt', color: '#888' }}>
-        Composite personas based on rider research; not individual testimonials.
+        Composite personas based on rider research; not individual testimonials. Shared transport is
+        useful existing infrastructure—we are adding coordination and accountability.
       </p>
 
       <div

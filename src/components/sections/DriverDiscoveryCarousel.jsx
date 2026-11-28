@@ -138,7 +138,7 @@ export function DriverDiscoveryCarousel({ className }) {
         <button
           type="button"
           onClick={toggleAutoplay}
-          className="inline-flex items-center gap-1 rounded-full border border-border px-2 py-1 text-foreground-muted transition hover:text-foreground motion-reduce:hidden"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-foreground-muted transition hover:text-foreground motion-reduce:hidden"
           aria-label={paused ? 'Play demo requests' : 'Pause demo requests'}
         >
           {paused ? (

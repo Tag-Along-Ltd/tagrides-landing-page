@@ -1,25 +1,26 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { support } from '@/data/support';
+import { HomeSection } from '@/components/sections/Layout';
 
 export function SupportCTA() {
   return (
-    <section
+    <HomeSection
       aria-labelledby="support-cta-heading"
-      className="relative border-y border-border bg-surface/40"
+      className="border-y border-border bg-surface/40"
     >
-      <div className="mx-auto grid max-w-6xl gap-8 px-6 py-16 md:grid-cols-[1.4fr_1fr] md:items-center md:py-24">
+      <div className="grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-center">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
             Build the first route with us
           </p>
           <h2
             id="support-cta-heading"
-            className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-foreground md:text-4xl"
+            className="mt-4 font-display text-3xl font-bold leading-[1.1] tracking-tight text-foreground md:text-5xl"
           >
             The app is built. Help put the first route to work.
           </h2>
-          <p className="mt-5 max-w-xl leading-relaxed text-foreground-muted">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-foreground-muted md:text-lg">
             We’re preparing a focused Lagos pilot around Yaba. Support the practical work, bring
             route-aligned drivers, or connect us with a commuter community.
           </p>
@@ -45,6 +46,6 @@ export function SupportCTA() {
           </Link>
         </div>
       </div>
-    </section>
+    </HomeSection>
   );
 }

@@ -95,7 +95,9 @@ export function PrintTraction({ page, total, audience, watermark }) {
                 fontSize: '9pt',
               }}
             >
-              <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, color: '#E5E5E5' }}>
+              <span
+                style={{ fontFamily: 'var(--font-display)', fontWeight: 700, color: '#E5E5E5' }}
+              >
                 {b.name}
               </span>
               <span style={{ color: '#555', margin: '0 2mm' }}>·</span>

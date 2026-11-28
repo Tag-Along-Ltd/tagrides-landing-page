@@ -22,7 +22,16 @@ export function PrintProduct({ page, total, audience, watermark }) {
         }}
       >
         {d.flows.map((flow, i) => (
-          <figure key={flow.title} style={{ margin: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4mm' }}>
+          <figure
+            key={flow.title}
+            style={{
+              margin: 0,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: '4mm',
+            }}
+          >
             <div
               style={{
                 width: '52mm',

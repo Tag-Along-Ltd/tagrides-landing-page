@@ -8,7 +8,13 @@ import pitch from '@/data/pitch.json';
 export function PrintGTM({ page, total, audience, watermark }) {
   const d = pitch.gtm;
   return (
-    <Slide page={page} total={total} audience={audience} watermark={watermark} section="Go-To-Market">
+    <Slide
+      page={page}
+      total={total}
+      audience={audience}
+      watermark={watermark}
+      section="Go-To-Market"
+    >
       <SlideHeading eyebrow={d.eyebrow} title={d.title} subtitle={d.subtitle} />
 
       <div

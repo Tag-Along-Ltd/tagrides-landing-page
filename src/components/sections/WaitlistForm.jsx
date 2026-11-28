@@ -27,7 +27,9 @@ export function WaitlistForm({ className }) {
       if (res.ok) {
         const data = await res.json().catch(() => ({}));
         toast.success(
-          data?.alreadySubscribed ? "You're already on the list — see you soon." : 'On the list. Welcome aboard.',
+          data?.alreadySubscribed
+            ? "You're already on the list — see you soon."
+            : 'On the list. Welcome aboard.',
           { theme: 'dark' },
         );
         setEmail('');

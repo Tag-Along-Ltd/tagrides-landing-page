@@ -9,24 +9,26 @@ import { cn } from '@/lib/utils';
 // size (in viewport-relative px), rotation, and opacity. Web sections
 // are much larger than print slides so the glyphs are bigger.
 const WATERMARK_PRESETS = {
-  'mark-br': { glyph: 'mark', corner: 'br', size: 800, rot: 0,   opacity: 0.045 },
-  'mark-bl': { glyph: 'mark', corner: 'bl', size: 680, rot: -8,  opacity: 0.04 },
-  'mark-tr': { glyph: 'mark', corner: 'tr', size: 560, rot: 12,  opacity: 0.035 },
-  'mark-tl': { glyph: 'mark', corner: 'tl', size: 640, rot: -6,  opacity: 0.04 },
+  'mark-br': { glyph: 'mark', corner: 'br', size: 800, rot: 0, opacity: 0.045 },
+  'mark-bl': { glyph: 'mark', corner: 'bl', size: 680, rot: -8, opacity: 0.04 },
+  'mark-tr': { glyph: 'mark', corner: 'tr', size: 560, rot: 12, opacity: 0.035 },
+  'mark-tl': { glyph: 'mark', corner: 'tl', size: 640, rot: -6, opacity: 0.04 },
   'word-diag': { glyph: 'word', corner: 'br', size: 1100, rot: -8, opacity: 0.035 },
-  'diamonds':  { glyph: 'diamonds', corner: 'br', size: 480, rot: 0, opacity: 0.07 },
-  'none': null,
+  diamonds: { glyph: 'diamonds', corner: 'br', size: 480, rot: 0, opacity: 0.07 },
+  none: null,
 };
 
 // Compute corner positioning. Corners half-bleed off the section edge.
 function cornerPosition(corner, size) {
   const off = -size / 6;
-  return {
-    br: { right:  `${off}px`, bottom: `${off}px` },
-    bl: { left:   `${off}px`, bottom: `${off}px` },
-    tr: { right:  `${off}px`, top:    `${off}px` },
-    tl: { left:   `${off}px`, top:    `${off}px` },
-  }[corner] ?? { right: `${off}px`, bottom: `${off}px` };
+  return (
+    {
+      br: { right: `${off}px`, bottom: `${off}px` },
+      bl: { left: `${off}px`, bottom: `${off}px` },
+      tr: { right: `${off}px`, top: `${off}px` },
+      tl: { left: `${off}px`, top: `${off}px` },
+    }[corner] ?? { right: `${off}px`, bottom: `${off}px` }
+  );
 }
 
 function Watermark({ preset, isPrimary }) {
@@ -110,12 +112,13 @@ export function PitchSection({
   children,
   className,
 }) {
-  const toneClass = {
-    background: 'bg-background',
-    surface:    'bg-surface',
-    elevated:   'bg-elevated',
-    primary:    'bg-primary text-primary-foreground',
-  }[tone] ?? 'bg-background';
+  const toneClass =
+    {
+      background: 'bg-background',
+      surface: 'bg-surface',
+      elevated: 'bg-elevated',
+      primary: 'bg-primary text-primary-foreground',
+    }[tone] ?? 'bg-background';
 
   const isPrimary = tone === 'primary';
   const gradientStyle = isPrimary
@@ -136,7 +139,7 @@ export function PitchSection({
     <section
       id={id}
       className={cn(
-        'relative isolate flex min-h-[100svh] w-full snap-start items-center overflow-hidden px-6 py-24 md:px-12 md:py-32 lg:px-20',
+        'pitch-section relative isolate flex w-full items-center overflow-hidden px-6 py-16 md:min-h-[100svh] md:px-12 md:py-32 lg:px-20',
         toneClass,
         className,
       )}
@@ -158,7 +161,9 @@ export function PitchSection({
         className="absolute right-8 bottom-8 size-2 rotate-45 bg-primary/40 md:right-12 md:bottom-12"
         style={{ zIndex: 1 }}
       />
-      <div className="relative mx-auto w-full max-w-7xl" style={{ zIndex: 2 }}>{children}</div>
+      <div className="relative mx-auto w-full max-w-7xl" style={{ zIndex: 2 }}>
+        {children}
+      </div>
     </section>
   );
 }

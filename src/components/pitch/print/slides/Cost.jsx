@@ -10,9 +10,7 @@ export function PrintCost({ page, total, audience, watermark }) {
   const d = pitch.lagosCost;
   const routes = d.routes.slice(0, 6);
   const maxBolt = Math.max(...routes.map((r) => r.boltNaira));
-  const headlineMultiplier = Math.max(
-    ...routes.map((r) => r.boltNaira / r.maxNaira),
-  ).toFixed(1);
+  const headlineMultiplier = Math.max(...routes.map((r) => r.boltNaira / r.maxNaira)).toFixed(1);
 
   return (
     <Slide page={page} total={total} audience={audience} watermark={watermark} section="Cost">
@@ -60,7 +58,8 @@ export function PrintCost({ page, total, audience, watermark }) {
               maxWidth: '110mm',
             }}
           >
-            Bolt versus the public-transport equivalent. Same start. Same destination. 30 routes researched, Nov 2024.
+            Bolt versus the public-transport equivalent. Same start. Same destination. 30 routes
+            researched, Nov 2024.
           </div>
         </div>
       </div>
@@ -141,10 +140,12 @@ export function PrintCost({ page, total, audience, watermark }) {
         }}
       >
         <span style={{ display: 'flex', alignItems: 'center', gap: '2mm' }}>
-          <span style={{ width: '5mm', height: '1.5mm', backgroundColor: '#008080' }} /> Public / informal
+          <span style={{ width: '5mm', height: '1.5mm', backgroundColor: '#008080' }} /> Public /
+          informal
         </span>
         <span style={{ display: 'flex', alignItems: 'center', gap: '2mm' }}>
-          <span style={{ width: '5mm', height: '1.5mm', backgroundColor: '#F59E0B' }} /> Bolt economy
+          <span style={{ width: '5mm', height: '1.5mm', backgroundColor: '#F59E0B' }} /> Bolt
+          economy
         </span>
         <span style={{ marginLeft: 'auto', opacity: 0.7 }}>{d.source}</span>
       </div>

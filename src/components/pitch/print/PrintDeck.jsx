@@ -9,7 +9,6 @@ import { PrintMarket } from './slides/Market';
 import { PrintModel } from './slides/Model';
 import { PrintGTM } from './slides/GTM';
 import { PrintCompetitive } from './slides/Competitive';
-import { PrintDifferentiation } from './slides/Differentiation';
 import { PrintTraction } from './slides/Traction';
 import { PrintTeam } from './slides/Team';
 import { PrintFinancials } from './slides/Financials';
@@ -36,7 +35,6 @@ const SLIDE_DEFS = {
     { c: PrintModel, wm: 'word-diag' },
     { c: PrintGTM, wm: 'mark-tl' },
     { c: PrintCompetitive, wm: 'diamonds' },
-    { c: PrintDifferentiation, wm: 'mark-br' },
     { c: PrintTraction, wm: 'mark-bl' },
     { c: PrintTeam, wm: 'mark-tr' },
     { c: PrintFinancials, wm: 'word-diag' },
@@ -54,7 +52,6 @@ const SLIDE_DEFS = {
     { c: PrintModel, wm: 'word-diag' },
     { c: PrintGTM, wm: 'mark-tl' },
     { c: PrintCompetitive, wm: 'diamonds' },
-    { c: PrintDifferentiation, wm: 'mark-br' },
     { c: PrintTeam, wm: 'mark-tr' },
     { c: PrintFinancials, wm: 'word-diag' },
     { c: PrintMilestones, wm: 'mark-tl' },

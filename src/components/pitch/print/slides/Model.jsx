@@ -9,7 +9,13 @@ import pitch from '@/data/pitch.json';
 export function PrintModel({ page, total, audience, watermark }) {
   const d = pitch.model;
   return (
-    <Slide page={page} total={total} audience={audience} watermark={watermark} section="Business Model">
+    <Slide
+      page={page}
+      total={total}
+      audience={audience}
+      watermark={watermark}
+      section="Business Model"
+    >
       <SlideHeading eyebrow={d.eyebrow} title={d.title} subtitle={d.subtitle} />
 
       {/* Revenue streams */}
@@ -76,7 +82,9 @@ export function PrintModel({ page, total, audience, watermark }) {
             >
               {s.label}
             </h3>
-            <p style={{ fontSize: '9.5pt', lineHeight: 1.5, color: '#B3B3B3', margin: '3mm 0 0 0' }}>
+            <p
+              style={{ fontSize: '9.5pt', lineHeight: 1.5, color: '#B3B3B3', margin: '3mm 0 0 0' }}
+            >
               {s.detail}
             </p>
           </div>
@@ -124,9 +132,7 @@ export function PrintModel({ page, total, audience, watermark }) {
             >
               {p.label}
             </div>
-            <div style={{ fontSize: '9pt', lineHeight: 1.4, color: '#B3B3B3' }}>
-              {p.detail}
-            </div>
+            <div style={{ fontSize: '9pt', lineHeight: 1.4, color: '#B3B3B3' }}>{p.detail}</div>
           </div>
         ))}
       </div>

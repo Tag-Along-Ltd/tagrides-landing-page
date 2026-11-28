@@ -1,6 +1,7 @@
 'use client';
 
 import { Reveal } from './Reveal';
+import { HomeSection } from './Layout';
 
 const ROWS = [
   {
@@ -23,7 +24,7 @@ const ROWS = [
 
 export function PricingPhilosophy() {
   return (
-    <section id="pricing" className="relative bg-primary text-white">
+    <HomeSection id="pricing" className="bg-primary text-white">
       {/* layered glow */}
       <div
         className="absolute inset-0"
@@ -33,7 +34,7 @@ export function PricingPhilosophy() {
         }}
         aria-hidden="true"
       />
-      <div className="relative mx-auto max-w-6xl px-6 py-16 md:py-32">
+      <div className="relative">
         <Reveal>
           <h2 className="max-w-3xl font-display text-3xl font-bold leading-tight tracking-tight md:text-5xl">
             Public-transport fares are the benchmark.
@@ -47,9 +48,39 @@ export function PricingPhilosophy() {
           </p>
         </Reveal>
 
+        <div className="mt-10 grid gap-4 md:hidden">
+          {ROWS.map((row) => (
+            <article
+              key={row.service}
+              className="rounded-2xl border border-white/15 bg-white/[0.06] p-6"
+            >
+              <h3 className="font-display text-xl font-semibold text-white">{row.service}</h3>
+              <dl className="mt-4 space-y-3 text-sm leading-relaxed">
+                <div>
+                  <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-white/70">
+                    Journey
+                  </dt>
+                  <dd className="mt-1 text-white/85">{row.journey}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-white/70">
+                    Pricing basis
+                  </dt>
+                  <dd className="mt-1 text-white/85">{row.pricing}</dd>
+                </div>
+              </dl>
+            </article>
+          ))}
+        </div>
+
         {/* Comparison table */}
-        <Reveal delay={0.1} className="mt-12">
-          <div className="overflow-x-auto rounded-3xl border border-white/15 bg-white/[0.06] backdrop-blur-sm">
+        <Reveal delay={0.1} className="mt-12 hidden md:block">
+          <div
+            className="overflow-x-auto rounded-3xl border border-white/15 bg-white/[0.06] backdrop-blur-sm"
+            role="region"
+            aria-label="Compare pricing models"
+            tabIndex={0}
+          >
             <table className="w-full min-w-[640px] text-left text-sm">
               <caption className="sr-only">How the TagRides pilot pricing model differs</caption>
               <thead className="border-b border-white/10 bg-white/[0.04] text-[10px] font-semibold uppercase tracking-[0.18em] text-white/70">
@@ -67,12 +98,7 @@ export function PricingPhilosophy() {
               </thead>
               <tbody>
                 {ROWS.map((row) => (
-                  <tr
-                    key={row.service}
-                    className={
-                      row.highlight ? 'bg-white/10' : 'border-b border-white/10 last:border-0'
-                    }
-                  >
+                  <tr key={row.service} className="border-b border-white/10 last:border-0">
                     <th scope="row" className="px-6 py-5 font-display font-semibold text-white">
                       {row.service}
                     </th>
@@ -86,6 +112,6 @@ export function PricingPhilosophy() {
           <p className="mt-3 text-xs text-white/70">Planning target, not a fare guarantee.</p>
         </Reveal>
       </div>
-    </section>
+    </HomeSection>
   );
 }

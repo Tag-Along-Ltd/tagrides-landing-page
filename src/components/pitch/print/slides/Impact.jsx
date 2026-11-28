@@ -8,7 +8,13 @@ import pitch from '@/data/pitch.json';
 export function PrintImpact({ page, total, audience, watermark }) {
   const d = pitch.impact;
   return (
-    <Slide page={page} total={total} audience={audience} watermark={watermark} section="Economic Impact">
+    <Slide
+      page={page}
+      total={total}
+      audience={audience}
+      watermark={watermark}
+      section="Economic Impact"
+    >
       <SlideHeading eyebrow={d.eyebrow} title={d.title} subtitle={d.subtitle} />
 
       <div
@@ -99,7 +105,9 @@ export function PrintImpact({ page, total, audience, watermark }) {
               >
                 {s.code}
               </span>
-              <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, color: '#E5E5E5' }}>
+              <span
+                style={{ fontFamily: 'var(--font-display)', fontWeight: 600, color: '#E5E5E5' }}
+              >
                 {s.title}
               </span>
             </span>

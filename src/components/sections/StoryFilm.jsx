@@ -56,7 +56,10 @@ export function StoryFilm({ showSupportLink = false }) {
               sizes="(max-width: 1024px) 100vw, 1024px"
               className="object-cover"
             />
-            <span className="absolute inset-0 bg-black/20 transition group-hover:bg-black/5" aria-hidden="true" />
+            <span
+              className="absolute inset-0 bg-black/20 transition group-hover:bg-black/5"
+              aria-hidden="true"
+            />
             <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
               <span className="flex size-16 items-center justify-center rounded-full border border-white/30 bg-primary text-white shadow-xl transition group-hover:scale-105 sm:size-20">
                 <Play className="ml-1 size-7 fill-current" />
@@ -66,7 +69,9 @@ export function StoryFilm({ showSupportLink = false }) {
         )}
       </div>
       <div className="px-5 py-5 sm:px-7">
-        <p className="max-w-3xl text-sm leading-relaxed text-foreground-muted">{storyFilm.description}</p>
+        <p className="max-w-3xl text-sm leading-relaxed text-foreground-muted">
+          {storyFilm.description}
+        </p>
         {showSupportLink && (
           <div className="mt-4 text-sm font-semibold">
             <Link href="/support" className="text-primary-soft underline underline-offset-4">
@@ -75,8 +80,8 @@ export function StoryFilm({ showSupportLink = false }) {
           </div>
         )}
         <p className="mt-4 text-xs leading-relaxed text-foreground-muted">
-          Figures shown in the film are sourced on screen. Map scenes are illustrative; phone footage is from a
-          real road test. {storyFilm.credits}
+          Figures shown in the film are sourced on screen. Map scenes are illustrative; phone
+          footage is from a real road test. {storyFilm.credits}
         </p>
       </div>
     </div>

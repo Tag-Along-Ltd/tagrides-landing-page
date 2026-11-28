@@ -3,9 +3,12 @@
 import { Reveal, RevealStagger, RevealItem } from './Reveal';
 
 const STATS = [
-  { number: '2,000',  label: 'Active drivers earning supplementary income from daily commutes' },
-  { number: '50,000', label: 'Daily riders moving safely, at prices closer to what they already pay' },
-  { number: '6',      label: 'First expansion cities with the same route-share economics' },
+  { number: '2,000', label: 'Active drivers earning supplementary income from daily commutes' },
+  {
+    number: '50,000',
+    label: 'Daily riders moving safely, at prices closer to what they already pay',
+  },
+  { number: '6', label: 'First expansion cities with the same route-share economics' },
 ];
 
 export function VisionNumbers() {
@@ -36,7 +39,9 @@ export function VisionNumbers() {
               <p className="relative font-mono text-6xl font-semibold tracking-tight text-primary md:text-7xl">
                 {s.number}
               </p>
-              <p className="relative mt-4 text-sm leading-relaxed text-foreground-muted">{s.label}</p>
+              <p className="relative mt-4 text-sm leading-relaxed text-foreground-muted">
+                {s.label}
+              </p>
             </RevealItem>
           ))}
         </RevealStagger>

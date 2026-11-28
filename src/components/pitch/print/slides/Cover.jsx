@@ -163,10 +163,18 @@ export function PrintCover({ page, total, audience, watermark: _watermark }) {
 // intersections.
 function RouteDots() {
   const dots = [
-    { x: 6,  y: 16, r: 1.4 }, { x: 18, y: 30, r: 0.9 }, { x: 32, y: 12, r: 1.2 },
-    { x: 48, y: 26, r: 1.6 }, { x: 64, y: 18, r: 1.0 }, { x: 80, y: 34, r: 1.3 },
-    { x: 94, y: 60, r: 1.2 }, { x: 78, y: 72, r: 0.8 }, { x: 56, y: 82, r: 1.5 },
-    { x: 36, y: 70, r: 1.1 }, { x: 14, y: 80, r: 1.4 }, { x: 4,  y: 50, r: 0.9 },
+    { x: 6, y: 16, r: 1.4 },
+    { x: 18, y: 30, r: 0.9 },
+    { x: 32, y: 12, r: 1.2 },
+    { x: 48, y: 26, r: 1.6 },
+    { x: 64, y: 18, r: 1.0 },
+    { x: 80, y: 34, r: 1.3 },
+    { x: 94, y: 60, r: 1.2 },
+    { x: 78, y: 72, r: 0.8 },
+    { x: 56, y: 82, r: 1.5 },
+    { x: 36, y: 70, r: 1.1 },
+    { x: 14, y: 80, r: 1.4 },
+    { x: 4, y: 50, r: 0.9 },
   ];
   return (
     <svg

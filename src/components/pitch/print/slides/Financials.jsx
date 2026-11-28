@@ -47,11 +47,20 @@ export function PrintFinancials({ page, total, audience, watermark }) {
           >
             <span>5-year projection · USD</span>
             <span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '1.5mm', marginRight: '5mm' }}>
-                <span style={{ width: '3mm', height: '1.5mm', backgroundColor: '#008080' }} /> Revenue
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '1.5mm',
+                  marginRight: '5mm',
+                }}
+              >
+                <span style={{ width: '3mm', height: '1.5mm', backgroundColor: '#008080' }} />{' '}
+                Revenue
               </span>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '1.5mm' }}>
-                <span style={{ width: '3mm', height: '1.5mm', backgroundColor: '#F59E0B' }} /> Expenses
+                <span style={{ width: '3mm', height: '1.5mm', backgroundColor: '#F59E0B' }} />{' '}
+                Expenses
               </span>
             </span>
           </div>
@@ -70,10 +79,41 @@ export function PrintFinancials({ page, total, audience, watermark }) {
               const revPct = (p.revenue / maxAny) * 100;
               const expPct = (p.expenses / maxAny) * 100;
               return (
-                <div key={p.year} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2mm', height: '100%' }}>
-                  <div style={{ flex: 1, width: '100%', display: 'flex', alignItems: 'end', gap: '1mm' }}>
-                    <div style={{ flex: 1, height: `${revPct}%`, backgroundColor: '#008080', borderRadius: '1mm 1mm 0 0' }} />
-                    <div style={{ flex: 1, height: `${expPct}%`, backgroundColor: '#F59E0B', borderRadius: '1mm 1mm 0 0' }} />
+                <div
+                  key={p.year}
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    gap: '2mm',
+                    height: '100%',
+                  }}
+                >
+                  <div
+                    style={{
+                      flex: 1,
+                      width: '100%',
+                      display: 'flex',
+                      alignItems: 'end',
+                      gap: '1mm',
+                    }}
+                  >
+                    <div
+                      style={{
+                        flex: 1,
+                        height: `${revPct}%`,
+                        backgroundColor: '#008080',
+                        borderRadius: '1mm 1mm 0 0',
+                      }}
+                    />
+                    <div
+                      style={{
+                        flex: 1,
+                        height: `${expPct}%`,
+                        backgroundColor: '#F59E0B',
+                        borderRadius: '1mm 1mm 0 0',
+                      }}
+                    />
                   </div>
                   <div
                     style={{

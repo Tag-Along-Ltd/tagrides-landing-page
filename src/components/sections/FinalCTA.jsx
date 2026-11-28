@@ -9,6 +9,7 @@ import { Reveal } from './Reveal';
 import brand from '@/data/brand.json';
 import { GooglePlayBadge } from '@/components/brand/GooglePlayBadge';
 import { landingApiPath } from '@/lib/landingApi';
+import { HomeSection } from './Layout';
 
 // Pre-launch CTA — two-bucket conversion split:
 //   1. RIDERS: email-collect for waitlist. Activated when the Lagos pilot
@@ -61,7 +62,7 @@ export function FinalCTA() {
   }
 
   return (
-    <section id="join" className="relative overflow-hidden bg-primary text-white">
+    <HomeSection id="join" className="overflow-hidden bg-primary text-white">
       <div
         className="absolute inset-0"
         style={{
@@ -70,9 +71,9 @@ export function FinalCTA() {
         }}
         aria-hidden="true"
       />
-      <div className="relative mx-auto max-w-3xl px-6 py-20 text-center md:py-28">
+      <div className="relative mx-auto max-w-3xl text-center">
         <Reveal>
-          <h2 className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight md:text-6xl">
+          <h2 className="font-display text-3xl font-extrabold leading-[1.1] tracking-tight md:text-5xl">
             Get ready for the first corridor.
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">
@@ -161,6 +162,6 @@ export function FinalCTA() {
           </p>
         </Reveal>
       </div>
-    </section>
+    </HomeSection>
   );
 }

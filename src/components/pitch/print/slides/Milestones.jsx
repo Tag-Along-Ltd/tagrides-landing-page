@@ -23,9 +23,9 @@ export function PrintMilestones({ page, total, audience, watermark }) {
       >
         {d.items.map((item) => {
           const statusStyles = {
-            done:   { bg: '#008080', border: '#008080' },
-            now:    { bg: '#F59E0B', border: '#F59E0B' },
-            next:   { bg: 'transparent', border: '#008080' },
+            done: { bg: '#008080', border: '#008080' },
+            now: { bg: '#F59E0B', border: '#F59E0B' },
+            next: { bg: 'transparent', border: '#008080' },
             future: { bg: 'transparent', border: '#444' },
           }[item.status] ?? { bg: 'transparent', border: '#444' };
 

@@ -14,19 +14,19 @@ import { Logo, Wordmark } from '@/components/brand/Logo';
 //   • opacity
 const WATERMARK_PRESETS = {
   // Brand mark in a corner — most common content slide treatment
-  'mark-br': { glyph: 'mark', corner: 'br', size: 180, rot: 0,   opacity: 0.05 },
-  'mark-bl': { glyph: 'mark', corner: 'bl', size: 150, rot: -8,  opacity: 0.045 },
-  'mark-tr': { glyph: 'mark', corner: 'tr', size: 120, rot: 12,  opacity: 0.04 },
-  'mark-tl': { glyph: 'mark', corner: 'tl', size: 140, rot: -6,  opacity: 0.045 },
+  'mark-br': { glyph: 'mark', corner: 'br', size: 180, rot: 0, opacity: 0.05 },
+  'mark-bl': { glyph: 'mark', corner: 'bl', size: 150, rot: -8, opacity: 0.045 },
+  'mark-tr': { glyph: 'mark', corner: 'tr', size: 120, rot: 12, opacity: 0.04 },
+  'mark-tl': { glyph: 'mark', corner: 'tl', size: 140, rot: -6, opacity: 0.045 },
 
   // Big wordmark stretching diagonally — for slides with lots of room
   'word-diag': { glyph: 'word', corner: 'br', size: 280, rot: -8, opacity: 0.04 },
 
   // Diamond cluster — geometric pattern for data slides
-  'diamonds': { glyph: 'diamonds', corner: 'br', size: 120, rot: 0, opacity: 0.08 },
+  diamonds: { glyph: 'diamonds', corner: 'br', size: 120, rot: 0, opacity: 0.08 },
 
   // No watermark (for slides with strong visual identity of their own)
-  'none': null,
+  none: null,
 };
 
 // Compute the inline style for the chosen watermark position. Corners
@@ -34,10 +34,10 @@ const WATERMARK_PRESETS = {
 function watermarkPosition(corner, size) {
   const offset = -size / 5;
   const positions = {
-    br: { right:  `${offset}mm`, bottom: `${offset}mm` },
-    bl: { left:   `${offset}mm`, bottom: `${offset}mm` },
-    tr: { right:  `${offset}mm`, top:    `${offset}mm` },
-    tl: { left:   `${offset}mm`, top:    `${offset}mm` },
+    br: { right: `${offset}mm`, bottom: `${offset}mm` },
+    bl: { left: `${offset}mm`, bottom: `${offset}mm` },
+    tr: { right: `${offset}mm`, top: `${offset}mm` },
+    tl: { left: `${offset}mm`, top: `${offset}mm` },
   };
   return positions[corner] ?? positions.br;
 }
@@ -52,7 +52,16 @@ function Watermark({ preset }) {
     content = <Logo size={size * 3.7} variant="mono" />;
   } else if (glyph === 'word') {
     content = (
-      <div style={{ fontFamily: 'var(--font-display)', fontSize: `${size * 0.42}px`, fontWeight: 800, color: '#E5E5E5', letterSpacing: '-0.02em', whiteSpace: 'nowrap' }}>
+      <div
+        style={{
+          fontFamily: 'var(--font-display)',
+          fontSize: `${size * 0.42}px`,
+          fontWeight: 800,
+          color: '#E5E5E5',
+          letterSpacing: '-0.02em',
+          whiteSpace: 'nowrap',
+        }}
+      >
         tagrides
       </div>
     );
@@ -86,15 +95,23 @@ function Watermark({ preset }) {
       aria-hidden
       style={{
         position: 'absolute',
-        ...pos,
-        opacity,
-        transform: `rotate(${rot}deg)`,
+        inset: 0,
+        overflow: 'hidden',
         pointerEvents: 'none',
         zIndex: 0,
-        lineHeight: 0,
       }}
     >
-      {content}
+      <div
+        style={{
+          position: 'absolute',
+          ...pos,
+          opacity,
+          transform: `rotate(${rot}deg)`,
+          lineHeight: 0,
+        }}
+      >
+        {content}
+      </div>
     </div>
   );
 }
@@ -125,6 +142,7 @@ export function Slide({
     <article
       className="pitch-print-slide relative flex flex-col overflow-hidden"
       style={{
+        contain: 'layout paint',
         width: '297mm',
         height: '210mm',
         backgroundColor: '#0A0A0A',
@@ -149,8 +167,7 @@ export function Slide({
         style={{
           position: 'absolute',
           inset: 0,
-          backgroundImage:
-            'radial-gradient(circle, rgba(255,255,255,0.025) 1px, transparent 1px)',
+          backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.025) 1px, transparent 1px)',
           backgroundSize: '6mm 6mm',
           pointerEvents: 'none',
           zIndex: 0,

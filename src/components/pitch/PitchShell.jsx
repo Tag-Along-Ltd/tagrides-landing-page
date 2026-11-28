@@ -1,11 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useEffect, useCallback } from 'react';
+import { useRouter } from 'next/navigation';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Download, Presentation, X, ChevronLeft, ChevronRight, Minimize2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 import { Lockup } from '@/components/brand/Logo';
+import { PitchOffline } from './PitchOffline';
+import { OnlineStatusProvider } from './OnlineStatusProvider';
 import pitch from '@/data/pitch.json';
 import { cn } from '@/lib/utils';
 
@@ -37,7 +40,29 @@ export function PitchShell({
   const [progress, setProgress] = useState(0);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [toast, setToast] = useState(null);
+  const [headerHeight, setHeaderHeight] = useState(0);
+  const router = useRouter();
+  const rootRef = useRef(null);
   const totalSlides = sectionKeys.length;
+
+  // The two-row mobile header has a variable height. Measure it rather than
+  // guessing a breakpoint-specific offset for section anchors and viewport fill.
+  useEffect(() => {
+    const root = rootRef.current;
+    const header = root?.querySelector('[data-pitch-header]');
+    if (!root || !header) return;
+
+    function updateHeaderHeight() {
+      const height = Math.ceil(header.getBoundingClientRect().height);
+      setHeaderHeight(height);
+      root.style.setProperty('--pitch-header-height', `${height}px`);
+    }
+
+    const observer = new ResizeObserver(updateHeaderHeight);
+    observer.observe(header);
+    updateHeaderHeight();
+    return () => observer.disconnect();
+  }, []);
 
   // Scroll progress + current-slide tracking
   useEffect(() => {
@@ -88,9 +113,14 @@ export function PitchShell({
     (index) => {
       const clamped = Math.max(0, Math.min(sectionKeys.length - 1, index));
       const el = document.getElementById(sectionIdFor(sectionKeys[clamped]));
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (!el) return;
+
+      const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      const offset = presentMode ? 0 : headerHeight;
+      const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset);
+      window.scrollTo({ top, behavior: reducedMotion ? 'instant' : 'smooth' });
     },
-    [sectionKeys],
+    [sectionKeys, headerHeight, presentMode],
   );
 
   // Keyboard: P toggles present, arrows + space advance, Esc exits.
@@ -139,9 +169,18 @@ export function PitchShell({
   // proper slide deck (landscape A4 per slide, designed for paper) and
   // auto-triggers window.print() via ?auto=1.  No more retrofitting
   // the web layout onto paper — the print surface is its own thing.
-  const handleDownload = useCallback(() => {
+  const handleDownload = useCallback(async () => {
+    // A print tab is a new document and may not inherit controller state until
+    // the worker has finished its first navigation. Open only after readiness.
+    if ('serviceWorker' in navigator) {
+      await navigator.serviceWorker.ready;
+      if (!navigator.serviceWorker.controller) {
+        router.push(`/pitch/print?audience=${audience}&auto=1`);
+        return;
+      }
+    }
     window.open(`/pitch/print?audience=${audience}&auto=1`, '_blank', 'noopener');
-  }, [audience]);
+  }, [audience, router]);
 
   function handleAudienceKeyDown(event, key) {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
@@ -170,214 +209,232 @@ export function PitchShell({
   }, [toast]);
 
   return (
-    <div
-      className={cn(
-        'relative isolate min-h-screen bg-background text-foreground',
-        presentMode && 'pitch-present',
-      )}
-      data-audience={audience}
-    >
-      {/* Print attribution — only visible in @media print */}
-      <div className="pitch-print-only">
-        <div className="print-header">
-          <div className="print-brand">TagRides · TAG-ALONG LTD</div>
-          <div className="print-meta">
-            {pitch.audiences[audience].label} Deck · {pitch.cover.version}
-          </div>
-        </div>
-      </div>
-
-      {/* Scroll progress bar (hidden in present + print) */}
-      <div className="pitch-chrome pointer-events-none fixed top-0 left-0 z-50 h-[2px] w-full bg-foreground/5">
-        <motion.div
-          className="h-full origin-left bg-primary"
-          style={{ scaleX: progress }}
-          transition={{ ease: 'linear', duration: 0 }}
-        />
-      </div>
-
-      {/* Top header (hidden in present + print) */}
-      <header className="pitch-chrome sticky top-0 z-40 w-full border-b border-border/40 bg-background/70 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-3 sm:gap-4 md:px-8 md:py-4">
-          <Link
-            href="/"
-            aria-label="Back to tagrider.com"
-            className="hidden shrink-0 transition hover:opacity-80 sm:block"
-          >
-            <Lockup size={28} />
-          </Link>
-
-          <div className="hidden h-6 w-px bg-border/50 md:block" />
-
-          <nav
-            role="tablist"
-            aria-label="Pitch audience"
-            className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto rounded-full bg-elevated/60 p-1 ring-1 ring-border/40 md:flex-none"
-          >
-            {AUDIENCE_ORDER.map((key) => {
-              const cfg = pitch.audiences[key];
-              const active = audience === key;
-              return (
-                <button
-                  key={key}
-                  role="tab"
-                  aria-selected={active}
-                  tabIndex={active ? 0 : -1}
-                  data-audience-tab={key}
-                  onKeyDown={(event) => handleAudienceKeyDown(event, key)}
-                  onClick={() => onAudienceChange?.(key)}
-                  className={cn(
-                    'relative whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-semibold transition md:px-4 md:py-2 md:text-sm',
-                    active
-                      ? 'text-primary-foreground'
-                      : 'text-foreground-muted hover:text-foreground',
-                  )}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="audience-pill"
-                      className="absolute inset-0 rounded-full bg-primary"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    />
-                  )}
-                  <span className="relative">{cfg.label}</span>
-                </button>
-              );
-            })}
-          </nav>
-
-          <div className="ml-auto flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={() => onPresentToggle?.(true)}
-              className="hidden items-center gap-2 rounded-full border border-border/60 px-3 py-2 text-xs font-semibold text-foreground-muted transition hover:border-border hover:text-foreground md:flex md:text-sm"
-              aria-label="Enter present mode"
-              title="Press P"
-            >
-              <Presentation className="size-4" />
-              <span className="hidden lg:inline">Present</span>
-            </button>
-            <button
-              type="button"
-              onClick={handleDownload}
-              className="flex items-center gap-2 rounded-full bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground transition hover:bg-primary-hover md:px-4 md:text-sm"
-              aria-label={`Download ${pitch.audiences[audience].label} deck PDF`}
-            >
-              <Download className="size-4" />
-              <span className="hidden sm:inline">Download</span>
-            </button>
-          </div>
-        </div>
-        <div className="border-t border-border/40 px-4 py-2 text-center text-xs text-foreground-muted">
-          Help put the first route to work.{' '}
-          <Link
-            href="/support"
-            className="font-semibold text-primary-soft underline underline-offset-4"
-          >
-            Support the Lagos pilot
-          </Link>
-        </div>
-      </header>
-
-      {/* Main content — sections snap one-per-viewport in present mode */}
-      <main
-        id="main-content"
+    <OnlineStatusProvider>
+      <div
+        ref={rootRef}
         className={cn(
-          'snap-y snap-mandatory md:snap-none',
-          presentMode && 'pitch-present-main md:snap-y md:snap-mandatory',
+          'relative isolate min-h-screen bg-background text-foreground',
+          presentMode && 'pitch-present',
         )}
+        data-audience={audience}
       >
-        {children}
-      </main>
+        {/* Print attribution — only visible in @media print */}
+        <div className="pitch-print-only">
+          <div className="print-header">
+            <div className="print-brand">TagRides · TAG-ALONG LTD</div>
+            <div className="print-meta">
+              {pitch.audiences[audience].label} Deck · {pitch.cover.version}
+            </div>
+          </div>
+        </div>
 
-      {/* Right-edge section dot-rail. Desktop-only. Hides in present
+        {/* Scroll progress bar (hidden in present + print) */}
+        <div className="pitch-chrome pointer-events-none fixed top-0 left-0 z-50 h-[2px] w-full bg-foreground/5">
+          <motion.div
+            className="h-full origin-left bg-primary"
+            style={{ scaleX: progress }}
+            transition={{ ease: 'linear', duration: 0 }}
+          />
+        </div>
+
+        {/* Top header (hidden in present + print) */}
+        <header
+          data-pitch-header
+          className="pitch-chrome sticky top-0 z-40 w-full border-b border-border/40 bg-background/90 backdrop-blur-xl"
+        >
+          <div className="mx-auto flex max-w-7xl items-center gap-2 px-3 py-2.5 sm:gap-4 sm:px-4 sm:py-3 md:px-8 md:py-4">
+            <Link
+              href="/"
+              aria-label="Back to tagrider.com"
+              className="hidden shrink-0 transition hover:opacity-80 sm:block"
+            >
+              <Lockup size={28} />
+            </Link>
+
+            <div className="hidden h-6 w-px bg-border/50 md:block" />
+
+            <nav
+              role="tablist"
+              aria-label="Pitch audience"
+              className="grid min-w-0 flex-1 grid-cols-3 items-center gap-0.5 rounded-full bg-elevated/60 p-1 ring-1 ring-border/40 md:flex md:flex-none md:gap-1"
+            >
+              {AUDIENCE_ORDER.map((key) => {
+                const cfg = pitch.audiences[key];
+                const active = audience === key;
+                return (
+                  <button
+                    key={key}
+                    role="tab"
+                    aria-selected={active}
+                    tabIndex={active ? 0 : -1}
+                    data-audience-tab={key}
+                    onKeyDown={(event) => handleAudienceKeyDown(event, key)}
+                    onClick={() => onAudienceChange?.(key)}
+                    className={cn(
+                      'relative min-w-0 whitespace-nowrap rounded-full px-1.5 py-1.5 text-center text-xs font-semibold transition md:px-4 md:py-2 md:text-sm',
+                      active
+                        ? 'text-primary-foreground'
+                        : 'text-foreground-muted hover:text-foreground',
+                    )}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="audience-pill"
+                        className="absolute inset-0 rounded-full bg-primary"
+                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      />
+                    )}
+                    <span className="relative">
+                      <span className="sm:hidden">{key === 'judge' ? 'Judge' : cfg.label}</span>
+                      <span className="hidden sm:inline">{cfg.label}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </nav>
+
+            <div className="ml-auto flex shrink-0 items-center gap-2">
+              <button
+                type="button"
+                onClick={() => onPresentToggle?.(true)}
+                className="hidden items-center gap-2 rounded-full border border-border/60 px-3 py-2 text-xs font-semibold text-foreground-muted transition hover:border-border hover:text-foreground md:flex md:text-sm"
+                aria-label="Enter present mode"
+                title="Press P"
+              >
+                <Presentation className="size-4" />
+                <span className="hidden lg:inline">Present</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleDownload}
+                className="flex items-center gap-2 rounded-full bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground transition hover:bg-primary-hover md:px-4 md:text-sm"
+                aria-label={`Download ${pitch.audiences[audience].label} deck PDF`}
+              >
+                <Download className="size-4" />
+                <span className="hidden sm:inline">Download</span>
+              </button>
+            </div>
+          </div>
+          <PitchOffline />
+          <div className="border-t border-border/40 px-3 py-1.5 text-center text-xs text-foreground-muted sm:px-4 sm:py-2">
+            <Link
+              href="/research/corridor-method"
+              className="font-semibold text-primary-soft underline decoration-primary/40 underline-offset-4 transition hover:text-foreground"
+            >
+              Evidence &amp; method
+            </Link>
+            <span aria-hidden="true" className="mx-2 text-foreground-disabled">
+              ·
+            </span>
+            Help put the first route to work.{' '}
+            <Link
+              href="/support"
+              className="font-semibold text-primary-soft underline underline-offset-4"
+            >
+              Support the Lagos pilot
+            </Link>
+          </div>
+        </header>
+
+        {/* Main content — sections snap one-per-viewport in present mode */}
+        <main id="main-content" className={cn('pitch-main', presentMode && 'pitch-present-main')}>
+          {children}
+        </main>
+
+        {/* Right-edge section dot-rail. Desktop-only. Hides in present
           mode (the bottom bar covers nav already) and in print. */}
-      {!presentMode && (
-        <SectionDotRail sectionKeys={sectionKeys} currentSlide={currentSlide} onJump={goToSlide} />
-      )}
+        {!presentMode && (
+          <SectionDotRail
+            sectionKeys={sectionKeys}
+            currentSlide={currentSlide}
+            onJump={goToSlide}
+          />
+        )}
 
-      {/* Present-mode overlay UI */}
-      <AnimatePresence>
-        {presentMode && (
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 30 }}
-            transition={{ duration: 0.25 }}
-            className="pitch-present-controls pointer-events-none fixed inset-x-0 bottom-0 z-40 flex items-end justify-between gap-4 p-4 md:p-6"
-          >
-            {/* Audience indicator (left) */}
-            <div className="pointer-events-auto flex items-center gap-2 rounded-full bg-elevated/95 px-4 py-2 text-xs font-mono uppercase tracking-[0.18em] text-foreground ring-1 ring-border/40 backdrop-blur md:text-sm">
-              <span className="size-2 rounded-full bg-primary" />
-              {pitch.audiences[audience].label}
-            </div>
-
-            {/* Navigation (center) */}
-            <div className="pointer-events-auto flex items-center gap-2 rounded-full bg-elevated/95 p-1.5 ring-1 ring-border/40 backdrop-blur">
-              <button
-                type="button"
-                onClick={() => goToSlide(currentSlide - 1)}
-                disabled={currentSlide === 0}
-                className="flex size-9 items-center justify-center rounded-full text-foreground-muted transition hover:bg-foreground/5 hover:text-foreground disabled:opacity-30 disabled:hover:bg-transparent"
-                aria-label="Previous slide"
-              >
-                <ChevronLeft className="size-5" />
-              </button>
-              <div className="px-3 font-mono text-sm tabular-nums text-foreground">
-                {currentSlide + 1} <span className="text-foreground-muted/50">/</span> {totalSlides}
+        {/* Present-mode overlay UI */}
+        <AnimatePresence>
+          {presentMode && (
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 30 }}
+              transition={{ duration: 0.25 }}
+              className="pitch-present-controls pointer-events-none fixed inset-x-0 bottom-0 z-40 flex items-end justify-between gap-4 p-4 md:p-6"
+            >
+              {/* Audience indicator (left) */}
+              <div className="pointer-events-auto flex items-center gap-2 rounded-full bg-elevated/95 px-4 py-2 text-xs font-mono uppercase tracking-[0.18em] text-foreground ring-1 ring-border/40 backdrop-blur md:text-sm">
+                <span className="size-2 rounded-full bg-primary" />
+                {pitch.audiences[audience].label}
               </div>
+
+              {/* Navigation (center) */}
+              <div className="pointer-events-auto flex items-center gap-2 rounded-full bg-elevated/95 p-1.5 ring-1 ring-border/40 backdrop-blur">
+                <button
+                  type="button"
+                  onClick={() => goToSlide(currentSlide - 1)}
+                  disabled={currentSlide === 0}
+                  className="flex size-9 items-center justify-center rounded-full text-foreground-muted transition hover:bg-foreground/5 hover:text-foreground disabled:opacity-30 disabled:hover:bg-transparent"
+                  aria-label="Previous slide"
+                >
+                  <ChevronLeft className="size-5" />
+                </button>
+                <div className="px-3 font-mono text-sm tabular-nums text-foreground">
+                  {currentSlide + 1} <span className="text-foreground-muted/50">/</span>{' '}
+                  {totalSlides}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => goToSlide(currentSlide + 1)}
+                  disabled={currentSlide >= totalSlides - 1}
+                  className="flex size-9 items-center justify-center rounded-full text-foreground-muted transition hover:bg-foreground/5 hover:text-foreground disabled:opacity-30 disabled:hover:bg-transparent"
+                  aria-label="Next slide"
+                >
+                  <ChevronRight className="size-5" />
+                </button>
+              </div>
+
+              {/* Exit (right) */}
               <button
                 type="button"
-                onClick={() => goToSlide(currentSlide + 1)}
-                disabled={currentSlide >= totalSlides - 1}
-                className="flex size-9 items-center justify-center rounded-full text-foreground-muted transition hover:bg-foreground/5 hover:text-foreground disabled:opacity-30 disabled:hover:bg-transparent"
-                aria-label="Next slide"
+                onClick={() => onPresentToggle?.(false)}
+                className="pointer-events-auto flex items-center gap-2 rounded-full bg-elevated/95 px-4 py-2 text-xs font-semibold text-foreground-muted ring-1 ring-border/40 backdrop-blur transition hover:text-foreground md:text-sm"
+                aria-label="Exit present mode (Esc)"
               >
-                <ChevronRight className="size-5" />
+                <Minimize2 className="size-4" />
+                <span className="hidden sm:inline">Exit</span>
+                <kbd className="hidden rounded bg-foreground/10 px-1.5 py-0.5 font-mono text-[10px] sm:inline">
+                  Esc
+                </kbd>
               </button>
-            </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
-            {/* Exit (right) */}
-            <button
-              type="button"
-              onClick={() => onPresentToggle?.(false)}
-              className="pointer-events-auto flex items-center gap-2 rounded-full bg-elevated/95 px-4 py-2 text-xs font-semibold text-foreground-muted ring-1 ring-border/40 backdrop-blur transition hover:text-foreground md:text-sm"
-              aria-label="Exit present mode (Esc)"
+        {/* Toast for ephemeral status (e.g. print hint) */}
+        <AnimatePresence>
+          {toast && (
+            <motion.div
+              initial={{ y: 80, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 80, opacity: 0 }}
+              transition={{ type: 'spring', stiffness: 280, damping: 28 }}
+              className="pitch-chrome fixed bottom-6 left-1/2 z-50 flex max-w-[90vw] -translate-x-1/2 items-center gap-3 rounded-full bg-elevated/95 px-5 py-3 text-sm font-medium text-foreground shadow-xl ring-1 ring-border/60 backdrop-blur"
+              role="status"
             >
-              <Minimize2 className="size-4" />
-              <span className="hidden sm:inline">Exit</span>
-              <kbd className="hidden rounded bg-foreground/10 px-1.5 py-0.5 font-mono text-[10px] sm:inline">
-                Esc
-              </kbd>
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Toast for ephemeral status (e.g. print hint) */}
-      <AnimatePresence>
-        {toast && (
-          <motion.div
-            initial={{ y: 80, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 80, opacity: 0 }}
-            transition={{ type: 'spring', stiffness: 280, damping: 28 }}
-            className="pitch-chrome fixed bottom-6 left-1/2 z-50 flex max-w-[90vw] -translate-x-1/2 items-center gap-3 rounded-full bg-elevated/95 px-5 py-3 text-sm font-medium text-foreground shadow-xl ring-1 ring-border/60 backdrop-blur"
-            role="status"
-          >
-            <span>{toast.msg}</span>
-            <button
-              type="button"
-              onClick={() => setToast(null)}
-              className="text-foreground-muted hover:text-foreground"
-              aria-label="Dismiss"
-            >
-              <X className="size-4" />
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+              <span>{toast.msg}</span>
+              <button
+                type="button"
+                onClick={() => setToast(null)}
+                className="text-foreground-muted hover:text-foreground"
+                aria-label="Dismiss"
+              >
+                <X className="size-4" />
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </OnlineStatusProvider>
   );
 }
 

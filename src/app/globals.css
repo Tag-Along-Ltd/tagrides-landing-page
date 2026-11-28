@@ -353,13 +353,51 @@ h4 {
 }
 
 /* ------------------------------------------------------------------
- * Pitch deck — Present mode + Print
+ * Pitch deck — viewport rhythm + Present mode + Print
  * ------------------------------------------------------------------
- * Present mode hides the sticky header chrome so the active slide owns
- * the viewport. The body locks scroll-snap so wheel/swipe travels one
- * slide at a time. On-screen controls render in PitchShell.
+ * Normal browsing must remain a document, especially on mobile. Mandatory
+ * snapping fights variable-height sections and the sticky two-row header.
+ * Only explicit Present mode snaps, and only when a slide fits the viewport.
  */
 
+.pitch-main {
+  --pitch-header-height: 0px;
+}
+
+.pitch-section {
+  min-height: calc(100svh - var(--pitch-header-height));
+  scroll-margin-top: var(--pitch-header-height);
+}
+
+.pitch-present .pitch-chrome {
+  display: none !important;
+}
+
+.pitch-present .pitch-section {
+  min-height: 100svh;
+  scroll-margin-top: 0;
+}
+
+.pitch-present-main {
+  scroll-snap-type: y proximity;
+}
+
+.pitch-present-main > .pitch-section {
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+}
+
+@media (min-width: 768px) {
+  .pitch-present-main {
+    scroll-snap-type: y mandatory;
+  }
+
+  .pitch-present-main > .pitch-section {
+    scroll-snap-stop: always;
+  }
+}
+
+/* Hidden in normal browsing — only visible when printing */
 .pitch-present .pitch-chrome {
   display: none !important;
 }

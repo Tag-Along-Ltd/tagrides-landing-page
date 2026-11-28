@@ -91,7 +91,7 @@ const COLUMNS = [
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-border bg-surface/60 pt-20 pb-10">
+    <footer className="relative border-t border-border bg-surface/60 py-16 md:py-20">
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid gap-12 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           {/* Brand block */}

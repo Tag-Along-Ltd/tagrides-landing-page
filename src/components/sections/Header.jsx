@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Menu, X } from 'lucide-react';
 
 import { Lockup } from '@/components/brand/Logo';
 import brand from '@/data/brand.json';
@@ -26,21 +26,25 @@ export function Header({ className }) {
   return (
     <header
       className={cn(
-        'sticky top-0 z-40 w-full border-b border-border/40 bg-background/60 backdrop-blur-md',
+        'sticky top-0 z-40 w-full border-b border-border/40 bg-background/90 backdrop-blur-xl',
         className,
       )}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Link href="/" aria-label="TagRides home" className="transition hover:opacity-80">
           <Lockup size={28} />
         </Link>
 
         <nav
           aria-label="Main navigation"
-          className="hidden items-center gap-5 text-sm font-medium text-foreground-muted lg:flex"
+          className="hidden items-center gap-1 rounded-full bg-surface/70 p-1 text-sm font-medium text-foreground-muted ring-1 ring-border/50 lg:flex"
         >
           {NAV.map((item) => (
-            <Link key={item.href} href={item.href} className="transition hover:text-foreground">
+            <Link
+              key={item.href}
+              href={item.href}
+              className="rounded-full px-3 py-2 transition hover:bg-elevated hover:text-foreground focus-visible:bg-elevated focus-visible:text-foreground"
+            >
               {item.label}
             </Link>
           ))}
@@ -56,13 +60,18 @@ export function Header({ className }) {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="min-h-11 rounded-full border border-border px-3 text-xs font-semibold text-foreground lg:hidden"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-surface/60 px-3 text-xs font-semibold text-foreground transition hover:bg-elevated lg:hidden"
           >
+            {menuOpen ? (
+              <X aria-hidden="true" className="size-4" />
+            ) : (
+              <Menu aria-hidden="true" className="size-4" />
+            )}
             {menuOpen ? 'Close' : 'Menu'}
           </button>
           <a
             href={brand.app.signinDriver}
-            className="group inline-flex h-9 items-center gap-1.5 rounded-full bg-primary px-4 text-xs font-semibold text-primary-foreground transition hover:bg-primary-hover"
+            className="group inline-flex min-h-11 items-center gap-1.5 rounded-full bg-primary px-4 text-xs font-semibold text-primary-foreground transition hover:bg-primary-hover"
           >
             <span className="sm:hidden">Drivers</span>
             <span className="hidden sm:inline">Pilot drivers</span>
@@ -74,18 +83,18 @@ export function Header({ className }) {
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="border-t border-border bg-background px-6 py-4 lg:hidden"
+          className="border-t border-border bg-background px-4 py-4 sm:px-6 lg:hidden"
           onKeyDown={(event) => {
             if (event.key === 'Escape') setMenuOpen(false);
           }}
         >
-          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-2">
+          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-2 rounded-2xl bg-surface/50 p-2 ring-1 ring-border/50">
             {NAV.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="rounded-lg px-3 py-3 text-sm font-medium text-foreground hover:bg-surface"
+                className="flex min-h-11 items-center rounded-xl px-3 py-2.5 text-sm font-medium text-foreground transition hover:bg-elevated focus-visible:bg-elevated"
               >
                 {item.label}
               </Link>

@@ -14,7 +14,12 @@ export function PrintSolution({ page, total, audience, watermark }) {
 
       {/* Route diagram — static SVG, 3 stops on a curved line */}
       <div style={{ margin: '10mm 0 12mm 0', height: '36mm', flexShrink: 0 }}>
-        <svg viewBox="0 0 1000 100" preserveAspectRatio="none" style={{ width: '100%', height: '100%' }} aria-hidden>
+        <svg
+          viewBox="0 0 1000 100"
+          preserveAspectRatio="none"
+          style={{ width: '100%', height: '100%' }}
+          aria-hidden
+        >
           <path
             d="M 40 50 Q 250 10 500 50 T 960 50"
             stroke="#008080"

@@ -17,11 +17,11 @@ import { motion } from 'motion/react';
 //   y = (37 - lat) * 3.5 + 15   (North of Tunisia +37, scale 3.5 units/°)
 // Reference: Lagos (6.5°N, 3.4°E) → (89, 122).
 const CITIES = {
-  Lagos:   { x:  89, y: 122, primary: true,  status: 'now' },     // 6.5°N, 3.4°E
-  Abuja:   { x: 101, y: 113, primary: false, status: 'year2' },   // 9.1°N, 7.5°E
-  Accra:   { x:  79, y: 125, primary: false, status: 'year2' },   // 5.6°N, -0.2°W
-  Nairobi: { x: 186, y: 149, primary: false, status: 'year3' },   // 1.3°S, 36.8°E
-  Kigali:  { x: 166, y: 151, primary: false, status: 'year3' },   // 1.9°S, 30.1°E
+  Lagos: { x: 89, y: 122, primary: true, status: 'now' }, // 6.5°N, 3.4°E
+  Abuja: { x: 101, y: 113, primary: false, status: 'year2' }, // 9.1°N, 7.5°E
+  Accra: { x: 79, y: 125, primary: false, status: 'year2' }, // 5.6°N, -0.2°W
+  Nairobi: { x: 186, y: 149, primary: false, status: 'year3' }, // 1.3°S, 36.8°E
+  Kigali: { x: 166, y: 151, primary: false, status: 'year3' }, // 1.9°S, 30.1°E
 };
 
 // Africa silhouette traced from real geographic coordinates, projected
@@ -95,7 +95,7 @@ export function AfricaMap({ className, staticMode = false }) {
           {/* Subtle gradient fill on the continent so it doesn't read
               as a flat shape — gives depth without literal motion */}
           <linearGradient id="africa-fill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%"  stopColor="rgba(0,128,128,0.10)" />
+            <stop offset="0%" stopColor="rgba(0,128,128,0.10)" />
             <stop offset="100%" stopColor="rgba(0,128,128,0.04)" />
           </linearGradient>
           <filter id="lagos-glow" x="-50%" y="-50%" width="200%" height="200%">
@@ -170,7 +170,7 @@ function generateDotGrid(cols = 28, rows = 36, jitter = 0.4) {
       // Pseudo-jitter for organic feel (deterministic from indices)
       const seed = (c * 73 + r * 137) % 100;
       const jx = ((seed - 50) / 50) * jitter * stepX;
-      const jy = (((seed * 13) % 100 - 50) / 50) * jitter * stepY;
+      const jy = ((((seed * 13) % 100) - 50) / 50) * jitter * stepY;
       dots.push({
         x: c * stepX + stepX / 2 + jx,
         y: r * stepY + stepY / 2 + jy,
@@ -195,7 +195,10 @@ function StaticAfricaMap({ className }) {
   // container, centred. width:100%, height:100% on both ensures no
   // SVG overflow regardless of parent aspect ratio.
   return (
-    <div className={className} style={{ display: 'block', width: '100%', height: '100%', minHeight: 0 }}>
+    <div
+      className={className}
+      style={{ display: 'block', width: '100%', height: '100%', minHeight: 0 }}
+    >
       <svg
         viewBox="0 0 240 280"
         width="100%"
@@ -207,7 +210,7 @@ function StaticAfricaMap({ className }) {
       >
         <defs>
           <linearGradient id="africa-fill-static" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%"  stopColor="rgba(0,128,128,0.10)" />
+            <stop offset="0%" stopColor="rgba(0,128,128,0.10)" />
             <stop offset="100%" stopColor="rgba(0,128,128,0.03)" />
           </linearGradient>
           <clipPath id="africa-clip">
@@ -215,20 +218,14 @@ function StaticAfricaMap({ className }) {
             <path d={MADAGASCAR_PATH} />
           </clipPath>
           <radialGradient id="lagos-glow-static" cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0%"  stopColor="rgba(0,128,128,0.7)" />
+            <stop offset="0%" stopColor="rgba(0,128,128,0.7)" />
             <stop offset="100%" stopColor="rgba(0,128,128,0)" />
           </radialGradient>
         </defs>
 
         {/* Soft continent fill so the shape is recognizable even without dots */}
-        <path
-          d={AFRICA_PATH}
-          fill="url(#africa-fill-static)"
-        />
-        <path
-          d={MADAGASCAR_PATH}
-          fill="url(#africa-fill-static)"
-        />
+        <path d={AFRICA_PATH} fill="url(#africa-fill-static)" />
+        <path d={MADAGASCAR_PATH} fill="url(#africa-fill-static)" />
 
         {/* Constellation: dot grid clipped to Africa's shape */}
         <g clipPath="url(#africa-clip)">
@@ -290,9 +287,7 @@ function StaticAfricaMap({ className }) {
           const isPrimary = c.primary;
           return (
             <g key={name}>
-              {isPrimary && (
-                <circle cx={c.x} cy={c.y} r="6" fill="#008080" opacity="0.35" />
-              )}
+              {isPrimary && <circle cx={c.x} cy={c.y} r="6" fill="#008080" opacity="0.35" />}
               <circle
                 cx={c.x}
                 cy={c.y}
@@ -336,12 +331,7 @@ function CityDot({ name, city, delay }) {
         <>
           {/* Pulsing halo for the active city — radial expand + fade */}
           <circle cx={city.x} cy={city.y} r="4" fill="currentColor" className="text-primary">
-            <animate
-              attributeName="r"
-              values="4;12;4"
-              dur="2.4s"
-              repeatCount="indefinite"
-            />
+            <animate attributeName="r" values="4;12;4" dur="2.4s" repeatCount="indefinite" />
             <animate
               attributeName="opacity"
               values="0.6;0;0.6"

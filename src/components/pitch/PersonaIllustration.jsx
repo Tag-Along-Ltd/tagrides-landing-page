@@ -25,16 +25,16 @@ function RiderIllustration({ className }) {
     <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
       <defs>
         <linearGradient id="rider-bg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%"   stopColor="#0E5C5C" />
-          <stop offset="60%"  stopColor="#0A3F3F" />
+          <stop offset="0%" stopColor="#0E5C5C" />
+          <stop offset="60%" stopColor="#0A3F3F" />
           <stop offset="100%" stopColor="#062828" />
         </linearGradient>
         <linearGradient id="rider-figure" x1="0.5" y1="0" x2="0.5" y2="1">
-          <stop offset="0%"   stopColor="#1A1A1A" />
+          <stop offset="0%" stopColor="#1A1A1A" />
           <stop offset="100%" stopColor="#0A0A0A" />
         </linearGradient>
         <linearGradient id="rider-accent" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%"   stopColor="rgba(245,158,11,0.0)" />
+          <stop offset="0%" stopColor="rgba(245,158,11,0.0)" />
           <stop offset="100%" stopColor="rgba(245,158,11,0.6)" />
         </linearGradient>
       </defs>
@@ -44,12 +44,12 @@ function RiderIllustration({ className }) {
 
       {/* Lagos horizon — three building silhouettes at the back */}
       <g opacity="0.35">
-        <rect x="8"  y="42" width="14" height="36" fill="#062828" />
+        <rect x="8" y="42" width="14" height="36" fill="#062828" />
         <rect x="24" y="34" width="10" height="44" fill="#062828" />
-        <rect x="36" y="48" width="8"  height="30" fill="#062828" />
+        <rect x="36" y="48" width="8" height="30" fill="#062828" />
         <rect x="60" y="38" width="12" height="40" fill="#062828" />
         <rect x="74" y="46" width="10" height="32" fill="#062828" />
-        <rect x="86" y="40" width="8"  height="38" fill="#062828" />
+        <rect x="86" y="40" width="8" height="38" fill="#062828" />
         {/* window dots */}
         <g fill="rgba(245,158,11,0.5)">
           <rect x="12" y="50" width="1.6" height="1.6" />
@@ -78,17 +78,9 @@ function RiderIllustration({ className }) {
           fill="url(#rider-figure)"
         />
         {/* Suit lapel highlight */}
-        <path
-          d="M 42 100 L 47 78 L 50 74 L 53 78 L 58 100 Z"
-          fill="#1F1F1F"
-          opacity="0.8"
-        />
+        <path d="M 42 100 L 47 78 L 50 74 L 53 78 L 58 100 Z" fill="#1F1F1F" opacity="0.8" />
         {/* Collar */}
-        <path
-          d="M 44 100 L 48 80 L 50 78 L 52 80 L 56 100 Z"
-          fill="#E5E5E5"
-          opacity="0.85"
-        />
+        <path d="M 44 100 L 48 80 L 50 78 L 52 80 L 56 100 Z" fill="#E5E5E5" opacity="0.85" />
         {/* Neck */}
         <rect x="46" y="68" width="8" height="6" fill="#3B2A20" />
         {/* Head silhouette — slight oval, framed by hair */}
@@ -99,23 +91,36 @@ function RiderIllustration({ className }) {
           fill="#1A1410"
         />
         {/* Subtle face plane shadow */}
-        <path
-          d="M 50 58 Q 45 58 43 64 Q 45 68 50 68 Z"
-          fill="#2D1F18"
-          opacity="0.6"
-        />
+        <path d="M 50 58 Q 45 58 43 64 Q 45 68 50 68 Z" fill="#2D1F18" opacity="0.6" />
         {/* Earring glint */}
         <circle cx="59" cy="60" r="0.8" fill="#F0B429" />
       </g>
 
       {/* Phone in hand — minimal silhouette in lower-right */}
       <g transform="translate(70, 88) rotate(-10)">
-        <rect x="0" y="0" width="6" height="9" rx="1" fill="#1A1A1A" stroke="#008080" strokeWidth="0.4" />
+        <rect
+          x="0"
+          y="0"
+          width="6"
+          height="9"
+          rx="1"
+          fill="#1A1A1A"
+          stroke="#008080"
+          strokeWidth="0.4"
+        />
         <rect x="1" y="1.4" width="4" height="6" fill="#008080" opacity="0.5" />
       </g>
 
       {/* Corner accent — diamond glyph echoing deck language */}
-      <rect x="6" y="6" width="3" height="3" fill="#F59E0B" transform="rotate(45 7.5 7.5)" opacity="0.8" />
+      <rect
+        x="6"
+        y="6"
+        width="3"
+        height="3"
+        fill="#F59E0B"
+        transform="rotate(45 7.5 7.5)"
+        opacity="0.8"
+      />
     </svg>
   );
 }
@@ -125,16 +130,16 @@ function DriverIllustration({ className }) {
     <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
       <defs>
         <linearGradient id="driver-bg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%"   stopColor="#5C3A0A" />
-          <stop offset="60%"  stopColor="#3F2806" />
+          <stop offset="0%" stopColor="#5C3A0A" />
+          <stop offset="60%" stopColor="#3F2806" />
           <stop offset="100%" stopColor="#281904" />
         </linearGradient>
         <linearGradient id="driver-figure" x1="0.5" y1="0" x2="0.5" y2="1">
-          <stop offset="0%"   stopColor="#1A1A1A" />
+          <stop offset="0%" stopColor="#1A1A1A" />
           <stop offset="100%" stopColor="#0A0A0A" />
         </linearGradient>
         <linearGradient id="driver-windshield" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%"   stopColor="rgba(0,128,128,0.45)" />
+          <stop offset="0%" stopColor="rgba(0,128,128,0.45)" />
           <stop offset="100%" stopColor="rgba(0,128,128,0.05)" />
         </linearGradient>
       </defs>
@@ -143,15 +148,8 @@ function DriverIllustration({ className }) {
       <rect width="100" height="100" fill="url(#driver-bg)" />
 
       {/* Windshield curve — top edge, suggesting driver's view */}
-      <path
-        d="M 0 24 Q 50 12 100 24 L 100 0 L 0 0 Z"
-        fill="#0A0A0A"
-        opacity="0.5"
-      />
-      <path
-        d="M 0 24 Q 50 12 100 24 L 100 60 Q 50 50 0 60 Z"
-        fill="url(#driver-windshield)"
-      />
+      <path d="M 0 24 Q 50 12 100 24 L 100 0 L 0 0 Z" fill="#0A0A0A" opacity="0.5" />
+      <path d="M 0 24 Q 50 12 100 24 L 100 60 Q 50 50 0 60 Z" fill="url(#driver-windshield)" />
 
       {/* Distant road dots — pinpoints of light through windshield */}
       <g fill="#F0B429" opacity="0.7">
@@ -164,10 +162,7 @@ function DriverIllustration({ className }) {
       </g>
 
       {/* Dashboard line */}
-      <path
-        d="M 0 62 Q 50 55 100 62 L 100 70 Q 50 64 0 70 Z"
-        fill="#1A1A1A"
-      />
+      <path d="M 0 62 Q 50 55 100 62 L 100 70 Q 50 64 0 70 Z" fill="#1A1A1A" />
 
       {/* Steering wheel — curved arc in lower-front */}
       <g transform="translate(50, 88)">
@@ -195,17 +190,9 @@ function DriverIllustration({ className }) {
           fill="url(#driver-figure)"
         />
         {/* T-shirt collar V */}
-        <path
-          d="M 45 100 L 48 72 L 50 70 L 52 72 L 55 100 Z"
-          fill="#262626"
-          opacity="0.7"
-        />
+        <path d="M 45 100 L 48 72 L 50 70 L 52 72 L 55 100 Z" fill="#262626" opacity="0.7" />
         {/* Seatbelt strap */}
-        <path
-          d="M 30 100 L 60 65 L 64 66 L 34 100 Z"
-          fill="#3F2806"
-          opacity="0.9"
-        />
+        <path d="M 30 100 L 60 65 L 64 66 L 34 100 Z" fill="#3F2806" opacity="0.9" />
         <path
           d="M 30 100 L 60 65 L 64 66 L 34 100 Z"
           fill="none"
@@ -223,11 +210,7 @@ function DriverIllustration({ className }) {
           fill="#1A1410"
         />
         {/* Face plane shadow */}
-        <path
-          d="M 50 50 Q 45 50 43 56 Q 45 60 50 60 Z"
-          fill="#2D1F18"
-          opacity="0.5"
-        />
+        <path d="M 50 50 Q 45 50 43 56 Q 45 60 50 60 Z" fill="#2D1F18" opacity="0.5" />
         {/* Eye glint — sunglasses */}
         <ellipse cx="45" cy="48" rx="2.2" ry="1.4" fill="#0A0A0A" />
         <ellipse cx="55" cy="48" rx="2.2" ry="1.4" fill="#0A0A0A" />
@@ -235,7 +218,15 @@ function DriverIllustration({ className }) {
       </g>
 
       {/* Corner accent */}
-      <rect x="91" y="6" width="3" height="3" fill="#008080" transform="rotate(45 92.5 7.5)" opacity="0.8" />
+      <rect
+        x="91"
+        y="6"
+        width="3"
+        height="3"
+        fill="#008080"
+        transform="rotate(45 92.5 7.5)"
+        opacity="0.8"
+      />
     </svg>
   );
 }
