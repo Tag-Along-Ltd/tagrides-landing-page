@@ -1,0 +1,326 @@
+{
+  "$comment": "Every business claim the public site makes, where production defines it, and where the site states it. `npm run test:facts` compares the site with live production (and the backend repo when it is beside this one). When a check fails, production and the website disagree: update the listed files (or the fact) in the same change. See docs/SITE_FACTS.md.",
+  "api": "https://api.tagrider.com/v1/regions/ng-lagos",
+  "backendRegion": "regions/ng/cities/lagos/region.yaml",
+  "backendCountry": "regions/ng/country.yaml",
+  "facts": [
+    {
+      "id": "base-fare",
+      "statement": "The suggested price starts from a ₦300 base.",
+      "api": "pricing.base_fare",
+      "backend": "region:pricing.base_fare",
+      "format": "naira",
+      "locations": [
+        "src/components/sections/PricingPhilosophy.jsx",
+        "src/components/sections/TripFareForm.jsx",
+        "src/data/help/articles.mjs",
+        "src/data/pitch.json"
+      ]
+    },
+    {
+      "id": "per-km",
+      "statement": "The suggested price adds ₦50 per km.",
+      "api": "pricing.per_km",
+      "backend": "region:pricing.per_km",
+      "format": "naira",
+      "locations": [
+        "src/components/sections/PricingPhilosophy.jsx",
+        "src/components/sections/TripFareForm.jsx",
+        "src/data/help/articles.mjs",
+        "src/data/pitch.json"
+      ]
+    },
+    {
+      "id": "per-minute",
+      "statement": "There is no per-minute charge.",
+      "api": "pricing.per_min",
+      "backend": "region:pricing.per_min",
+      "expect": 0,
+      "locations": [
+        "src/components/sections/PricingPhilosophy.jsx#per-minute"
+      ]
+    },
+    {
+      "id": "minimum-fare",
+      "statement": "No seat price below ₦300.",
+      "api": "pricing.minimum_fare",
+      "backend": "region:pricing.minimum_fare",
+      "format": "naira",
+      "locations": [
+        "src/data/help/articles.mjs",
+        "src/data/pitch.json"
+      ]
+    },
+    {
+      "id": "counter-ceiling",
+      "statement": "Driver counters are never more than 30% above the suggested price.",
+      "api": "pricing.counter_ceiling_pct",
+      "backend": "region:pricing.counter_ceiling_pct",
+      "format": "percent",
+      "locations": [
+        "src/components/sections/PricingPhilosophy.jsx",
+        "src/data/help/articles.mjs",
+        "src/data/pitch.json"
+      ]
+    },
+    {
+      "id": "platform-fee",
+      "statement": "Drivers pay a 15% platform fee on the fare.",
+      "api": "wallet.platform_take_rate_bps",
+      "backend": "country:payment.platform_fee.take_rate_bps",
+      "format": "bps-percent",
+      "locations": [
+        "src/components/sections/PricingPhilosophy.jsx",
+        "src/app/terms/page.jsx",
+        "src/data/help/articles.mjs",
+        "src/data/pitch.json"
+      ]
+    },
+    {
+      "id": "payouts-enabled",
+      "statement": "Driver payouts are enabled.",
+      "api": "wallet.payouts_enabled",
+      "backend": "country:payment.payouts.enabled",
+      "expect": true,
+      "locations": [
+        "src/app/terms/page.jsx#enabled and are made weekly",
+        "src/data/help/articles.mjs#weekly payouts"
+      ]
+    },
+    {
+      "id": "payout-weekday",
+      "statement": "Payouts run weekly on Mondays.",
+      "api": "wallet.payout_schedule_weekday",
+      "backend": "country:payment.payouts.schedule_weekday",
+      "format": "weekday",
+      "locations": [
+        "src/app/terms/page.jsx",
+        "src/app/privacy/page.jsx",
+        "src/data/help/articles.mjs"
+      ]
+    },
+    {
+      "id": "payout-time",
+      "statement": "Payouts run at 09:00 Lagos time.",
+      "api": "wallet.payout_schedule_local_time",
+      "backend": "country:payment.payouts.schedule_local_time",
+      "format": "text",
+      "locations": [
+        "src/app/terms/page.jsx",
+        "src/app/privacy/page.jsx",
+        "src/data/help/articles.mjs"
+      ]
+    },
+    {
+      "id": "payout-minimum",
+      "statement": "Minimum payout ₦2,000.",
+      "api": "wallet.payout_minimum_minor",
+      "backend": "country:payment.payouts.minimum_minor",
+      "format": "naira",
+      "locations": [
+        "src/app/terms/page.jsx",
+        "src/data/help/articles.mjs"
+      ]
+    },
+    {
+      "id": "payout-maximum",
+      "statement": "Maximum ₦100,000 per payout.",
+      "api": "wallet.payout_maximum_minor",
+      "backend": "country:payment.payouts.maximum_minor",
+      "format": "naira",
+      "locations": [
+        "src/app/terms/page.jsx",
+        "src/data/help/articles.mjs"
+      ]
+    },
+    {
+      "id": "payout-daily-limit",
+      "statement": "At most ₦200,000 in payouts per day.",
+      "api": "wallet.payout_daily_limit_minor",
+      "backend": "country:payment.payouts.daily_limit_minor",
+      "format": "naira",
+      "locations": [
+        "src/app/terms/page.jsx",
+        "src/data/help/articles.mjs"
+      ]
+    },
+    {
+      "id": "payout-daily-count",
+      "statement": "At most 2 payouts per day.",
+      "api": "wallet.payout_daily_count_limit",
+      "backend": "country:payment.payouts.daily_count_limit",
+      "locations": [
+        "src/app/terms/page.jsx",
+        "src/data/help/articles.mjs"
+      ],
+      "format": "count-payouts"
+    },
+    {
+      "id": "payout-settlement-hold",
+      "statement": "Earnings settle for 24 hours before payout.",
+      "api": "wallet.payout_settlement_hold_hours",
+      "backend": "country:payment.payouts.settlement_hold_hours",
+      "format": "hours",
+      "locations": [
+        "src/app/terms/page.jsx",
+        "src/data/help/articles.mjs"
+      ]
+    },
+    {
+      "id": "payout-bank-change-wait",
+      "statement": "48-hour wait before the first payout to a new bank account.",
+      "api": "wallet.payout_recipient_cooling_hours",
+      "backend": "country:payment.payouts.recipient_cooling_duration",
+      "format": "hours",
+      "locations": [
+        "src/app/terms/page.jsx",
+        "src/app/privacy/page.jsx",
+        "src/data/help/articles.mjs"
+      ]
+    },
+    {
+      "id": "payout-fee-bearer",
+      "statement": "TagRides pays the payout transfer fee.",
+      "api": "wallet.payout_fee_bearer",
+      "backend": "country:payment.payouts.fee_bearer",
+      "expect": "platform",
+      "locations": [
+        "src/app/terms/page.jsx#transfer fee",
+        "src/data/help/articles.mjs#transfer fee"
+      ]
+    },
+    {
+      "id": "support-whatsapp",
+      "statement": "24/7 support on WhatsApp +234 912 288 8508.",
+      "api": "support.whatsapp_e164",
+      "backend": "region:support.whatsapp_e164",
+      "format": "e164",
+      "locations": [
+        "src/data/brand.json",
+        "src/app/terms/page.jsx",
+        "src/data/help/articles.mjs",
+        "src/components/sections/Footer.jsx#brand.support"
+      ]
+    },
+    {
+      "id": "support-hours",
+      "statement": "Support is available 24/7.",
+      "api": "support.hours",
+      "backend": "region:support.hours",
+      "format": "text",
+      "locations": [
+        "src/data/brand.json",
+        "src/data/help/articles.mjs"
+      ]
+    },
+    {
+      "id": "emergency-number",
+      "statement": "In an emergency call 112.",
+      "api": "support.emergency",
+      "backend": "region:support.emergency",
+      "format": "text",
+      "locations": [
+        "src/app/terms/page.jsx",
+        "src/data/help/articles.mjs"
+      ]
+    },
+    {
+      "id": "vehicles",
+      "statement": "Cars (4 seats) and kekes (3 seats) only.",
+      "api": "vehicles",
+      "backend": "region:vehicles",
+      "expectVehicles": {
+        "sedan": 4,
+        "keke": 3
+      },
+      "locations": [
+        "src/app/home1/page.jsx#keke",
+        "src/data/help/articles.mjs#keke"
+      ]
+    },
+    {
+      "id": "pilot-areas",
+      "statement": "Pilot areas are Yaba / Mainland and Ikorodu.",
+      "api": "launch.active_zones",
+      "backend": "region:launch.active_zones",
+      "expect": [
+        "ikorodu-test",
+        "yaba-mainland"
+      ],
+      "locations": [
+        "src/app/home1/page.jsx#Ikorodu",
+        "src/components/sections/Journeys.jsx#Ikorodu",
+        "src/components/sections/FinalCTA.jsx#Ikorodu",
+        "src/app/about-us/page.jsx#Ikorodu",
+        "src/data/help/articles.mjs#Ikorodu"
+      ]
+    },
+    {
+      "id": "referrals-running",
+      "statement": "The site describes the referral programme (only true while it is switched on).",
+      "backend": "region:referral.enabled",
+      "expect": true,
+      "locations": [
+        "src/data/help/articles.mjs#Where the referral programme is running"
+      ]
+    },
+    {
+      "id": "referral-rider-referee",
+      "statement": "A rider invited by a rider gets ₦500 off.",
+      "backend": "region:referral.pairs.rider_to_rider.referee_credit_minor",
+      "format": "naira",
+      "locations": [
+        "src/data/help/articles.mjs"
+      ]
+    },
+    {
+      "id": "referral-rider-referrer",
+      "statement": "The inviting rider earns ₦1,000 after the new rider's 3rd ride.",
+      "backend": "region:referral.pairs.rider_to_rider.referrer_credit_minor",
+      "format": "naira",
+      "locations": [
+        "src/data/help/articles.mjs"
+      ]
+    }
+  ],
+  "banned": {
+    "$comment": "Phrases that contradict the live status. Historical sentences that start with 'When this was written' are allowed.",
+    "phrases": [
+      "private MVP",
+      "in internal testing",
+      "before public launch",
+      "Payment options will be confirmed",
+      "payouts are disabled",
+      "Payouts are not available",
+      "Lagos Island first",
+      "per invite",
+      "signup bonus",
+      "support@tagrider.com"
+    ],
+    "paths": [
+      "src/app",
+      "src/components/sections",
+      "src/components/pitch",
+      "src/data"
+    ],
+    "ignorePaths": [
+      "src/app/team",
+      "src/app/team-details",
+      "src/app/solar-energy",
+      "src/app/software-landing",
+      "src/app/home2",
+      "src/app/services",
+      "src/app/services-2",
+      "src/app/services-details",
+      "src/app/project",
+      "src/app/project-details",
+      "src/app/pitch/ai-poc",
+      "src/app/brand-kit",
+      "src/data/brandKit.js",
+      "src/data/site-facts.json"
+    ],
+    "allowLinePrefix": [
+      "When this was written"
+    ]
+  }
+}

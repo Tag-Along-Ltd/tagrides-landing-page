@@ -31,6 +31,7 @@ npm run lint
 npm run test:articles
 npm run test:pitch
 npm run test:help
+npm run test:facts   # site vs production; see docs/SITE_FACTS.md
 npm audit
 NEXT_PUBLIC_SITE_URL=https://tagrider.com TAGRIDES_BUILD_DIR=.next/release-check npm run build
 TAGRIDES_BUILD_DIR=.next/release-check npm run start -- --hostname 127.0.0.1 --port 3196
