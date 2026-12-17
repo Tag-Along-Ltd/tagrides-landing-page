@@ -40,5 +40,11 @@
     "signinDriver": "https://app.tagrider.com/signin?intent=drive",
     "googlePlay": "https://play.google.com/store/apps/details?id=com.tagrides.app",
     "googlePlayLive": true
+  },
+  "support": {
+    "whatsapp": "+234 912 288 8508",
+    "whatsappUrl": "https://wa.me/2349122888508",
+    "hours": "24/7",
+    "emergency": "112"
   }
 }

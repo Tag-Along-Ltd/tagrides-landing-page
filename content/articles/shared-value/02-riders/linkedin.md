@@ -24,7 +24,7 @@ Along also lets riders keep accepted alternatives available before boarding, whe
 
 The goal is a journey that fits your purpose and budget, and still makes sense when you need it again.
 
-Our MVP is in internal testing as we prepare a focused Lagos pilot. We want to learn from journeys to school, work, places of business and services—as well as family visits and the other trips that make a life.
+TagRides is now live in production and setting up its Lagos pilot. We want to learn from journeys to school, work, places of business and services—as well as family visits and the other trips that make a life.
 
 Organise a campus, workplace, business association or local community? Tell me where your members travel and when.
 

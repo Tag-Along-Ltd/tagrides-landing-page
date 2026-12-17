@@ -44,9 +44,47 @@ for (const route of routes) {
   html.set(route, await response.text());
   console.log(`PASS 200 ${route}`);
 }
-for (const route of ['/blog/not-a-real-article', '/brand-kit', '/pitch/ai-poc']) {
+// Template leftovers (placeholder content) must never be served in production.
+const templateLeftovers = [
+  '/team',
+  '/team-details/1',
+  '/solar-energy',
+  '/software-landing',
+  '/home2',
+  '/services',
+  '/services-2',
+  '/services-details/1',
+  '/project',
+  '/project-details/1',
+  '/iv-ideas',
+  '/insurance',
+  '/marketing-agency',
+  '/blog-standard',
+];
+for (const route of [
+  '/blog/not-a-real-article',
+  '/brand-kit',
+  '/pitch/ai-poc',
+  ...templateLeftovers,
+]) {
   assert.equal((await fetch(base + route)).status, 404, route);
   console.log(`PASS 404 ${route}`);
+}
+// Old template paths that real pages still link to, and referral short links.
+for (const [route, target] of [
+  ['/contact-us', '/support'],
+  ['/faq', '/help'],
+  ['/pricing', '/#pricing'],
+  ['/r/TESTCODE1', 'https://app.tagrider.com/r/TESTCODE1'],
+]) {
+  const response = await fetch(base + route, { redirect: 'manual' });
+  assert.ok([301, 302, 307, 308].includes(response.status), `${route} should redirect`);
+  const location = response.headers.get('location') || '';
+  assert.ok(
+    location === target || location === new URL(target, base).href,
+    `${route} redirects to ${location}, expected ${target}`,
+  );
+  console.log(`PASS ${response.status} ${route} -> ${target}`);
 }
 
 const support = html.get('/support');
@@ -116,6 +154,12 @@ const xmlResponse = await fetch(base + '/sitemap.xml');
 assert.equal(xmlResponse.status, 200);
 const xml = await xmlResponse.text();
 assert.ok(!xml.includes('localhost'), 'Sitemap contains a local development URL');
+for (const route of [...templateLeftovers, '/contact-us', '/faq', '/pricing']) {
+  assert.ok(
+    !xml.includes(`<loc>${canonical}${route}</loc>`),
+    `Template route in sitemap: ${route}`,
+  );
+}
 for (const route of [
   '/support',
   '/research/corridor-method',

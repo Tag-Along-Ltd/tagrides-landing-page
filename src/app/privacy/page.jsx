@@ -18,7 +18,7 @@ export default function PrivacyPage() {
         <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-foreground md:text-5xl">
           What we collect, why we use it, and the choices you have.
         </h1>
-        <p className="mt-4 text-sm text-foreground-muted">Effective and last updated 2026-07-19.</p>
+        <p className="mt-4 text-sm text-foreground-muted">Effective and last updated 17 December 2026.</p>
 
         <div className="prose-tag mt-12 space-y-10">
           <Block heading="Who controls your personal data">
@@ -140,8 +140,10 @@ export default function PrivacyPage() {
             </ul>
             <p className="mt-3">
               Card numbers, PINs, and CVVs entered in Paystack's hosted payment flow are handled by
-              Paystack rather than stored by TagRides. New and scheduled Nigerian driver payouts are
-              currently disabled, and no bank-change cooling duration is configured.
+              Paystack rather than stored by TagRides. Driver payouts to Nigerian bank accounts are
+              enabled and are made weekly, on Mondays at 09:00 Lagos time (WAT). After a bank
+              account is added or changed, there is a 48-hour waiting period before the first payout
+              to it.
             </p>
 
             <h3 className="mt-6 font-semibold text-foreground">Pickup contact</h3>
@@ -176,7 +178,10 @@ export default function PrivacyPage() {
               Website visitors and contributors
             </h3>
             <ul className="ml-5 list-disc space-y-2">
-              <li>Waitlist email, submission source, and time if you join the waitlist.</li>
+              <li>
+                Email, submission source, and time if you ask to be notified when TagRides opens in
+                your area (our waitlist).
+              </li>
               <li>
                 Trip-fare research including origin, destination, minimum and maximum fare, time,
                 duration, travel mode, optional notes, source, and submission time.
@@ -266,7 +271,8 @@ export default function PrivacyPage() {
                 <strong className="text-foreground">
                   MailerSend, KudiSMS, and, where enabled, Meta's WhatsApp services:
                 </strong>{' '}
-                delivery of email, OTP, and service messages.
+                delivery of email, OTP, and service messages, and support conversations on our
+                WhatsApp support line.
               </li>
               <li>
                 <strong className="text-foreground">Cloudinary:</strong> storage and delivery of

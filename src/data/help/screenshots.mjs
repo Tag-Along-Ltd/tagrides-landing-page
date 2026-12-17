@@ -191,10 +191,10 @@ export const helpScreenshots = {
   ),
   M05: image(
     'M05',
-    'The current driver wallet explains payout unavailability.',
-    'Driver wallet with pending earnings, Payouts are not available yet notice and sample ride earnings.',
+    'Driver wallet with pending earnings and Payment History.',
+    'Driver wallet with pending earnings, a payout notice and sample ride earnings.',
     [
-      'Read the availability notice before looking for a withdrawal action.',
+      'Pending earnings are not yet in your bank; payouts are sent weekly.',
       'Ride earnings and a completed bank payout are different events.',
     ],
   ),

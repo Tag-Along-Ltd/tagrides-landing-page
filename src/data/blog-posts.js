@@ -8,6 +8,8 @@ But you don’t know their route. They don’t know you need a ride. Neither of 
 
 **That missing connection is why we’re building TagRides.**
 
+*Update, December 2026: TagRides is now live in production and setting up its Lagos pilot, with Yaba / Mainland and Ikorodu as the first pilot areas. The status lines below describe where we were in September.*
+
 Prefer to hear the story? [Watch the 4-minute TagRides story](/support#founder-film), then choose how to help put the first route to work.
 
 ## “Who am I getting in with?” is a serious question
@@ -90,7 +92,7 @@ Public transport investment remains essential. A shared-route service could comp
 
 ## A global ambition has to work on an ordinary Lagos morning
 
-The MVP is built and in internal testing. We are preparing a focused Lagos pilot around Yaba, bringing together a small driver group and a commuter community with overlapping routes and travel times.
+When this was written, the MVP was built and in internal testing, and we were preparing a focused Lagos pilot around Yaba, bringing together a small driver group and a commuter community with overlapping routes and travel times.
 
 The next questions are concrete.
 
@@ -128,7 +130,7 @@ const sharedCostsContent = `A driver already heading your way has a different st
 
 That is the economic idea behind TagRides Along.
 
-*Editorial update: this early field note has been revised to distinguish the cost-sharing thesis from outcomes that still need to be measured in our pilot.*
+*Editorial update: this early field note has been revised to distinguish the cost-sharing thesis from outcomes that still need to be measured in our pilot. As of December 2026, TagRides is live in production and setting up its Lagos pilot.*
 
 ## An available seat is an opportunity—not a costless ride
 
@@ -150,7 +152,7 @@ The next question is what the driver keeps. Our pilot will assess net earnings, 
 
 ## The product around the economics
 
-TagRides combines compatible-route discovery, fare agreement, driver and vehicle information, live tracking and trip records. The MVP is in internal testing as we prepare a focused Lagos pilot around Yaba.
+TagRides combines compatible-route discovery, fare agreement, driver and vehicle information, live tracking and trip records. TagRides is now live in production and setting up its Lagos pilot.
 
 People already understand shared travel. Our work is to make suitable journeys easier to find, agree and track.
 
@@ -172,7 +174,7 @@ export const blogPosts = [
     coverAlt:
       'A rider’s walking connection joins a driver’s existing route for a shared journey. Their route. Your ride.',
     publishedAt: '2026-09-15T12:00:00.000Z',
-    updatedAt: '2026-09-15T12:00:00.000Z',
+    updatedAt: '2026-12-17T12:00:00.000Z',
     status: 'published',
     content: firstRouteContent,
   },
@@ -185,7 +187,7 @@ export const blogPosts = [
     tags: ['thesis', 'economics', 'Lagos'],
     coverImage: null,
     publishedAt: '2026-06-19T13:21:16.934Z',
-    updatedAt: '2026-09-15T12:00:00.000Z',
+    updatedAt: '2026-12-17T12:00:00.000Z',
     status: 'published',
     content: sharedCostsContent,
   },

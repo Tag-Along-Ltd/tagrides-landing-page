@@ -106,7 +106,7 @@ export function Solution() {
               <div className="rounded-xl border border-border bg-background/40 p-4">
                 <p className="text-foreground-muted">Driver heads</p>
                 <p className="mt-1 font-display text-base font-semibold text-foreground normal-case tracking-tight">
-                  Yaba → Lekki
+                  Yaba → Ikeja
                 </p>
               </div>
               <div className="rounded-xl border border-border bg-background/40 p-4">

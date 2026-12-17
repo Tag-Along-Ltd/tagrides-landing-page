@@ -15,9 +15,9 @@ const ROWS = [
     pricing: 'Route or operator fare',
   },
   {
-    service: 'TagRides pilot model',
+    service: 'TagRides',
     journey: "A rider joins a driver's existing route",
-    pricing: 'Rider offers; driver accepts or counters once',
+    pricing: 'Suggested seat price; rider offers, drivers accept or counter (max +30%)',
     highlight: true,
   },
 ];
@@ -42,9 +42,9 @@ export function PricingPhilosophy() {
             <span className="text-white">The agreed fare stays visible.</span>
           </h2>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/85 md:text-lg">
-            TagRides researched 30 Lagos routes in November 2024. The pilot will test whether
-            route-aligned seats can stay near local shared-transport benchmarks while recording the
-            fare before pickup.
+            TagRides researched 30 Lagos routes in November 2024. In the app, each seat gets a
+            suggested price of ₦300 plus ₦50 per km, with no per-minute charge. Rider and driver
+            agree the final price before pickup, and it is recorded with the trip.
           </p>
         </Reveal>
 
@@ -109,7 +109,7 @@ export function PricingPhilosophy() {
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-xs text-white/70">Planning target, not a fare guarantee.</p>
+          <p className="mt-3 text-xs text-white/70">Suggested price, not a fixed fare. Drivers pay a 15% platform fee and no other fees.</p>
         </Reveal>
       </div>
     </HomeSection>

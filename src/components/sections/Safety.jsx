@@ -9,17 +9,17 @@ const SIGNALS = [
   {
     icon: BadgeCheck,
     title: 'Know who you ride with',
-    body: 'The pilot plan requires driver identity and vehicle details to be checked before activation, with two-sided ratings after trips.',
+    body: 'The TagRides team reviews every driver’s documents before they can take rides. Riders and drivers rate each other after trips.',
   },
   {
     icon: MapPinned,
     title: 'Keep the trip visible',
-    body: 'Follow the journey in the app. The trip record retains route, fare and participant details; incident reports link to that same journey.',
+    body: 'Live tracking for rider and driver, with alerts and push notifications. Every ride keeps a trip record, and 24/7 support is on WhatsApp.',
   },
   {
     icon: Receipt,
     title: 'Agree before pickup',
-    body: 'The pilot flow records the accepted fare before pickup. Payment options will be confirmed before public launch.',
+    body: 'The agreed fare is recorded before pickup. Pay the driver in cash or from your TagRides wallet, topped up through Paystack.',
   },
 ];
 
@@ -29,7 +29,7 @@ export function Safety() {
       <Reveal>
         <HomeHeading
           eyebrow="Built for accountable shared mobility"
-          title="Accountability is a launch requirement."
+          title="Accountability is built into every ride."
         />
       </Reveal>
 

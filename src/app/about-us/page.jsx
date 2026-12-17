@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { HandCoins, MapPin, ShieldCheck, Users, Mail, MessageCircle } from 'lucide-react';
+import { BookOpen, HandCoins, MapPin, ShieldCheck, Users, MessageCircle } from 'lucide-react';
 
 import { Header } from '@/components/sections/Header';
 import { Reveal, RevealStagger, RevealItem } from '@/components/sections/Reveal';
@@ -57,7 +57,7 @@ const JOURNEY = [
   {
     when: '2026',
     title: 'On the road',
-    body: 'In October a real rider and a real driver agreed a fare and shared their first trip on TagRides, and the app arrived on Google Play.',
+    body: 'In October a real rider and a real driver agreed a fare and shared their first trip on TagRides, and the app arrived on Google Play. TagRides is now live in production and setting up its Lagos pilot.',
   },
 ];
 
@@ -81,7 +81,7 @@ export default function AboutUsPage() {
               {brand.name} is made by {brand.company}, a small team in Lagos. Every morning, cars
               with empty seats drive past people waiting at bus stops, going the same way. We built
               an app that lets them find each other, agree a fair price, and ride knowing who is
-              who.
+              who. It is live now, with our pilot running in Yaba / Mainland and Ikorodu.
             </p>
           </Reveal>
         </div>
@@ -228,23 +228,26 @@ export default function AboutUsPage() {
               Talk to us
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-foreground-muted md:text-lg">
-              Questions, ideas, a problem on a trip, or you would like to drive with us: we read
-              every message.
+              Questions, ideas, a problem on a trip, or you would like to drive with us: message
+              our 24/7 support line on WhatsApp, {brand.support.whatsapp}. In an emergency, call{' '}
+              {brand.support.emergency}.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Link
-                href="/contact-us"
+              <a
+                href={brand.support.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition hover:bg-primary/90"
               >
-                <Mail className="size-4" />
-                Contact us
-              </Link>
+                <MessageCircle className="size-4" />
+                WhatsApp support (24/7)
+              </a>
               <Link
-                href="/support"
+                href="/help"
                 className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition hover:border-primary/50"
               >
-                <MessageCircle className="size-4" />
-                Help and support
+                <BookOpen className="size-4" />
+                Help centre
               </Link>
             </div>
           </Reveal>

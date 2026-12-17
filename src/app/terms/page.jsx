@@ -18,7 +18,7 @@ export default function TermsPage() {
         <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-foreground md:text-5xl">
           The agreement for using TagRides.
         </h1>
-        <p className="mt-4 text-sm text-foreground-muted">Effective and last updated 2026-07-19.</p>
+        <p className="mt-4 text-sm text-foreground-muted">Effective and last updated 17 December 2026.</p>
 
         <div className="mt-12 space-y-10">
           <Block heading="Who we are and what these terms cover">
@@ -81,8 +81,8 @@ export default function TermsPage() {
               route and may not show the vehicle's exact physical position. Routes, stop markers,
               distance, traffic, arrival status, and ETA are estimates that depend on device GPS,
               connectivity, and third-party map data. Do not rely on the app as an emergency,
-              navigation, or personal-safety guarantee. Contact local emergency services where
-              necessary.
+              navigation, or personal-safety guarantee. Contact local emergency services (112 in
+              Nigeria) where necessary.
             </p>
           </Block>
 
@@ -128,18 +128,21 @@ export default function TermsPage() {
               may remain pending during reconciliation.
             </p>
             <p>
-              Driver payouts, when enabled, may depend on identity and bank verification, settled
-              earnings, minimum and maximum amounts, frequency or value limits, a bank-change
-              cooling period, fees, and provider or receiving-bank availability. A payout can remain
-              pending while its result is verified, and a failed or reversed transfer may be
-              returned to pending earnings.
+              Driver earnings (the agreed fare less the 15% platform fee) are credited to the
+              driver's TagRides wallet. Payouts to a driver's Nigerian bank account depend on
+              identity and bank verification, settled earnings, minimum and maximum amounts,
+              frequency and value limits, a bank-change waiting period, and provider or
+              receiving-bank availability. A payout can remain pending while its result is verified,
+              and a failed or reversed transfer may be returned to pending earnings.
             </p>
             <p>
-              <strong className="text-foreground">Current Nigeria availability:</strong> new and
-              scheduled driver payouts are disabled. No payout weekday, time, timezone, or
-              bank-change cooling duration is currently configured. The app does not currently offer
-              a driver withdrawal control. We will communicate applicable limits and fees before
-              enabling withdrawals.
+              <strong className="text-foreground">Current Nigeria terms:</strong> driver payouts are
+              enabled and are made weekly, on Mondays at 09:00 Lagos time (WAT). Earnings must settle
+              for 24 hours before they can be paid out. The minimum payout is ₦2,000 and the maximum
+              is ₦100,000 per payout, with no more than two payouts and ₦200,000 per day. After a
+              bank account is added or changed, there is a 48-hour waiting period before the first
+              payout to it. TagRides pays the bank transfer fee; drivers are not charged for a
+              payout. We will give notice in the app or on this page before changing these terms.
             </p>
           </Block>
 
@@ -236,14 +239,15 @@ export default function TermsPage() {
 
           <Block heading="Contact">
             <p>
-              Contact{' '}
+              For service questions and help with a trip, contact our 24/7 support line on
+              WhatsApp at{' '}
               <a
-                href="mailto:hello@tagrider.com"
+                href="https://wa.me/2349122888508"
                 className="text-primary underline-offset-4 hover:underline"
               >
-                hello@tagrider.com
-              </a>{' '}
-              for service questions,{' '}
+                +234 912 288 8508
+              </a>
+              . Contact{' '}
               <a
                 href="mailto:legal@tagrider.com"
                 className="text-primary underline-offset-4 hover:underline"

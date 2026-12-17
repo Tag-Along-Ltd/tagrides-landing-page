@@ -50,9 +50,8 @@ export function Header({ className }) {
           ))}
         </nav>
 
-        {/* Sticky CTA is driver-first — supply-side acquisition is the
-         * pre-launch priority. Riders find the waitlist via the hero +
-         * the FinalCTA section.
+        {/* Sticky CTA is driver-first for the Lagos pilot. Riders reach the
+         * app from the hero, the FinalCTA section and the Play Store badge.
          */}
         <div className="flex shrink-0 items-center gap-2">
           <button

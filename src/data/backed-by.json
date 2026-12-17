@@ -1,7 +1,7 @@
 {
   "eyebrow": "Built through",
   "headline": "We’ve had help getting this far.",
-  "lead": "Grant and enterprise support, programme experience, and cloud credits have helped us build. The next step is a focused Lagos pilot with drivers and a commuter community.",
+  "lead": "Grant and enterprise support, programme experience, and cloud credits have helped us build. TagRides is now live in production and setting up its Lagos pilot with drivers and riders.",
   "programs": [
     {
       "name": "Tony Elumelu Foundation",
@@ -39,7 +39,7 @@
       "name": "AWS Activate",
       "shorthand": "AWS",
       "role": "Cloud credits",
-      "note": "Cloud credits supporting the infrastructure behind the MVP.",
+      "note": "Cloud credits supporting the infrastructure TagRides runs on.",
       "weight": "standard",
       "logoSrc": null
     },

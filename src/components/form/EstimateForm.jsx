@@ -34,7 +34,7 @@ const EstimateForm = () => {
                     <div className="col-lg-6">
                         <div className="form-group">
                             <label htmlFor="phone">Phone</label>
-                            <input className="form-control" id="phone" name="phone" placeholder="+2349064520743" type="text" required autoComplete='off' />
+                            <input className="form-control" id="phone" name="phone" placeholder="+234 800 000 0000" type="text" required autoComplete='off' />
                         </div>
                     </div>
                 </div>
@@ -42,7 +42,7 @@ const EstimateForm = () => {
                     <div className="col-lg-6">
                         <div className="form-group">
                             <label htmlFor="email">Email Address</label>
-                            <input className="form-control" id="email" name="email" placeholder="support@consua.com" type="email" required autoComplete='off' />
+                            <input className="form-control" id="email" name="email" placeholder="you@example.com" type="email" required autoComplete='off' />
                         </div>
                     </div>
                     <div className="col-lg-6">

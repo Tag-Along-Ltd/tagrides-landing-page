@@ -25,7 +25,7 @@ export function VisionNumbers() {
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-foreground-muted md:text-lg">
             Lagos is the wedge because it makes the problem impossible to ignore: high demand,
             informal sharing, expensive ride-hail, and drivers already moving with empty seats. The
-            same route economics travel to many cities after the first corridor works.
+            same route economics travel to many cities after the Lagos pilot works.
           </p>
         </Reveal>
 
@@ -47,7 +47,7 @@ export function VisionNumbers() {
         </RevealStagger>
         <Reveal delay={0.2}>
           <p className="mt-8 text-xs uppercase tracking-[0.18em] text-foreground-disabled">
-            3-year targets, starting with the Lagos pilot corridor in 2026.
+            3-year targets, starting with the Lagos pilot now under way.
           </p>
         </Reveal>
       </div>

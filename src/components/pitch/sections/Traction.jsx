@@ -7,8 +7,8 @@ import { EvidenceLink } from '../EvidenceLink';
 import { EvidencePreview } from '../EvidencePreview';
 import pitch from '@/data/pitch.json';
 
-// Traction — four hard proof points (n=210 surveyed, 90 waitlisted,
-// $52K cloud credits, MVP live) followed by backers as a chip rail.
+// Traction — four hard proof points (n=210 surveyed, 90 early-interest
+// signups, $52K cloud credits, app live in production) followed by backers as a chip rail.
 // The point of this slide: this isn't a deck-only company. There's a
 // thing already running, people are signing up, real institutions
 // have already put their stamp on it.

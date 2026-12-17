@@ -74,6 +74,7 @@ const COLUMNS = [
       { label: 'Safety', href: '/#safety' },
       { label: 'Pricing', href: '/#pricing' },
       { label: 'Help centre', href: '/help' },
+      { label: '24/7 support on WhatsApp', href: brand.support.whatsappUrl },
       { label: 'Train the AI', href: '/contribute' },
     ],
   },
@@ -104,8 +105,8 @@ export function Footer() {
               <Lockup size={36} />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-foreground-muted">
-              {brand.catchphrase} Built first in {brand.location.city}, for cities where routes are
-              already shared.
+              {brand.catchphrase} Live in production and running its pilot in{' '}
+              {brand.location.city}, for cities where routes are already shared.
             </p>
             <GooglePlayBadge className="mt-4" />
 

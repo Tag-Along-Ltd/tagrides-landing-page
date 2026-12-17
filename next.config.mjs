@@ -12,7 +12,19 @@ const nextConfig = {
         output: 'export',
         images: { unoptimized: true },
       }
-    : {}),
+    : {
+        // Referral short links: tagrider.com/r/<CODE> -> the web app, code intact.
+        // Netlify does the same in netlify.toml; this covers `next start` and checks.
+        async redirects() {
+          return [
+            {
+              source: '/r/:code',
+              destination: 'https://app.tagrider.com/r/:code',
+              permanent: false,
+            },
+          ];
+        },
+      }),
 };
 
 export default nextConfig;

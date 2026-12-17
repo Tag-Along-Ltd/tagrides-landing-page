@@ -7,6 +7,199 @@
   NEXT_PUBLIC_SITE_URL = "https://tagrider.com"
   NEXT_PUBLIC_ALLOWED_ORIGIN = "https://tagrider.com"
 
+# Referral short links. The app shares https://app.tagrider.com/r/<CODE>; older
+# builds and defaults may share https://tagrider.com/r/<CODE>. Send those to the
+# web app with the code intact so the inviter is still recorded. Keep first.
+[[redirects]]
+  from = "/r/:code"
+  to = "https://app.tagrider.com/r/:code"
+  status = 302
+  force = true
+
+# Template pages replaced by real TagRides pages that other pages still link to.
+# (/pricing -> /#pricing is done in src/app/pricing/layout.jsx: a URL fragment is
+# not reliable in a Netlify redirect target.)
+[[redirects]]
+  from = "/contact-us"
+  to = "/support"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/faq"
+  to = "/help"
+  status = 301
+  force = true
+
+# Template leftovers with placeholder content: never served in production.
+[[redirects]]
+  from = "/team"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/team/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/team-details"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/team-details/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/solar-energy"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/solar-energy/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/software-landing"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/software-landing/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/home2"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/home2/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/services"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/services/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/services-2"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/services-2/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/services-details"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/services-details/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/project"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/project/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/project-details"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/project-details/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/iv-ideas"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/iv-ideas/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/insurance"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/insurance/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/marketing-agency"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/marketing-agency/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/blog-standard"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/blog-standard/*"
+  to = "/404"
+  status = 404
+  force = true
+
 [[redirects]]
   from = "/brand-kit"
   to = "/404"

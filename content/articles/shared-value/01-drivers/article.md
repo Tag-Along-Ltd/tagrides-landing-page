@@ -92,7 +92,7 @@ For investors, the driver case comes down to a simple habit: will people keep of
 
 A marketplace needs more than registrations. It needs drivers returning on routes and at times riders can use. That requires worthwhile earnings, manageable pickups and a service people trust enough to use again.
 
-TagRides has a built MVP in internal testing and is preparing a focused Lagos pilot. We want to measure completed paid rides, driver earnings after costs, seat use, pickup time and repeat participation.
+When this was written, TagRides had a built MVP in internal testing. It is now live in production (December 2026) and setting up its Lagos pilot. We want to measure completed paid rides, driver earnings after costs, seat use, pickup time and repeat participation.
 
 The larger ambition is opportunity: help people make better use of a journey, strengthen an existing transport business, and build a service that can grow because it is useful. That connects with the aim of SDG 8—productive enterprise and decent work.[4]
 

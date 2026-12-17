@@ -13,8 +13,8 @@ export default function HelpLayout({ children }) {
     <main id="main-content" className="min-h-screen bg-background text-foreground">
       <Header />
       <div className="border-b border-border bg-surface/60 px-5 py-2.5 text-center text-xs leading-5 text-foreground-muted">
-        Pre-launch app guides · Screens use sample data · Availability depends on your account and
-        location
+        Guides for the live app · Lagos pilot · Screens use sample data · Availability depends on
+        your account and location
       </div>
       {children}
       <Footer />

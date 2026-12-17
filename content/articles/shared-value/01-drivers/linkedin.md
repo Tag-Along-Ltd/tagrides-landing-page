@@ -21,7 +21,7 @@ But more fares are only part of the story. Fuel, platform charges, vehicle wear 
 
 That is what we want to learn from our planned Lagos pilot: completed paid rides, worthwhile driver earnings, manageable pickups and people choosing to offer seats again.
 
-Our MVP is in internal testing. The first proof should be something a driver recognises at the end of an ordinary day: the journey still worked, and sharing it was worthwhile.
+TagRides is now live in production and setting up its Lagos pilot. The first proof should be something a driver recognises at the end of an ordinary day: the journey still worked, and sharing it was worthwhile.
 
 Drive a repeat route, own passenger vehicles or organise a driver community? I'd like to hear about your corridor and usual departure time.
 

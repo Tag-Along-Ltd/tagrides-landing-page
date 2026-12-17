@@ -24,7 +24,7 @@ Research supports exploring shared capacity. But a full vehicle alone does not p
 
 The investment case is just as practical. Do riders return at ordinary fares? Do drivers find the earnings worthwhile? Can the service provide dependable pickups and cover its operating costs?
 
-Our MVP is in internal testing. A focused Lagos pilot is the next step towards answering those questions.
+TagRides is now live in production, and its Lagos pilot is the next step towards answering those questions.
 
 The long-term ambition is mobility useful to hundreds of millions, and eventually billions, of people. The next proof is closer: people on one route choosing to share the journey again.
 

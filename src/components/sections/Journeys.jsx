@@ -12,32 +12,32 @@ const SCREENS = [
     image: '/assets/pitch/screen-search.png',
     shortLabel: 'Search',
     title: 'Choose where you are going',
-    body: 'Search a Lagos destination and see route-aware pickup options around you.',
+    body: 'Type a place, drop a pin on the map, or open a shared Google Maps or location link.',
   },
   {
     image: '/assets/pitch/screen-confirm.png',
     shortLabel: 'Choose',
     title: 'Review route-matched drivers',
-    body: 'Review drivers already heading your way and send separate offers for the shared leg.',
+    body: 'See the suggested seat price and make your offer. Drivers already heading that way see the request.',
   },
   {
     image: '/assets/pitch/screen-negotiate-real.png',
     shortLabel: 'Agree',
     title: 'Agree the fare before pickup',
-    body: 'Compare drivers heading your way, edit the offer, and send it without endless bidding.',
+    body: 'Drivers accept or counter, never more than 30% above the suggested price. You pick the driver.',
   },
   {
     image: '/assets/pitch/screen-track-real.png',
     shortLabel: 'Ride',
-    title: 'Track the shared leg',
-    body: 'See pickup and drop-off on the map, follow the driver, and keep the trip recorded.',
+    title: 'Track the ride live',
+    body: 'Follow the driver on the map with alerts along the way. Pay cash or from your wallet; every ride keeps a trip record.',
   },
 ];
 
 const DRIVER_POINTS = [
-  'Post the route you already planned',
-  'Choose riders and open seats',
-  'Accept or counter each fare once',
+  'Pick up riders along the route you already drive',
+  'Share the car: each rider has their own pickup, drop-off and price',
+  'Accept offers or counter with +10%, +20% or +30%',
 ];
 
 export function ProductJourney() {
@@ -63,13 +63,13 @@ export function ProductJourney() {
       <Reveal>
         <div className="grid gap-6 md:grid-cols-[1fr_0.7fr] md:items-end md:gap-8">
           <HomeHeading
-            eyebrow="Private MVP flow"
+            eyebrow="How a ride works"
             title="One route. A clear flow for everyone in it."
             accent="accent"
           />
           <p className="text-base leading-relaxed text-foreground-muted md:text-lg">
-            Riders can keep accepted options open until boarding. Drivers keep control of their
-            route, seats and fare response.
+            Riders offer a seat price and pick from the drivers who accept or counter. Drivers keep
+            control of their route, seats and fare response.
           </p>
         </div>
       </Reveal>
@@ -102,7 +102,7 @@ export function ProductJourney() {
 
           <div className="mt-10 flex items-center gap-3 border-t border-border pt-6 text-xs font-semibold uppercase tracking-[0.15em] text-foreground-disabled">
             <MapPin className="size-4 text-accent" />
-            Yaba to Lagos Island first
+            Pilot areas: Yaba / Mainland and Ikorodu
           </div>
         </Reveal>
 
@@ -157,7 +157,7 @@ export function ProductJourney() {
                   {screen.body}
                 </p>
                 <div className="mt-7 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent">
-                  Private MVP screen
+                  In the app today
                   <ShieldCheck className="size-4" />
                 </div>
               </div>

@@ -11,14 +11,12 @@ import { GooglePlayBadge } from '@/components/brand/GooglePlayBadge';
 import { landingApiPath } from '@/lib/landingApi';
 import { HomeSection } from './Layout';
 
-// Pre-launch CTA — two-bucket conversion split:
-//   1. RIDERS: email-collect for waitlist. Activated when the Lagos pilot
-//      goes live, by which time we'll have driver supply on the platform.
-//   2. DRIVERS: direct link to the web app's phone-OTP sign-up at
-//      app.tagrider.com/signin. Drivers can sign up + complete
-//      verification today; they'll be ready when launch traffic arrives.
-// One app, role-switch after sign-in, but the conversion intent is split
-// at this surface.
+// Final CTA. TagRides is live in production and onboarding drivers and
+// riders for the Lagos pilot:
+//   1. Primary: the app (Google Play, or app.tagrider.com/signin). Drivers
+//      sign up and are verified by the TagRides team before taking rides.
+//   2. Secondary: "tell me when my area opens" email form for people
+//      outside the current pilot areas (stored via /api/waitlist).
 //
 export function FinalCTA() {
   const [email, setEmail] = useState('');
@@ -43,8 +41,8 @@ export function FinalCTA() {
         const data = await res.json().catch(() => ({}));
         toast.success(
           data?.alreadySubscribed
-            ? "You're already on the list — see you at launch."
-            : "On the list. We'll email when TagRides opens the first pilot corridor.",
+            ? "You're already on the list. We'll email when your area opens."
+            : "Got it. We'll email you when TagRides opens in your area.",
           { theme: 'dark' },
         );
         setEmail('');
@@ -74,11 +72,11 @@ export function FinalCTA() {
       <div className="relative mx-auto max-w-3xl text-center">
         <Reveal>
           <h2 className="font-display text-3xl font-extrabold leading-[1.1] tracking-tight md:text-5xl">
-            Get ready for the first corridor.
+            Ride or drive in the Lagos pilot.
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">
-            Apply for pilot onboarding and be ready when riders start booking along the first public
-            route.
+            TagRides is live on Google Play and at app.tagrider.com. Drivers apply in the app and
+            are verified by our team before they take rides.
           </p>
 
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -86,17 +84,18 @@ export function FinalCTA() {
               href={brand.app.signinDriver}
               className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-primary transition hover:bg-accent hover:text-accent-foreground"
             >
-              Apply as a pilot driver
+              Drive in the pilot
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </a>
             <GooglePlayBadge variant="onPrimary" />
           </div>
 
           <p className="mt-12 text-sm font-semibold text-white/85">
-            Riding instead? Join the first riders we notify when your corridor opens.
+            Outside Yaba / Mainland and Ikorodu? Tell us and we&rsquo;ll email you when your area
+            opens.
           </p>
 
-          {/* Inline waitlist email — secondary conversion for rider demand */}
+          {/* Area-opening email: secondary, for people outside the pilot areas */}
           <form
             onSubmit={handleSubmit}
             aria-busy={status === 'submitting'}
@@ -130,13 +129,13 @@ export function FinalCTA() {
               disabled={status === 'submitting'}
               className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-primary transition hover:bg-accent hover:text-accent-foreground disabled:opacity-60"
             >
-              {status === 'submitting' ? 'Adding…' : 'Join the waitlist'}
+              {status === 'submitting' ? 'Adding…' : 'Notify me'}
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </button>
           </form>
 
           <p className="mx-auto mt-3 max-w-md text-xs text-white/70">
-            We use your email only for launch updates. Read our{' '}
+            We use your email only to tell you when your area opens. Read our{' '}
             <Link href="/privacy" className="text-white underline underline-offset-4">
               privacy notice
             </Link>
@@ -145,9 +144,9 @@ export function FinalCTA() {
 
           <p className="sr-only" role="status" aria-live="polite">
             {status === 'submitting'
-              ? 'Adding your email to the waitlist.'
+              ? 'Adding your email.'
               : status === 'done'
-                ? 'Your email is on the waitlist.'
+                ? 'We will email you when your area opens.'
                 : ''}
           </p>
 

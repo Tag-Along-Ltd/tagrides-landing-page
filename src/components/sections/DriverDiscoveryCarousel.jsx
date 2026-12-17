@@ -13,12 +13,14 @@ import 'swiper/css/pagination';
 
 import { cn } from '@/lib/utils';
 
+// Fictional requests inside the current pilot areas (Yaba / Mainland, Ikorodu).
+// Offers sit at the suggested price: ₦300 + ₦50/km, rounded to ₦50.
 const DEMO_REQUESTS = [
-  { id: 1, name: 'Tunde A.', from: 'Yaba', to: 'Marina', eta: 12, fare: 600, seats: 2 },
-  { id: 2, name: 'Aisha O.', from: 'Onike', to: 'Marina', eta: 18, fare: 650, seats: 1 },
-  { id: 3, name: 'David O.', from: 'Sabo', to: 'V.I.', eta: 16, fare: 700, seats: 3 },
-  { id: 4, name: 'Funmi B.', from: 'Adekunle', to: 'CMS', eta: 14, fare: 550, seats: 2 },
-  { id: 5, name: 'Ada E.', from: 'UNILAG', to: 'Marina', eta: 20, fare: 700, seats: 3 },
+  { id: 1, name: 'Tunde A.', from: 'Yaba', to: 'Ikeja', eta: 12, fare: 800, seats: 2 },
+  { id: 2, name: 'Aisha O.', from: 'Onike', to: 'Ojota', eta: 18, fare: 750, seats: 1 },
+  { id: 3, name: 'David O.', from: 'Sabo', to: 'Maryland', eta: 16, fare: 700, seats: 3 },
+  { id: 4, name: 'Funmi B.', from: 'Ikorodu', to: 'Mile 12', eta: 14, fare: 1000, seats: 2 },
+  { id: 5, name: 'Ada E.', from: 'UNILAG', to: 'Ikeja', eta: 20, fare: 900, seats: 3 },
 ];
 
 function DriverCard({ driver, isActive }) {

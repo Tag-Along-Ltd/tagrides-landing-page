@@ -32,15 +32,15 @@ const CHAPTERS = [
   {
     eyebrow: 'The promise',
     title: 'TagRides adds the missing trust layer.',
-    body: 'Verified profiles. Two-way ratings. Every fare written down before pickup. Live trip tracking and incident reporting tied to the trip record. The familiar act of sharing a route now has the accountability layer that lets it scale.',
+    body: 'Verified profiles. Two-way ratings. Every fare written down before pickup. Live trip tracking, a record for every ride, and 24/7 support on WhatsApp. The familiar act of sharing a route now has the accountability layer that lets it scale.',
     visual: {
       kind: 'badges',
       items: [
         { Icon: Shield, label: 'ID-verified driver' },
         { Icon: Star, label: 'Two-way rated' },
         { Icon: FileText, label: 'Fare logged' },
-        { Icon: Share2, label: 'Trip-shared' },
-        { Icon: Siren, label: 'Incident report' },
+        { Icon: Share2, label: 'Live tracking' },
+        { Icon: Siren, label: '24/7 support' },
       ],
     },
   },

@@ -45,22 +45,22 @@
           {
             "label": "Product & engineering",
             "pct": 50,
-            "detail": "Two senior engineers, MVP hardening, dispatch + matching infra, MQTT real-time, security + compliance audit"
+            "detail": "Two senior engineers, production hardening, dispatch + matching infra, MQTT real-time, security + compliance audit"
           },
           {
             "label": "Local operations & pilot",
             "pct": 30,
-            "detail": "Yaba ↔ Lagos Island corridor launch, two operations leads, LASRRA + LASDRI compliance, driver-onboarding ops, insurance + inspection partners"
+            "detail": "Lagos pilot in the Yaba / Mainland and Ikorodu pilot areas, two operations leads, LASRRA + LASDRI compliance, driver-onboarding ops, insurance + inspection partners"
           },
           {
             "label": "Customer acquisition",
             "pct": 20,
-            "detail": "Lagos awareness campaign, ₦500 referral economy, UNILAG + YabaTech campus partnerships, field marketing at Sabo / Jibowu / Adekunle / Marina bus stops"
+            "detail": "Lagos awareness campaign, referral rewards after qualifying rides, UNILAG + YabaTech campus partnerships, field marketing at Sabo / Jibowu / Adekunle / Marina bus stops"
           }
         ],
         "milestones": [
-          "Month 3 after funding: Yaba ↔ Lagos Island corridor live to the public",
-          "Month 6: 300 verified drivers across cars, shared minibuses and tricycles on the corridor",
+          "Month 3 after funding: pilot areas (Yaba / Mainland and Ikorodu) running with verified drivers and repeat paid journeys measured",
+          "Month 6: 300 verified drivers across cars and tricycles in the pilot areas",
           "Month 12: 20,000 monthly riders, about $18K monthly revenue",
           "Month 18: unit economics proven on one corridor, seed-ready with the next corridor scoped"
         ]
@@ -111,12 +111,12 @@
           {
             "label": "Product & engineering",
             "pct": 50,
-            "detail": "Senior engineers, MVP hardening, dispatch + matching infra"
+            "detail": "Senior engineers, production hardening, dispatch + matching infra"
           },
           {
             "label": "Local operations & pilot",
             "pct": 30,
-            "detail": "Yaba ↔ Lagos Island corridor launch, operations leads, LASRRA + LASDRI compliance"
+            "detail": "Lagos pilot in the Yaba / Mainland and Ikorodu pilot areas, operations leads, LASRRA + LASDRI compliance"
           },
           {
             "label": "Customer acquisition",
@@ -125,8 +125,8 @@
           }
         ],
         "milestones": [
-          "Yaba ↔ Lagos Island corridor live with 300 verified drivers (Q4 2026)",
-          "20,000 monthly active riders along the Yaba commute belt (Q2 2027)",
+          "Pilot target: 300 verified car and tricycle drivers across the Lagos pilot areas",
+          "20,000 monthly active riders across the Lagos pilot areas (Q2 2027)",
           "$15K MRR — unit economics validated, ready for Seed (Q4 2027)"
         ]
       }
@@ -255,7 +255,7 @@
   "solution": {
     "eyebrow": "THE SOLUTION",
     "title": "Tag along the routes drivers already drive.",
-    "subtitle": "Built for route-shared transport across cars, shared minibuses, tricycles and motorcycles where locally permitted and enabled. Drivers publish their journeys; riders buy a seat for a compatible segment, with identity, live tracking and trip records around the exchange.",
+    "subtitle": "Built for route-shared transport in cars and tricycles. Drivers publish their journeys; riders buy a seat for a compatible segment, with identity, live tracking and trip records around the exchange.",
     "mechanics": [
       {
         "step": "1",
@@ -265,7 +265,7 @@
       {
         "step": "2",
         "title": "Riders compare and offer",
-        "detail": "TagRides suggests a draft fare for the shared segment. A rider can offer to several drivers; each driver accepts, declines or counters once."
+        "detail": "TagRides suggests a seat price for the shared segment. A rider can offer to several drivers; each driver accepts, declines or counters once."
       },
       {
         "step": "3",
@@ -277,8 +277,8 @@
 
   "product": {
     "eyebrow": "THE PRODUCT",
-    "title": "Built in Flutter and Go. Android app in Google Play testing.",
-    "subtitle": "The full rider and driver flow runs on our own AWS backend. The Android app is in Google Play testing; the first public corridor launches after the round.",
+    "title": "Built in Flutter and Go. Live in production.",
+    "subtitle": "The full rider and driver flow runs on our own AWS backend. The app is live in production on Google Play and at app.tagrider.com, and we are setting up the Lagos pilot.",
     "sourceLabel": "Open the current TagRides listing on Google Play",
     "sourceHref": "https://play.google.com/store/apps/details?id=com.tagrides.app",
     "flows": [
@@ -347,7 +347,7 @@
         "label": "1 corridor",
         "value": 0.0015,
         "display": "$1.5M",
-        "detail": "Yaba ↔ Lagos Island · 5,300 rides/day · fare value per year ($0.22M TagRides revenue)"
+        "detail": "One busy Lagos corridor · 5,300 rides/day · fare value per year ($0.22M TagRides revenue)"
       },
       {
         "label": "Lagos-wide",
@@ -401,8 +401,8 @@
     ],
     "pricing": [
       {
-        "label": "Distance-based draft fare",
-        "detail": "A per-km draft for the shared part of the route, shown before the rider sends an offer."
+        "label": "Distance-based suggested price",
+        "detail": "₦300 base + ₦50 per km, rounded to ₦50 (minimum ₦300), shown before the rider sends an offer. No per-minute charge."
       },
       {
         "label": "Pay for your leg only",
@@ -410,7 +410,7 @@
       },
       {
         "label": "One-round fare decision",
-        "detail": "The driver accepts or counters once. No algorithmic surge pricing."
+        "detail": "The driver accepts or counters once, never more than 30% above the suggested price. No algorithmic surge pricing."
       }
     ]
   },
@@ -424,10 +424,10 @@
         "title": "Wedge",
         "timeframe": "Months 0–3 after funding",
         "icon": "wedge",
-        "detail": "Own the Yaba ↔ Lagos Island corridor — the iconic Mainland-to-Island commute. UNILAG, YabaTech, Computer Village, Sabo, Adekunle, Onike all feed into Marina across Eko Bridge.",
+        "detail": "Start in the pilot areas switched on today: Yaba / Mainland and Ikorodu. Prove repeat paid journeys on routes riders and drivers already travel before widening the map.",
         "tactics": [
-          "Geo-fenced launch (Sabo ↔ Adekunle ↔ Onike ↔ Marina)",
-          "Field marketing at UNILAG main gate, Sabo, Jibowu, Adekunle, Iddo, Marina",
+          "Geo-fenced pilot areas: Yaba / Mainland and Ikorodu",
+          "Field marketing at UNILAG main gate, Sabo, Jibowu and busy Ikorodu pickup points",
           "Campus partnerships with UNILAG + YabaTech student bodies"
         ]
       },
@@ -435,10 +435,10 @@
         "title": "Supply",
         "timeframe": "Months 3–6",
         "icon": "supply",
-        "detail": "Target: onboard 300 verified drivers and route operators who already travel daily Yaba ↔ Island routes.",
+        "detail": "Target: 300 verified car and tricycle drivers who already travel daily routes through the pilot areas.",
         "tactics": [
-          "Onboarding incentive: ₦15K signup + first-50-rides bonus",
-          "Recruit car owners and shared-minibus or tricycle operators who already run Mainland-Island routes",
+          "Driver earnings: fare minus 15%, paid out weekly to a Nigerian bank account, with TagRides paying the transfer fee",
+          "Recruit car owners and tricycle operators who already run Mainland and Ikorodu routes",
           "Driver community ops (WhatsApp groups, weekly meetups)",
           "Partner with vehicle inspection + insurance providers"
         ]
@@ -447,10 +447,10 @@
         "title": "Demand",
         "timeframe": "Months 6–12",
         "icon": "demand",
-        "detail": "20,000 monthly active riders along the Yaba commute belt.",
+        "detail": "20,000 monthly active riders across the Lagos pilot areas.",
         "tactics": [
           "Planned scheduled morning and evening departures: test held seats alongside live Along requests",
-          "Referral economy (₦500 credit per converted invite)",
+          "Referral rewards after qualifying rides, where the referral programme is running",
           "UNILAG + YabaTech campus brand ambassadors",
           "Content SEO targeting Lagos commute queries (Yaba → CMS, Sabo → Marina etc)"
         ]
@@ -509,12 +509,12 @@
     "steps": [
       {
         "title": "Tell us where you're going",
-        "detail": "Enter your destination. TagRides finds drivers whose routes can cover your journey.",
+        "detail": "Type a place, drop a pin or open a shared location link. TagRides finds drivers whose routes can cover your journey.",
         "hint": "Pilot target: surface route matches in under 90 seconds."
       },
       {
         "title": "Compare drivers and agree the fare",
-        "detail": "Start with the draft fare or make an offer. Each driver can accept, decline or counter once; accepted alternatives can remain as backups until boarding.",
+        "detail": "Start with the suggested price or make an offer. Each driver can accept, decline or counter once; accepted alternatives can remain as backups until boarding.",
         "hint": "You pay the agreed fare for your own journey, not a promise of the cheapest ride."
       },
       {
@@ -528,7 +528,7 @@
   "modes": {
     "eyebrow": "TWO MODES, ONE APP",
     "title": "Tag-Along first. Direct comes later.",
-    "subtitle": "The private MVP focuses on Tag-Along: buy a seat on a compatible driver journey, with verified identities and a digital trip record. A dedicated whole-car Direct option is planned for a later release.",
+    "subtitle": "The live app focuses on Tag-Along: buy a seat on a compatible driver journey, with verified identities and a digital trip record. A dedicated whole-car Direct option is planned for a later release.",
     "modes": [
       {
         "name": "Tag-Along",
@@ -560,8 +560,8 @@
     "signals": [
       {
         "icon": "badge",
-        "title": "Verified drivers · pilot requirement",
-        "detail": "Driving-critical identity, licence and vehicle documents must be verified before a driver can go online or confirm a pickup."
+        "title": "Verified drivers · in the app",
+        "detail": "The TagRides team reviews identity, licence and vehicle documents before a driver can go online or confirm a pickup."
       },
       {
         "icon": "shield",
@@ -575,8 +575,8 @@
       },
       {
         "icon": "sos",
-        "title": "Emergency assistance · pilot requirement",
-        "detail": "The app can send an incident request to the TagRides safety workflow. It does not contact emergency services; call local responders directly when needed."
+        "title": "24/7 support and emergency guidance · in the app",
+        "detail": "Reach TagRides support 24/7 on WhatsApp from the app. TagRides does not dispatch emergency services: in an emergency, call 112."
       },
       {
         "icon": "star",
@@ -594,17 +594,24 @@
   "pricingFair": {
     "eyebrow": "WHAT YOU'LL ACTUALLY PAY",
     "title": "A shared-seat fare, with a digital trip record.",
-    "subtitle": "The amounts below are illustrative pilot targets compared with historical dedicated ride-hail observations, not current quotes or promised savings. Your actual TagRides fare is the amount you and the driver agree.",
+    "subtitle": "Each TagRides amount is the app's suggested price (₦300 + ₦50 per km, rounded to ₦50) for the approximate road distance shown, set against historical dedicated ride-hail observations from November 2024. These are not current quotes or promised savings. Your actual fare is the seat price you and the driver agree in the app.",
     "examples": [
-      { "from": "Mushin", "to": "Iju Road", "boltNaira": 5000, "tagAlongNaira": 800 },
+      { "from": "Mushin", "to": "Iju Road", "distanceKm": 18, "boltNaira": 5000, "tagAlongNaira": 1200 },
       {
         "from": "Charley Boy, Gbagada",
         "to": "Marwa, Lekki",
+        "distanceKm": 20,
         "boltNaira": 6100,
+        "tagAlongNaira": 1300
+      },
+      {
+        "from": "Iyanaworo",
+        "to": "Victoria Island",
+        "distanceKm": 14,
+        "boltNaira": 4200,
         "tagAlongNaira": 1000
       },
-      { "from": "Iyanaworo", "to": "Victoria Island", "boltNaira": 4200, "tagAlongNaira": 700 },
-      { "from": "Sangotedo", "to": "Lekki", "boltNaira": 6400, "tagAlongNaira": 1500 }
+      { "from": "Sangotedo", "to": "Lekki", "distanceKm": 26, "boltNaira": 6400, "tagAlongNaira": 1600 }
     ],
     "sourceLabel": "How we compare whole-journey costs, not just the seat price",
     "sourceHref": "/blog/everyday-mobility-rider-budget-and-choice"
@@ -612,8 +619,8 @@
 
   "appCTA": {
     "eyebrow": "READY WHEN YOU ARE",
-    "title": "Start with the first corridor.",
-    "subtitle": "We're starting at the heart of the Lagos commute — the Yaba ↔ Lagos Island corridor. Join the rider waitlist, or start driving if your daily route is already on the line."
+    "title": "Ride in the Lagos pilot.",
+    "subtitle": "TagRides is live and onboarding riders and drivers for the Lagos pilot in Yaba / Mainland and Ikorodu. Get the app on Google Play or at app.tagrider.com, or apply to drive if your daily route runs through a pilot area."
   },
 
   "competitive": {
@@ -660,8 +667,8 @@
 
   "traction": {
     "eyebrow": "WHERE WE ARE",
-    "title": "Backed, built, and preparing for the first corridor.",
-    "subtitle": "Private MVP. Rider research. Waitlist interest. Non-dilutive support. Each item below links to its product, research or institutional context.",
+    "title": "Backed, built, and live in production.",
+    "subtitle": "Live on Google Play and the web. Rider research. Early interest. Non-dilutive support. Each item below links to its product, research or institutional context.",
     "proof": [
       {
         "value": "210",
@@ -671,8 +678,8 @@
       },
       {
         "value": "90",
-        "label": "Reported waitlist signups",
-        "context": "Internal count; not independently verified"
+        "label": "Early-interest signups reported",
+        "context": "Internal count from before the app went live; not independently verified"
       },
       {
         "value": "$52K",
@@ -680,8 +687,8 @@
         "context": "Company-reported: AWS $25K + Microsoft $25K + Google $2K"
       },
       {
-        "value": "Android",
-        "label": "App in Google Play testing",
+        "value": "Live",
+        "label": "In production on Google Play and app.tagrider.com",
         "context": "Flutter app, Go services, real-time matching on AWS",
         "href": "https://play.google.com/store/apps/details?id=com.tagrides.app"
       }
@@ -718,7 +725,7 @@
         "name": "Oniya Olaiya",
         "role": "Founder & CEO · Engineering Lead",
         "image": "/assets/pitch/team-olaiya.jpg",
-        "bio": "Built and runs the whole product: the Flutter rider and driver app, Go backend services, real-time matching and location pipeline, and AWS infrastructure. ALX Ventures alum, preparing the first public corridor."
+        "bio": "Built and runs the whole product: the Flutter rider and driver app, Go backend services, real-time matching and location pipeline, and AWS infrastructure. ALX Ventures alum, now setting up the Lagos pilot."
       },
       {
         "name": "Efemena Abraham",
@@ -798,7 +805,7 @@
         "status": "done"
       },
       {
-        "when": "2023–24",
+        "when": "2023",
         "label": "Surveyed 210 Lagos riders",
         "status": "done"
       },
@@ -809,22 +816,22 @@
       },
       {
         "when": "2025",
-        "label": "Private MVP on AWS: Flutter app, Go services",
+        "label": "Built the product on AWS: Flutter app, Go services",
         "status": "done"
       },
       {
         "when": "Oct 2026",
-        "label": "Android app in Google Play testing",
+        "label": "Live on Google Play and app.tagrider.com; first real trip",
         "status": "done"
       },
       {
         "when": "Now",
-        "label": "Raising $750K pre-seed",
+        "label": "Setting up the Lagos pilot · raising $750K pre-seed",
         "status": "now"
       },
       {
         "when": "Month 3",
-        "label": "Public launch: Yaba ↔ Lagos Island corridor",
+        "label": "Pilot areas running: repeat paid journeys in Yaba / Mainland and Ikorodu",
         "status": "next"
       },
       {
@@ -879,7 +886,7 @@
   "ask": {
     "eyebrow": "THE ASK",
     "title": "Seeking $750K to make Lagos the proof.",
-    "subtitle": "Pre-seed financing on a post-money SAFE. Eighteen months of runway. Non-dilutive backing already secured from Tony Elumelu Foundation, Ugwumba Enterprise Challenge, and $52K in cloud credits. We're raising to launch the Yaba ↔ Lagos Island corridor, validate unit economics, and build the evidence for expansion.",
+    "subtitle": "Pre-seed financing on a post-money SAFE. Eighteen months of runway. Non-dilutive backing already secured from Tony Elumelu Foundation, Ugwumba Enterprise Challenge, and $52K in cloud credits. We're raising to run the Lagos pilot in Yaba / Mainland and Ikorodu, validate unit economics, and build the evidence for expansion.",
     "contact": {
       "name": "Oniya Olaiya",
       "role": "Founder & CEO",

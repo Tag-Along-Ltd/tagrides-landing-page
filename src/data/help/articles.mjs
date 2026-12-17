@@ -1,9 +1,9 @@
 export const helpReview = {
-  date: '2026-09-25',
-  status: 'Published pre-launch app guides',
-  frontendCommit: '94d74be8',
-  newerMacCommit: '920bbcef',
-  note: 'Source-reviewed guides with actual app UI and sample data. Screens illustrate the product; they do not represent completed customer transactions.',
+  date: '2026-12-17',
+  status: 'Guides for the live app · Lagos pilot',
+  frontendCommit: 'e069729e',
+  screenshotCommit: '94d74be8',
+  note: 'Guides reviewed against the production app source. Screenshots use sample data; they do not show real customer transactions.',
 };
 
 export const helpCategories = [
@@ -68,12 +68,13 @@ export const helpArticles = [
     {
       before: [
         'Use a phone with mobile data or Wi-Fi and device location switched on.',
-        'Start at app.tagrider.com. The main tagrider.com website explains the product; it is not the ride-request screen.',
+        'Install TagRides from Google Play, or start at app.tagrider.com. The main tagrider.com website explains the product; it is not the ride-request screen.',
+        'TagRides is live in Lagos, with Yaba / Mainland and Ikorodu as the current pilot areas.',
       ],
       steps: [
         step(
           'Open the app',
-          'Visit **https://app.tagrider.com/signin** in your phone browser. Wait for the TagRides opening screen to finish. Sign in with the phone number you use for your account.',
+          'Open the TagRides app from Google Play, or visit **https://app.tagrider.com/signin** in your phone browser. Wait for the TagRides opening screen to finish. Sign in with the phone number you use for your account.',
           ['G01', 'G03'],
         ),
         step(
@@ -209,7 +210,7 @@ export const helpArticles = [
       steps: [
         step(
           'Start with the driver’s route',
-          'An **Along** driver is already travelling towards a chosen destination. TagRides looks for a useful overlap with the rider’s journey. People in the same vehicle can get off at different stops; they do not all need one destination.',
+          'An **Along** driver is already travelling towards a chosen destination. TagRides looks for a useful overlap with the rider’s journey. Several riders can share the car, each with their own pickup, drop-off and price; they do not all need one destination.',
         ),
         step(
           'Expect a practical meeting point',
@@ -218,7 +219,7 @@ export const helpArticles = [
         ),
         step(
           'Agree the fare, then choose',
-          'Review the offer shown for your request. Where negotiation is available, propose an offer or accept a counteroffer. **Agreed price** and **Chosen** describe different steps: the fare is agreed first, and the chosen-driver state identifies your current selection.',
+          'The app suggests a seat price: ₦300 plus ₦50 per km, rounded to ₦50, with a ₦300 minimum and no per-minute charge. You offer a price; drivers heading your way can accept it or counter, never more than 30% above the suggested price. **Agreed price** and **Chosen** describe different steps: the fare is agreed first, and the chosen-driver state identifies your current selection.',
           ['R09', 'R12'],
         ),
         step(
@@ -291,7 +292,7 @@ export const helpArticles = [
       steps: [
         step(
           'Choose where you are going',
-          'On Rider Home, tap **Where are you going?** and search for your destination. Choose the result whose name and location match the place you intend to reach.',
+          'On Rider Home, tap **Where are you going?** and search for your destination. Choose the result whose name and location match the place you intend to reach. Can’t find it by name? Tap the pin in the search bar, move the map to put the pin on your destination and tap **Confirm destination**. In the Android app you can also share a place from Google Maps to TagRides; it opens on the same pin confirmation.',
           ['R01', 'R03'],
         ),
         step(
@@ -374,12 +375,12 @@ export const helpArticles = [
       steps: [
         step(
           'Review the current offer',
-          'Open the driver card and read the trip details and amount. If an editable offer is available, enter an amount within the displayed rules and submit it once.',
+          'Open the driver card and read the trip details and amount. The suggested seat price is a starting point, not a fixed fare. If an editable offer is available, enter an amount within the displayed rules (never below ₦300) and submit it once.',
           ['R09'],
         ),
         step(
           'Respond to a counteroffer',
-          'If the driver proposes a different amount, decide whether it works for you before accepting. Negotiation is deliberately short; it is not an unlimited back-and-forth auction.',
+          'If the driver proposes a different amount, the card shows **Countered**. A counter can be at most 30% above the suggested price. Decide whether it works for you before accepting. Negotiation is deliberately short; it is not an unlimited back-and-forth auction.',
           ['R10'],
         ),
         step(
@@ -420,7 +421,7 @@ export const helpArticles = [
       steps: [
         step(
           'Read what you should do next',
-          '**Walk to your driver** means you need to reach the displayed meeting point. **Wait at pickup**, **Be ready at pickup** or **Head to pickup now** describe different stages of the vehicle’s approach. Follow the current instruction.',
+          '**Walk to your driver** means you need to reach the displayed meeting point. **Wait at pickup**, **Be ready at pickup** or **Head to pickup now** describe different stages of the vehicle’s approach. Follow the current instruction and the driver’s live position on the map. With notifications allowed, TagRides can alert you even when the app is in the background.',
           ['R15'],
         ),
         step(
@@ -465,12 +466,12 @@ export const helpArticles = [
       steps: [
         step(
           'Follow the active journey',
-          'Use the in-ride map, driver details, destination and estimated progress. Other riders may have different stops along the shared route. Keep the app available for updates.',
+          'Use the in-ride map, driver details, destination and estimated progress. Other riders may have different stops along the shared route. If the driver makes a short loading stop, the app shows **Quick stop to pick up passengers** and its time limit.',
           ['R17'],
         ),
         step(
           'Use the trip controls deliberately',
-          'Use the available contact or trip-assistance controls if you need help. If **Stop here** is offered, request a practical stopping point and wait for acknowledgement; sending a stop request is not the same as a completed drop-off.',
+          'Use the available contact or trip-assistance controls if you need help. If the driver extends a wait for another rider while you are aboard, your waiting time is limited and you can tap **Don’t wait** to stop more time being added. If **Stop here** is offered, request a practical stopping point and wait for acknowledgement; sending a stop request is not the same as a completed drop-off.',
         ),
         step(
           'Read Ride complete',
@@ -560,7 +561,7 @@ export const helpArticles = [
         ),
         step(
           'Complete Account Details',
-          'Choose your bank and enter the account number. Wait for the account name to resolve and confirm that it is yours. Tap **Next** after the form accepts the details. Bank setup records where eligible earnings would be paid; it does not itself enable withdrawals.',
+          'Choose your bank and enter the account number. Wait for the account name to resolve and confirm that it is yours. Tap **Next** after the form accepts the details. Once you are verified, this is the account your weekly payouts are sent to.',
           ['V03'],
         ),
         step(
@@ -570,7 +571,7 @@ export const helpArticles = [
         ),
         step(
           'Complete Vehicle Details',
-          'Choose the actual vehicle class and supply its make/model, year, colour, plate and passenger-seat count. Use **Tricycle**, the keke option, rather than choosing a car model just to continue.',
+          'TagRides takes cars (4 passenger seats) and kekes (3 passenger seats). Choose **Car** or **Tricycle**, the keke option, and supply the make/model, year, colour, plate and passenger-seat count. Don’t choose a car model just to continue with a keke.',
           ['V05', 'V06'],
         ),
         step(
@@ -580,7 +581,7 @@ export const helpArticles = [
         ),
         step(
           'Review and confirm',
-          'On **Review & Submit**, inspect all five sections. Correct omissions before **Confirm & Submit**. Keep the app open while it saves details and uploads files. Wait for the successful submission message and the pending/under-review state.',
+          'On **Review & Submit**, inspect all five sections. Correct omissions before **Confirm & Submit**. Keep the app open while it saves details and uploads files. Wait for the successful submission message and the pending/under-review state. The TagRides team reviews your documents before you can take rides.',
           ['V10', 'V11'],
         ),
       ],
@@ -662,12 +663,12 @@ export const helpArticles = [
       steps: [
         step(
           'Choose the actual vehicle class',
-          'Open **Vehicle Details**. Use **Car** for a car or **Tricycle**, the keke option, for a keke. The class should determine the appropriate vehicle details and documents. If a saved keke returns as Car or shows inappropriate car-only requirements, stop and contact support before submitting.',
+          'Open **Vehicle Details** and use **Vehicle type**. TagRides currently takes cars and kekes only: choose **Car** for a car or **Tricycle**, the keke option, for a keke. The class should determine the appropriate vehicle details and documents. If a saved keke returns as Car or shows inappropriate car-only requirements, stop and contact support before submitting.',
           ['V05', 'V06'],
         ),
         step(
           'Identify the make, model and year',
-          'Select the matching make/model when the app provides a list. Keke and other supported manual-entry classes allow you to describe the vehicle. If you change the make or year, recheck the model rather than leaving an incompatible selection.',
+          'Select the matching make/model when the app provides a list. For a keke, describe the vehicle using manual entry. If you change the make or year, recheck the model rather than leaving an incompatible selection.',
         ),
         step(
           'Check colour and plate',
@@ -675,7 +676,7 @@ export const helpArticles = [
         ),
         step(
           'Set passenger capacity',
-          'Enter the genuine number of passenger seats available in the vehicle. This is not the driver’s seat and not a count of people already waiting for rides. Later, **Seats offered this trip** lets you offer an appropriate portion of the vehicle’s passenger capacity.',
+          'Enter the genuine number of passenger seats: 4 for a standard car, 3 for a keke. This is not the driver’s seat and not a count of people already waiting for rides. Later, **Seats offered this trip** lets you offer an appropriate portion of the vehicle’s passenger capacity.',
         ),
         step(
           'Continue to the right document list',
@@ -862,11 +863,11 @@ export const helpArticles = [
         ),
         step(
           'Separate fare from earnings',
-          '**Rider’s offer** is the offered gross fare. **You’ll receive** is the quoted driver amount after the applicable service fee. They are not two payments to collect. Read the current quote rather than applying a fee percentage from memory.',
+          '**Rider’s offer** is the offered gross fare. **You’ll receive** is your amount after the TagRides service fee of 15% (for example, a ₦500 fare leaves you ₦425). They are not two payments to collect. Read the quote on the card for the exact amount.',
         ),
         step(
           'Accept or counter',
-          'If the offer works for the route, use **Accept**. Where a counter control is available, adjust the amount and send it once. **Awaiting rider** means your counter still needs the rider’s response.',
+          'If the offer works for the route, use **Accept**. To counter, tap one of the quick counter amounts on the card, or **Other…** to set your own where shown. Counters are worked out from the suggested price (for example +10%, +20%) and can never go more than 30% above it. Send a counter once. **Awaiting rider** means your counter still needs the rider’s response.',
           ['D06'],
         ),
         step(
@@ -917,7 +918,7 @@ export const helpArticles = [
         ),
         step(
           'Handle the wait window',
-          'Read the countdown in the pickup sheet. When the app offers a wait decision, choose **Wait 1 more minute** or **Rider didn’t show** as appropriate. A wait extension takes effect after acknowledgement, not simply after the tap.',
+          'Read the countdown in the pickup sheet. When the app offers a wait decision, choose **Wait 1 more minute** or **Rider didn’t show** as appropriate. A wait extension takes effect after acknowledgement, not simply after the tap. With riders already aboard, their waiting time is capped and any of them can decline more waiting; the app then shows **A rider in your car asked not to wait longer**.',
           ['D12'],
         ),
         step(
@@ -971,7 +972,7 @@ export const helpArticles = [
         ),
         step(
           'Read the final summary',
-          'At the end of your route, compare **Gross rider fares**, **TagRides service fees**, **Net earnings** and the per-trip lines. Read the settlement note. **Settlement pending** and mixed cash/wallet records are not proof that every amount has reached a withdrawable wallet.',
+          'At the end of your route, compare **Gross rider fares**, **TagRides service fees**, **Net earnings** and the per-trip lines. Read the settlement note. Wallet earnings settle for 24 hours before they can be paid out, and cash you collected is already in your hand rather than in your wallet.',
           ['D16'],
         ),
         step(
@@ -1052,7 +1053,7 @@ export const helpArticles = [
         ),
         step(
           'Choose Wallet deliberately',
-          '**Wallet** uses funds in your TagRides wallet. Check the available balance and required amount. **Top up to use** or a low-balance message means you need to fund the wallet or choose an available alternative.',
+          '**Wallet** uses funds in your TagRides wallet, topped up in the app through Paystack. There is no separate card payment per ride. Check the available balance and required amount. **Top up to use** or a low-balance message means you need to fund the wallet or choose an available alternative.',
         ),
         step(
           'Review the final choice',
@@ -1093,11 +1094,11 @@ export const helpArticles = [
         ),
         step(
           'Choose the available method',
-          'The interface lists methods such as **Card**, **Transfer**, **USSD** and **E-wallet**. Choose the method available in your checkout; payment-provider availability can vary.',
+          'Under **Pay with**, choose one of the methods shown. Top-ups are processed securely by Paystack; follow the options available in your checkout.',
         ),
         step(
           'Continue to secure checkout',
-          'Tap **Continue** and wait for **Preparing secure checkout…**. Follow the payment provider’s instructions. Use only the account details/reference supplied for that transaction, not a number from an old screenshot.',
+          'Tap **Continue** and wait for **Preparing secure checkout…**. Follow the Paystack checkout instructions. Use only the account details/reference supplied for that transaction, not a number from an old screenshot.',
           ['M03'],
         ),
         step(
@@ -1118,7 +1119,7 @@ export const helpArticles = [
         ),
         issue(
           'I cannot see Top up',
-          'Check your current role. The driver wallet currently shows payment history and a payout-availability notice rather than the rider funding flow.',
+          'Check your current role. The driver wallet shows earnings and payment history rather than the rider funding flow.',
         ),
       ],
       related: ['money/payment-records', 'money/cash-or-wallet', 'support/contact-support'],
@@ -1172,36 +1173,35 @@ export const helpArticles = [
   make(
     'money',
     'driver-payouts',
-    'Understand driver earnings and payout availability',
-    'What you can check now—and why the current driver wallet may have no withdrawal button.',
+    'Understand driver earnings and weekly payouts',
+    'How your earnings reach your wallet and when TagRides pays them to your bank.',
     {
-      note: 'In the current frontend reviewed for this guide, the driver wallet shows “Payouts are not available yet” and does not mount the withdrawal form. These instructions do not promise that a bank withdrawal can be completed in this version.',
+      note: 'Payouts are sent automatically every Monday at 09:00 (Lagos time) to the bank account in your driver verification. There is no withdrawal button to tap. Minimum payout ₦2,000; maximum ₦100,000 per payout (at most 2 payouts and ₦200,000 a day). TagRides pays the bank transfer fee.',
       steps: [
         step(
           'Check completed journey earnings',
-          'Read your completed passenger/session summary for gross fares, service fees and net earnings. Separate physical cash collected from wallet-settled amounts.',
+          'Read your completed passenger/session summary for gross fares, service fees and net earnings. The service fee is 15% of the fare; the rest is yours. Separate physical cash collected from wallet-settled amounts.',
           ['D16'],
         ),
         step(
           'Open your driver wallet',
-          'Choose **Wallet** in driver mode. Read **Payment History** and the payout-availability notice. If a pending earnings balance is shown, it is not automatically an amount already sent to your bank.',
-          ['M05'],
+          'Choose **Wallet** in driver mode and read **Payment History**. Wallet ride earnings (fare minus the 15% fee) appear here. A pending earnings balance is not yet an amount sent to your bank.',
         ),
         step(
-          'Check the payment state',
-          'Use the financial records to identify whether an earning is pending, settled, reversed or otherwise awaiting processing. The presence of a bank account in verification does not activate a missing withdrawal action.',
+          'Know when earnings are paid out',
+          'Earnings settle for 24 hours before they can be paid out. On the next Monday at 09:00 (Lagos time), a settled balance of at least ₦2,000 is sent to your bank account. After you add or change a bank account, there is a 48-hour wait before the first payout to it.',
         ),
         step(
-          'Ask about the eligible next step',
-          'If you need a payout update, contact support with the earning/trip references. Follow current account-specific guidance. Do not rely on an old withdrawal screenshot, a fixed processing promise or a minimum from another release.',
+          'Check the payout record',
+          'A sent payout appears as **Payout** in Payment History. Compare its amount and date with your bank statement. If something does not match, contact support on WhatsApp with the payout reference and date.',
         ),
       ],
       outcome:
-        'You understand the recorded earnings and whether a payout action is actually available in your current app.',
+        'You understand your recorded earnings, when they settle and when the next weekly payout will reach your bank.',
       troubleshooting: [
         issue(
-          'I found withdrawal instructions elsewhere',
-          'Check that they apply to the version and account you are using. This guide reflects the currently mounted driver-wallet flow.',
+          'My Monday payout did not arrive',
+          'Check that your balance was at least ₦2,000 after the 24-hour settlement, that your bank account was not added or changed in the last 48 hours, and that your driver verification is complete. If all of that is true, contact support on WhatsApp with the date and your registered phone number.',
         ),
         issue(
           'A payment is shown as paid out but the bank has not received it',
@@ -1352,17 +1352,17 @@ export const helpArticles = [
     'account',
     'refer-and-earn',
     'Share your referral and understand its progress',
-    'A shared code, a signup, an unlocked reward and a payout are different milestones.',
+    'Your invite link, a signup, an unlocked reward and a payout are different milestones.',
     {
       steps: [
         step(
           'Open Refer & earn',
-          'Choose **Refer & earn** from the menu. Wait for your personal code and available summary to load.',
+          'Where the referral programme is running, choose **Refer & earn** from the menu. Wait for your personal code, invite link and summary to load.',
           ['M08'],
         ),
         step(
-          'Share through Invite or the QR code',
-          'Tap **Invite** to use the sharing options. If a QR code is displayed, the other person can scan it. Share the link the app supplies rather than typing a guessed referral URL.',
+          'Share your invite link or QR code',
+          'Tap **Invite** to share, or tap your code to copy your full invite link (**Invite link copied**). The link looks like app.tagrider.com/r/YOURCODE and takes the other person straight to sign-up, so TagRides records that you invited them. Someone with you can scan your QR code instead. Share the link the app supplies rather than typing a guessed URL.',
         ),
         step(
           'Read the progress counters',
@@ -1370,7 +1370,7 @@ export const helpArticles = [
         ),
         step(
           'Check pending separately from paid',
-          'A pending/unpaid amount has not yet been paid out. Use the current programme terms and account status for conditions; do not assume another account’s reward amount applies to you.',
+          'Rewards unlock only after the new person completes qualifying rides (and, for drivers, passes verification), and show as pending in the app until paid. For example, a rider you invite gets ₦500 off and you get ₦1,000 after their 3rd ride. Do not assume another account’s reward applies to you.',
         ),
       ],
       outcome:
@@ -1397,7 +1397,7 @@ export const helpArticles = [
       steps: [
         step(
           'Open Help & Support',
-          'Choose **Help & Support** from the menu. Browse **FAQs** for an explanation, or open **Contact support** for the channels currently available to your account/region.',
+          'Choose **Help & Support** from the menu. Browse **FAQs** for an explanation, or open **Contact support** and choose **WhatsApp**. Support is available 24/7 on WhatsApp at **+234 912 288 8508**.',
           ['G10'],
         ),
         step(
@@ -1410,7 +1410,7 @@ export const helpArticles = [
         ),
         step(
           'Use emergency services for immediate danger',
-          'TagRides support is not an emergency service. For immediate danger, contact local emergency services first; use the emergency number shown for your location when appropriate. An in-app report does not guarantee immediate emergency intervention.',
+          'TagRides support is not an emergency service. For immediate danger, call **112** first; **Contact support** also shows a **Call 112** button. An in-app report does not guarantee immediate emergency intervention.',
         ),
       ],
       outcome:
@@ -1419,7 +1419,7 @@ export const helpArticles = [
       troubleshooting: [
         issue(
           'The external contact app does not open',
-          'Use another available channel or copy the displayed contact information. Return to TagRides after sending the message.',
+          'Open WhatsApp yourself and message **+234 912 288 8508**, or use wa.me/2349122888508. There is no support email or voice line yet. Return to TagRides after sending the message.',
         ),
         issue(
           'I have not had a response yet',
@@ -1455,7 +1455,7 @@ export const helpArticles = [
         ),
         step(
           'Report a persistent mismatch',
-          'Record the visible message and device/browser. The current version-information display is being improved; do not look for a version button that is not on your screen. Support can help identify the build from the available context.',
+          'Record the visible message and device/browser. **Help & Support** shows a **This build** line you can tap; include what it says. In the Android app, check Google Play for an update.',
         ),
       ],
       outcome:

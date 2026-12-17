@@ -58,13 +58,13 @@ The driver’s trip already exists. We are monetising coordination and spare cap
 
 I built the product myself: the Flutter app, Go services, real-time matching, wallet and AWS infrastructure.
 
-We have an app in Google Play testing, 210 riders in our early research sample, and backing from the Tony Elumelu Foundation.
+We are live on Google Play, with 210 riders in our early research sample and backing from the Tony Elumelu Foundation.
 
 Our next proof is not downloads. It is completed paid journeys, repeat use and worthwhile driver earnings.
 
 **[02:12–02:38 | Ask + Close]**
 
-We are raising $750,000 pre-seed to launch and validate the first public corridor.
+We are raising $750,000 pre-seed to run the Lagos pilot and validate the first corridor.
 
 Prove one repeatable journey, then apply the same route economics to other dense corridors.
 

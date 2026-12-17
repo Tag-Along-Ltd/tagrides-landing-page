@@ -108,7 +108,7 @@ These questions make the investment case concrete. A thousand drivers scattered 
 
 This is where trust and local operating knowledge could become a lasting advantage. Competitors can copy features. Riders and drivers can use more than one app. TagRides has to earn a place in their day by making the connection work consistently.
 
-The next stage is a focused Lagos pilot, with the MVP in internal testing. Completed paid rides, repeat use, driver earnings and dependable pickups will tell us more than a large signup number alone.
+The next stage is a focused Lagos pilot. When this was written the MVP was in internal testing; TagRides is now live in production (December 2026) and setting up that pilot. Completed paid rides, repeat use, driver earnings and dependable pickups will tell us more than a large signup number alone.
 
 ## Keep the ambition. Make the evidence useful.
 

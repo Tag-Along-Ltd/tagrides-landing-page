@@ -40,18 +40,18 @@ export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://tagrider.com'),
   title: 'TagRides — Their route. Your ride. | TAG-ALONG LTD',
   description:
-    'Their route. Your ride. Lagos-first route-share for dense cities — drivers already heading your way pick you up, you agree the fare directly, and you pay only for your leg.',
+    'Their route. Your ride. TagRides is live in Lagos: drivers already heading your way pick you up, you agree the seat price before pickup, and pay cash or from your wallet. Now running its Lagos pilot.',
   openGraph: {
     title: 'TagRides — Their route. Your ride.',
     description:
-      'Lagos-first route-share for cities where daily ride-hail is too expensive and shared routes already exist.',
+      'Live in Lagos: share a ride with a driver already heading your way and agree the seat price before pickup. On Google Play and app.tagrider.com.',
     images: [{ url: '/assets/brand/og-image.png', width: 1200, height: 630, type: 'image/png' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'TagRides — Their route. Your ride.',
     description:
-      'Lagos-first route-share for cities where daily ride-hail is too expensive and shared routes already exist.',
+      'Live in Lagos: share a ride with a driver already heading your way and agree the seat price before pickup. On Google Play and app.tagrider.com.',
     images: ['/assets/brand/og-image.png'],
   },
 };
@@ -64,7 +64,7 @@ const jsonLd = {
   url: 'https://tagrider.com',
   logo: 'https://tagrider.com/assets/brand/mark.svg',
   description:
-    'Lagos-first route-share for dense cities. Drivers heading your way pick you up, agree the fare directly, and only charge for your leg of the trip.',
+    'Route-share rides in Lagos. Drivers heading your way pick you up along their route, and rider and driver agree the seat price before pickup. Live in production and running its Lagos pilot.',
   sameAs: [
     'https://www.instagram.com/tagrides/',
     'https://x.com/tagrides_',

@@ -7,8 +7,9 @@ import { EvidenceLink } from '../../EvidenceLink';
 import pitch from '@/data/pitch.json';
 
 // PricingFair — customer-facing version of the cost-comparison slide.
-// Picks 4 representative routes and shows the savings as a "you
-// keep ₦X" hook. Less dense than the investor LagosCost slide.
+// Picks 4 representative routes: the app's suggested price for the
+// approximate distance versus a historical ride-hail observation.
+// Less dense than the investor LagosCost slide.
 export function PricingFair() {
   const data = pitch.pricingFair;
   return (
@@ -31,6 +32,9 @@ export function PricingFair() {
               <div className="flex items-baseline justify-between">
                 <div className="font-mono text-xs text-foreground-muted md:text-sm">
                   {r.from} <span className="text-foreground-muted/60">→</span> {r.to}
+                  {r.distanceKm ? (
+                    <span className="text-foreground-muted/60"> · ≈{r.distanceKm} km</span>
+                  ) : null}
                 </div>
                 <div className="rounded-full bg-success/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-success md:text-xs">
                   −{pctSaved}%
@@ -48,7 +52,7 @@ export function PricingFair() {
                 </div>
                 <div>
                   <div className="font-mono text-[10px] tracking-[0.18em] text-primary md:text-xs">
-                    MODELED TAGRIDES
+                    SUGGESTED PRICE
                   </div>
                   <div className="mt-1 font-display text-2xl font-extrabold text-primary md:text-3xl">
                     ₦{r.tagAlongNaira.toLocaleString()}
@@ -57,7 +61,7 @@ export function PricingFair() {
               </div>
 
               <div className="mt-5 border-t border-border/30 pt-4">
-                <div className="text-sm text-foreground-muted md:text-base">Modeled difference</div>
+                <div className="text-sm text-foreground-muted md:text-base">Difference</div>
                 <div className="font-display text-3xl font-extrabold text-accent tabular-nums md:text-4xl">
                   ₦{savings.toLocaleString()}
                 </div>

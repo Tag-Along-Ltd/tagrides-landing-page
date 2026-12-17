@@ -85,9 +85,9 @@ export function TripFareForm() {
             What&rsquo;s fair on your route?
           </h2>
           <p className="mt-5 text-base leading-relaxed text-foreground-muted md:text-lg">
-            We&rsquo;re teaching the app to suggest prices around what real riders already pay for
-            shared transport — danfo in Lagos, the local equivalent elsewhere. Add a route you take
-            and you help us draft fairer fares for everyone heading the same way.
+            The app suggests a seat price today: ₦300 plus ₦50 per km. Tell us what you already pay
+            for shared transport on your route (danfo in Lagos, the local equivalent elsewhere) and
+            you help us keep suggested prices fair for everyone heading the same way.
           </p>
         </Reveal>
 

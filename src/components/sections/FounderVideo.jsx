@@ -89,13 +89,13 @@ export function FounderVideo({ showSupportLink = false }) {
           </a>
           {showSupportLink && (
             <Link href="/support" className="text-primary-soft underline underline-offset-4">
-              Help put the first route to work
+              Support the Lagos pilot
             </Link>
           )}
         </div>
         <p className="mt-4 text-xs leading-relaxed text-foreground-muted">
-          Founder pitch · goals discussed are ambitions. The MVP is in internal testing as we
-          prepare the Lagos pilot. YouTube loads when you press play.
+          Founder pitch · goals discussed are ambitions. TagRides is now live in production and
+          setting up its Lagos pilot. YouTube loads when you press play.
         </p>
       </div>
     </div>

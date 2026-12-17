@@ -7,9 +7,9 @@ import { BankTransfer } from '@/components/support/BankTransfer';
 import { StoryFilm } from '@/components/sections/StoryFilm';
 import { support, supportEmail } from '@/data/support';
 
-const title = 'Help put the first TagRides route to work';
+const title = 'Support the TagRides Lagos pilot';
 const description =
-  'Support TagRides’ Lagos pilot preparation through a business contribution, sponsorship, or an introduction to drivers and commuter communities.';
+  'TagRides is live in production and setting up its Lagos pilot. Support it through a business contribution, sponsorship, or an introduction to drivers and commuter communities.';
 
 export const metadata = {
   title: `${title} — TagRides`,
@@ -56,12 +56,12 @@ export default function SupportPage() {
         <div className="hero-light absolute inset-0 -z-10" aria-hidden="true" />
         <div className="mx-auto max-w-6xl px-6 pt-16 pb-14 md:pt-24 md:pb-20">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-            MVP in internal testing · Lagos pilot preparation
+            Live in production · Lagos pilot
           </p>
           <h1 className="mt-6 max-w-4xl font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground sm:text-5xl md:text-7xl">
-            The app is built.
+            The app is live.
             <br />
-            <span className="text-primary-soft">Help put the first route to work.</span>
+            <span className="text-primary-soft">Help the Lagos pilot grow.</span>
           </h1>
           <p className="mt-7 max-w-2xl text-lg leading-relaxed md:text-xl">
             An empty seat. A person heading the same way. Help us turn that connection into a useful
@@ -86,10 +86,10 @@ export default function SupportPage() {
               <strong className="text-foreground">210</strong> Lagos riders surveyed
             </span>
             <span>
-              <strong className="text-foreground">Built MVP</strong> in internal testing
+              <strong className="text-foreground">Live</strong> on Google Play and the web
             </span>
             <span>
-              <strong className="text-foreground">Yaba area</strong> pilot focus
+              <strong className="text-foreground">Yaba / Mainland and Ikorodu</strong> pilot areas
             </span>
           </div>
         </div>
@@ -132,13 +132,12 @@ export default function SupportPage() {
               id="next-step-heading"
               className="mt-4 font-display text-3xl font-bold leading-tight text-foreground"
             >
-              One route. People who choose to come back.
+              Two pilot areas. People who choose to come back.
             </h2>
             <p className="mt-5 leading-relaxed">
-              We’re preparing a small pilot around Yaba with route-aligned drivers and a commuter
-              community. The goal is to learn whether riders use it again and drivers find the
-              earnings worthwhile. The exact route, dates and partner arrangements are still being
-              agreed.
+              TagRides is live and running a focused Lagos pilot in Yaba / Mainland and Ikorodu,
+              with verified drivers already on their routes. The goal is to learn whether riders
+              come back and drivers find the earnings worthwhile.
             </p>
             <div className="mt-8 space-y-6">
               {work.map(({ icon: Icon, title: itemTitle, text }) => (
@@ -218,7 +217,7 @@ export default function SupportPage() {
               What your contribution means
             </h2>
             <p className="mt-3">
-              This is business support for TAG-ALONG LTD’s pilot preparation. A contribution does
+              This is business support for TAG-ALONG LTD’s Lagos pilot. A contribution does
               not buy shares, a financial return or a ride reservation. It is not a charitable
               tax-deductible donation.
             </p>

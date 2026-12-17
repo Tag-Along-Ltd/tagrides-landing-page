@@ -6,13 +6,16 @@ import { Star, Users, Clock } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 
+// Sample routes inside the current pilot areas. Distances are approximate road
+// distances; fares are the suggested price: ₦300 + ₦50/km, rounded to ₦50.
 const DRIVERS = [
   {
     name: 'Tunde A.',
     from: 'Yaba',
-    to: 'V.I.',
+    to: 'Ikeja',
     eta: 12,
-    fare: 600,
+    km: 12,
+    fare: 900,
     rating: 4.8,
     seats: 2,
     car: 'Corolla',
@@ -21,9 +24,10 @@ const DRIVERS = [
   {
     name: 'Aisha O.',
     from: 'Surulere',
-    to: 'Lekki',
+    to: 'Yaba',
     eta: 28,
-    fare: 900,
+    km: 6,
+    fare: 600,
     rating: 4.7,
     seats: 1,
     car: 'Sonata',
@@ -31,10 +35,11 @@ const DRIVERS = [
   },
   {
     name: 'Chinedu E.',
-    from: 'Ikeja',
-    to: 'Ajah',
+    from: 'Ikorodu',
+    to: 'Ketu',
     eta: 45,
-    fare: 1200,
+    km: 20,
+    fare: 1300,
     rating: 4.9,
     seats: 3,
     car: 'Pilot',
@@ -42,10 +47,11 @@ const DRIVERS = [
   },
   {
     name: 'Funmi B.',
-    from: 'Festac',
-    to: 'CMS',
+    from: 'Ebute Metta',
+    to: 'Ojota',
     eta: 22,
-    fare: 550,
+    km: 11,
+    fare: 850,
     rating: 4.6,
     seats: 2,
     car: 'Picanto',
@@ -56,7 +62,8 @@ const DRIVERS = [
     from: 'Magodo',
     to: 'Yaba',
     eta: 18,
-    fare: 450,
+    km: 16,
+    fare: 1100,
     rating: 4.8,
     seats: 3,
     car: 'Camry',
@@ -64,10 +71,11 @@ const DRIVERS = [
   },
   {
     name: 'Kemi A.',
-    from: 'Ojo',
-    to: 'Marina',
+    from: 'Ikorodu',
+    to: 'Mile 12',
     eta: 38,
-    fare: 800,
+    km: 14,
+    fare: 1000,
     rating: 4.7,
     seats: 2,
     car: 'Accord',
@@ -76,9 +84,10 @@ const DRIVERS = [
   {
     name: 'Ifeanyi U.',
     from: 'Gbagada',
-    to: 'Ikoyi',
+    to: 'Yaba',
     eta: 24,
-    fare: 700,
+    km: 9,
+    fare: 750,
     rating: 4.9,
     seats: 1,
     car: 'Picanto',
@@ -86,10 +95,11 @@ const DRIVERS = [
   },
   {
     name: 'Sade O.',
-    from: 'Apapa',
+    from: 'Akoka',
     to: 'Maryland',
     eta: 32,
-    fare: 850,
+    km: 10,
+    fare: 800,
     rating: 4.6,
     seats: 2,
     car: 'Avensis',
@@ -125,10 +135,10 @@ export function DepartureBoard({ className }) {
             <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
           </span>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-600">
-            Departing now · Lagos
+            Sample routes · Lagos pilot
           </p>
         </div>
-        <p className="font-mono text-xs text-slate-500">Live</p>
+        <p className="font-mono text-xs text-slate-500">Sample data</p>
       </div>
 
       {/* cards */}
@@ -163,9 +173,14 @@ export function DepartureBoard({ className }) {
                       </p>
                     </div>
                   </div>
-                  <p className="font-mono text-base font-semibold text-primary">
-                    ₦{driver.fare.toLocaleString()}
-                  </p>
+                  <div className="text-right">
+                    <p className="font-mono text-base font-semibold text-primary">
+                      ₦{driver.fare.toLocaleString()}
+                    </p>
+                    <p className="text-[10px] text-slate-500">
+                      suggested · about {driver.km} km
+                    </p>
+                  </div>
                 </div>
                 <div className="mt-3 flex items-center justify-between text-xs text-slate-500">
                   <div className="flex items-center gap-3">
@@ -192,7 +207,7 @@ export function DepartureBoard({ className }) {
 
       {/* footer */}
       <div className="mt-2 flex items-center justify-between px-2 py-2 text-xs text-slate-400">
-        <span>8 drivers along your route</span>
+        <span>Sample data · suggested prices</span>
         <span className="font-mono">↑ scrub · auto-refresh 2s</span>
       </div>
     </div>

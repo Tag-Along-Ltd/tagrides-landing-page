@@ -28,8 +28,8 @@ export function WaitlistForm({ className }) {
         const data = await res.json().catch(() => ({}));
         toast.success(
           data?.alreadySubscribed
-            ? "You're already on the list — see you soon."
-            : 'On the list. Welcome aboard.',
+            ? "You're already on the list. We'll email when your area opens."
+            : "Got it. We'll email you when TagRides opens in your area.",
           { theme: 'dark' },
         );
         setEmail('');
@@ -83,7 +83,7 @@ export function WaitlistForm({ className }) {
         disabled={status === 'submitting'}
         className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-primary/40 disabled:opacity-60"
       >
-        {status === 'submitting' ? 'Adding…' : 'Join the waitlist'}
+        {status === 'submitting' ? 'Adding…' : 'Notify me'}
         <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
       </button>
     </form>

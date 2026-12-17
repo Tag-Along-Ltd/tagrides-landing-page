@@ -53,8 +53,9 @@ export function Support() {
         </Link>
       </div>
       <p className="mt-6 max-w-2xl text-sm leading-relaxed text-foreground-muted">
-        MVP in internal testing. Pilot route, dates and partners are being agreed. Business
-        contributions and sponsorship are separate from an investment in the company.
+        Live in production on Google Play and app.tagrider.com; now setting up the Lagos pilot in
+        Yaba / Mainland and Ikorodu. Business contributions and sponsorship are separate from an
+        investment in the company.
       </p>
     </PitchSection>
   );

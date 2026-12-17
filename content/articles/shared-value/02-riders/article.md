@@ -106,7 +106,7 @@ This is part of the wider ambition behind SDG 11.2: safe, affordable, accessible
 
 ## Build around the journey people repeat
 
-TagRides' MVP is in internal testing, with a focused Lagos pilot in preparation. We want to learn from whole-journey costs, successful pickups, waiting times, support needs and repeat use.
+When this was written, TagRides' MVP was in internal testing. It is now live in production (December 2026) and setting up its Lagos pilot. We want to learn from whole-journey costs, successful pickups, waiting times, support needs and repeat use.
 
 That repeat journey matters to the business too. A service becomes valuable when riders choose it at ordinary fares and drivers find it worth providing. The strongest case for growth is a useful day becoming a reliable habit.
 

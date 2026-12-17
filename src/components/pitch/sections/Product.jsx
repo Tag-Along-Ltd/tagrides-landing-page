@@ -45,7 +45,7 @@ export function Product() {
         ))}
       </div>
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3 text-xs text-foreground-muted">
-        <p>Real product screens from the MVP; sample data is used for presentation.</p>
+        <p>Real screens from the live TagRides app; sample data is used for presentation.</p>
         <EvidenceLink href={data.sourceHref}>{data.sourceLabel}</EvidenceLink>
       </div>
     </PitchSection>

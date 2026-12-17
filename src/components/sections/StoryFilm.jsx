@@ -75,7 +75,7 @@ export function StoryFilm({ showSupportLink = false }) {
         {showSupportLink && (
           <div className="mt-4 text-sm font-semibold">
             <Link href="/support" className="text-primary-soft underline underline-offset-4">
-              Help put the first route to work
+              Support the Lagos pilot
             </Link>
           </div>
         )}

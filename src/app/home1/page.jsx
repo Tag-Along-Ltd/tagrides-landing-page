@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
@@ -79,7 +78,7 @@ const Home1 = () => {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary/80" />
                 <span className="relative inline-flex size-1.5 rounded-full bg-primary" />
               </span>
-              <span>{brand.name} · Lagos first · built where routes are already shared</span>
+              <span>{brand.name} · Live in production · Lagos pilot</span>
             </p>
 
             <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-foreground sm:text-5xl md:text-7xl md:leading-[1.02]">
@@ -94,41 +93,37 @@ const Home1 = () => {
             </h1>
 
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground-muted md:text-xl">
-              Car, shared minibus, tricycle or motorcycle: pick up riders heading your way. Agree
-              the fare before pickup and earn from spare seats on journeys you already make.
+              Car or keke: pick up riders along the route you already drive. Riders offer a seat
+              price, you accept or counter, and the fare is agreed before pickup.
             </p>
 
             <p className="mt-5 font-display text-sm font-semibold tracking-tight text-accent md:text-base">
               {brand.catchphrase}
             </p>
 
-            {/* CTA pair — driver-first acquisition.
-             *
-             * Two-sided marketplace: drivers convert *today* — sign
-             * up, complete verification, and they're ready when launch
-             * traffic arrives. Riders go on the waitlist for activation
-             * at launch. One app, role-switch after sign-in, but the
-             * conversion split is supply-first / demand-later.
+            {/* CTA pair: TagRides is live (Play Store + app.tagrider.com) and
+             * onboarding drivers and riders for the Lagos pilot. Drivers apply
+             * and are verified by the team; riders open the app directly.
              */}
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 href={brand.app.signinDriver}
                 className="group inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition hover:bg-primary-hover"
               >
-                Apply as a pilot driver
+                Drive in the pilot
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
               </a>
-              <Link
-                href="#join"
+              <a
+                href={brand.app.signin}
                 className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-primary/40 bg-transparent px-6 text-sm font-semibold text-primary transition hover:bg-primary/10"
               >
-                Join the rider waitlist
-              </Link>
+                Ride with TagRides
+              </a>
               <GooglePlayBadge />
             </div>
 
             <div className="mt-6 text-xs uppercase tracking-[0.18em] text-foreground-disabled">
-              Cars · shared minibuses · tricycles · motorcycles · where permitted and enabled
+              Cars · kekes · pilot areas: Yaba / Mainland and Ikorodu
             </div>
           </div>
 

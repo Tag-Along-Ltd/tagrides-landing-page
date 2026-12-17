@@ -9,8 +9,8 @@ import { HomeHeading, HomeSection } from './Layout';
 const PROOF = [
   {
     icon: Smartphone,
-    value: 'Private MVP',
-    label: 'Flutter app and real-time trip flow in internal testing on AWS',
+    value: 'Live',
+    label: 'In production on Google Play and app.tagrider.com, with real riders, drivers and payments',
   },
   {
     icon: Users,
@@ -20,12 +20,12 @@ const PROOF = [
   {
     icon: Users,
     value: '90',
-    label: 'Early waitlist signups, concentrated around the Yaba commute belt',
+    label: 'Waitlist signups collected while the app was being built, mostly around Yaba',
   },
   {
     icon: MapPin,
-    value: '1 corridor',
-    label: 'Focused pilot preparation around Yaba; the exact route is being agreed',
+    value: '2 pilot areas',
+    label: 'Yaba / Mainland and Ikorodu are switched on for the Lagos pilot',
   },
 ];
 
@@ -35,12 +35,12 @@ export function TractionProof() {
       <Reveal className="grid gap-6 md:grid-cols-[1fr_0.75fr] md:items-end md:gap-8">
         <HomeHeading
           eyebrow="Built from Lagos, not assumptions"
-          title="Researched, built, and preparing for public launch."
+          title="Researched, built, and live in production."
           accent="accent"
         />
         <p className="text-base leading-relaxed text-foreground-muted md:text-lg">
-          The first corridor is deliberately narrow: prove reliable matching on one daily commute,
-          then expand with evidence.
+          The Lagos pilot is deliberately narrow: two areas and verified drivers. We prove reliable
+          matching there, then expand with evidence.
         </p>
       </Reveal>
 
