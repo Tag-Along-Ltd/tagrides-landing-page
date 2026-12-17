@@ -88,7 +88,9 @@ export function PrintContact({ page, total, audience, watermark }) {
             }}
           >
             <ContactItem label="Email" value={d.email} href={`mailto:${d.email}`} />
-            <ContactItem label="Phone" value={d.phone} href={`tel:${d.phone.replace(/\s/g, '')}`} />
+            {d.phone && (
+              <ContactItem label="Phone" value={d.phone} href={`tel:${d.phone.replace(/\s/g, '')}`} />
+            )}
             <ContactItem label="Web" value={d.site.replace(/^https?:\/\//, '')} href={d.site} />
           </div>
         </div>

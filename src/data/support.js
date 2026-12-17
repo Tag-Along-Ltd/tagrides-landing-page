@@ -4,7 +4,7 @@ export const support = {
   accountName: 'TAG-ALONG LTD',
   accountNumber: '1026504831',
   bank: 'United Bank for Africa (UBA)',
-  email: 'oniya.olaiya@tagrider.com',
+  email: 'hello@tagrider.com',
   path: '/support',
   articlePath: '/blog/the-car-is-going-there-anyway',
 };

@@ -15,7 +15,7 @@ const ContactInfo = () => {
                         </div>
                         <div className="content">
                             <h5 className="title">Hotline</h5>
-                            <a href="">+2349064520743</a>
+                            <a href="https://wa.me/2349122888508">+234 912 288 8508</a>
                         </div>
                     </li>
                     <li className="wow fadeInUp" data-wow-delay="300ms">
@@ -35,7 +35,7 @@ const ContactInfo = () => {
                         </div>
                         <div className="info">
                             <h5 className="title">Official Email</h5>
-                            <a href="mailto:info@agrul.com.com">info@agrul.com</a>
+                            <a href="mailto:hello@tagrider.com">hello@tagrider.com</a>
                         </div>
                     </li>
                 </ul>

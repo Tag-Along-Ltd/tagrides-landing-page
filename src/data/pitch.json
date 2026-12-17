@@ -61,7 +61,7 @@
         "milestones": [
           "Month 3 after funding: pilot areas (Yaba / Mainland and Ikorodu) running with verified drivers and repeat paid journeys measured",
           "Month 6: 300 verified drivers across cars and tricycles in the pilot areas",
-          "Month 12: 20,000 monthly riders, about $18K monthly revenue",
+          "Month 12: 20,000 monthly riders and at least $18K monthly revenue (≈8 rides per rider a month × ₦180 platform revenue per ride)",
           "Month 18: unit economics proven on one corridor, seed-ready with the next corridor scoped"
         ]
       }
@@ -126,8 +126,8 @@
         ],
         "milestones": [
           "Pilot target: 300 verified car and tricycle drivers across the Lagos pilot areas",
-          "20,000 monthly active riders across the Lagos pilot areas (Q2 2027)",
-          "$15K MRR — unit economics validated, ready for Seed (Q4 2027)"
+          "Month 12 after funding: 20,000 monthly active riders across the Lagos pilot areas",
+          "Month 12 after funding: at least $18K monthly revenue — unit economics validated; Month 18: ready for Seed"
         ]
       }
     },
@@ -745,7 +745,7 @@
   "financials": {
     "eyebrow": "FINANCIALS",
     "title": "A five-year management projection.",
-    "subtitle": "Management projection, not historical performance. Year 1 assumes an average of about 2,400 rides a day while the first corridor ramps; driver supply and 35% month-three retention are pilot validation targets, not observed results.",
+    "subtitle": "Management projection, not historical performance. Year 1 assumes an average of about 2,400 rides a day while the first corridor ramps; driver supply and 35% month-three retention are pilot validation targets, not observed results. Month 12 assumes 20,000 monthly riders at about 8 rides each (≈$18K a month); year 2 assumes modest growth on that base before a second corridor.",
     "sourceLabel": "The route-economics logic behind the model",
     "sourceHref": "/blog/marginal-zero-economics",
     "projection": [
@@ -756,7 +756,7 @@
       },
       {
         "year": 2,
-        "revenue": 180000,
+        "revenue": 240000,
         "expenses": 112500
       },
       {
@@ -836,7 +836,7 @@
       },
       {
         "when": "Month 12",
-        "label": "20,000 monthly riders, ~$18K monthly revenue",
+        "label": "20,000 monthly riders, at least $18K monthly revenue",
         "status": "next"
       },
       {
@@ -890,8 +890,7 @@
     "contact": {
       "name": "Oniya Olaiya",
       "role": "Founder & CEO",
-      "email": "olaiya@tagrider.com",
-      "phone": "+234 9064 520 743",
+      "email": "hello@tagrider.com",
       "site": "https://tagrider.com",
       "portfolio": "https://oniya.tagrider.com"
     }

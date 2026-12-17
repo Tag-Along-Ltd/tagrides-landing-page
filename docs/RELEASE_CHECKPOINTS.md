@@ -78,3 +78,9 @@ After deployment, record the new published Netlify deploy ID and preview URL her
 - Local verification passed: `npm run lint` (0 errors, 6 existing warnings), `test:articles`, `test:pitch`, `test:help`, the production build with `NEXT_PUBLIC_SITE_URL=https://tagrider.com` and `TAGRIDES_BUILD_DIR=.next/release-check`, release route/API checks and serverless content tracing.
 - Browser verification passed against that production build with system Chrome: all 31 help guides and 6 categories, search/filter/empty states, FAQs, images, indexing, 404s, desktop/mobile overflow, plus homepage and pitch desktop/mobile smoke checks with no browser page errors.
 - Release checks and the deployed Netlify ID/URL must be recorded before considering this batch fully released. Local verification does not establish a new deployment checkpoint.
+
+## Contacts and revenue targets — 2026-12-17
+
+- Source checkpoint before this batch: `31890d4` (site facts). Netlify deploy ID not verified (CLI not logged in).
+- Scope: public contacts use hello@ (investor/press/partnership enquiries), legal@ and privacy@ and the 24/7 WhatsApp line; the founder's personal email and phone are removed from public pages. Pitch revenue targets reconciled: month 12 at least $18K monthly revenue (20,000 riders × ≈8 rides × ₦180), year 2 revenue $240K, judge milestones on the same month-after-funding timeline.
+- Verified locally: lint, test:articles, test:pitch, test:help, test:facts, production build, check-release (86 checks), content tracing. The scheduled site-facts workflow is disabled while the GitHub account has a billing lock.

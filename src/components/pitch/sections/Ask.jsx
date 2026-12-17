@@ -229,12 +229,14 @@ export function Ask({ audience = 'investor' }) {
               value={data.contact.email}
               href={`mailto:${data.contact.email}`}
             />
-            <ContactRow
-              icon={Phone}
-              label="Phone"
-              value={data.contact.phone}
-              href={`tel:${data.contact.phone.replace(/\s/g, '')}`}
-            />
+            {data.contact.phone && (
+              <ContactRow
+                icon={Phone}
+                label="Phone"
+                value={data.contact.phone}
+                href={`tel:${data.contact.phone.replace(/\s/g, '')}`}
+              />
+            )}
             <ContactRow
               icon={Globe}
               label="Website"

@@ -114,7 +114,7 @@ Our ambition extends far beyond one city: mobility that could become useful to h
 
 The wider access gap is well documented. The UN's **2024 SDG report**, using 2023 data from **2,039 cities in 188 countries**, found that only **six in ten urban residents** had convenient access to public transport.[9] That measures access, not the share of people unable to afford ride-hailing. It gives us a clear reason to think beyond Lagos while researching each market's routes, prices and practical barriers carefully.
 
-Organise a campus, workplace, business association or local community? [Tell us where your members travel and when](mailto:oniya.olaiya@tagrider.com?subject=Everyday%20journeys%20pilot). Help us shape a pilot around a journey that matters.
+Organise a campus, workplace, business association or local community? [Tell us where your members travel and when](mailto:hello@tagrider.com?subject=Everyday%20journeys%20pilot). Help us shape a pilot around a journey that matters.
 
 **Their route. Your ride.**
 

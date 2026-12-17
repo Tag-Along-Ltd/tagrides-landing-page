@@ -98,7 +98,7 @@ The larger ambition is opportunity: help people make better use of a journey, st
 
 The first result should be something a driver can recognise at the end of an ordinary day: **the journey still worked, and sharing it was worthwhile.**
 
-Own passenger vehicles, drive a repeat route, or organise a driver community? [Tell us about your corridor and usual departure time](mailto:oniya.olaiya@tagrider.com?subject=Driver%20and%20fleet%20pilot). Help shape the Lagos pilot.
+Own passenger vehicles, drive a repeat route, or organise a driver community? [Tell us about your corridor and usual departure time](mailto:hello@tagrider.com?subject=Driver%20and%20fleet%20pilot). Help shape the Lagos pilot.
 
 **Their route. Your ride.**
 

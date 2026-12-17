@@ -28,7 +28,7 @@ TagRides is now live in production and setting up its Lagos pilot. We want to le
 
 Organise a campus, workplace, business association or local community? Tell me where your members travel and when.
 
-oniya.olaiya@tagrider.com
+hello@tagrider.com
 
 Their route. Your ride.
 

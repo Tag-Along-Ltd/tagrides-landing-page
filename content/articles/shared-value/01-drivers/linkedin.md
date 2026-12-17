@@ -25,7 +25,7 @@ TagRides is now live in production and setting up its Lagos pilot. The first pro
 
 Drive a repeat route, own passenger vehicles or organise a driver community? I'd like to hear about your corridor and usual departure time.
 
-oniya.olaiya@tagrider.com
+hello@tagrider.com
 
 Their route. Your ride.
 

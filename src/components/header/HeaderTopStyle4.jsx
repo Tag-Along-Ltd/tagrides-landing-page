@@ -13,7 +13,7 @@ const HeaderTopStyle4 = () => {
                                     <i className="fas fa-map-marker-alt"></i> Paul Odili Street, River Park Estate, Abuja.
                                 </li>
                                 <li>
-                                    <a href="tel:+2349064520743"><i className="fas fa-phone-alt"></i> +2349064520743</a>
+                                    <a href="https://wa.me/2349122888508"><i className="fas fa-phone-alt"></i> WhatsApp +234 912 288 8508</a>
                                 </li>
                             </ul>
                         </div>

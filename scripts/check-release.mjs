@@ -92,7 +92,7 @@ for (const value of [
   '1026504831',
   'TAG-ALONG LTD',
   'United Bank for Africa (UBA)',
-  'oniya.olaiya@tagrider.com',
+  'hello@tagrider.com',
 ]) {
   assert.ok(support.includes(value), `Support page missing: ${value}`);
 }

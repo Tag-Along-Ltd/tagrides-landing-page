@@ -30,7 +30,7 @@ The long-term ambition is mobility useful to hundreds of millions, and eventuall
 
 Invest in mobility, operate passenger vehicles or work on urban development? Let's talk.
 
-oniya.olaiya@tagrider.com
+hello@tagrider.com
 
 Their route. Your ride.
 

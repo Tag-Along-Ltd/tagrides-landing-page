@@ -83,8 +83,8 @@ const COLUMNS = [
     items: [
       { label: 'Support the Lagos pilot', href: '/support' },
       { label: 'Company deck', href: '/pitch' },
-      { label: 'Investors', href: 'mailto:investors@tagrider.com' },
-      { label: 'Press', href: 'mailto:press@tagrider.com' },
+      { label: 'Investors', href: 'mailto:hello@tagrider.com?subject=Investor%20enquiry' },
+      { label: 'Press', href: 'mailto:hello@tagrider.com?subject=Press%20enquiry' },
       { label: 'Talk to us', href: 'mailto:hello@tagrider.com' },
     ],
   },

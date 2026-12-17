@@ -122,7 +122,7 @@ A driver should find sharing worthwhile. A rider should complete a useful journe
 
 **The next transport breakthrough may already have a seat. The work is making the right connection—and showing why it matters.**
 
-Invest in mobility, operate passenger vehicles, or work on urban development? [Start a shared-value partnership conversation](mailto:oniya.olaiya@tagrider.com?subject=Shared-value%20partnerships).
+Invest in mobility, operate passenger vehicles, or work on urban development? [Start a shared-value partnership conversation](mailto:hello@tagrider.com?subject=Shared-value%20partnerships).
 
 **Their route. Your ride.**
 

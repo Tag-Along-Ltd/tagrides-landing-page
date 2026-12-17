@@ -23,7 +23,7 @@ const HeaderTopStyle2 = () => {
                                     </div>
                                     <div className="info">
                                         <strong>Phone</strong>
-                                        <a href="tel:+2349064520743">+2349064520743</a>
+                                        <a href="https://wa.me/2349122888508">WhatsApp +234 912 288 8508</a>
                                     </div>
                                 </li>
                             </ul>
@@ -35,7 +35,7 @@ const HeaderTopStyle2 = () => {
                                 </div>
                                 <div className="info">
                                     <p>Have any Questions?</p>
-                                    <h5><a href="mailto:info@crysta.com">info@bestup.com</a></h5>
+                                    <h5><a href="mailto:hello@tagrider.com">hello@tagrider.com</a></h5>
                                 </div>
                             </div>
                         </div>
